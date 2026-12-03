@@ -228,8 +228,8 @@ export function FigmaFramerShowcaseSection({
 
   return (
     <>
-      {/* Tablet (768px - 1023px): MobileShowcaseRail (omitted on < 768px homepage so each phone screen stays distinct) */}
-      <div className={variant === 'homepage' ? 'hidden md:block lg:hidden' : 'lg:hidden'}>
+      {/* Tablet (768px - 1023px): MobileShowcaseRail (omitted on < 768px so each phone screen stays distinct) */}
+      <div className="hidden md:block lg:hidden">
         <MobileShowcaseRail
           onSelectProjectById={onSelectProjectById}
           onOpenContact={onOpenContact}

@@ -323,6 +323,15 @@ export function CreareSiteWebPage({
       }
 
       // 2. Update unified Page Dark Mode state for Block 03 (#standard-tehnic-seo)
+      // On phones (< 768px), avoid full-page white-to-black flashing during scroll;
+      // the technical card itself keeps its obsidian surface cleanly.
+      if (isCompactMobile) {
+        setAnatomyPhase('before');
+        setLocalDarkMode(false);
+        onDarkModeChange?.(false);
+        return;
+      }
+
       const bounds: Array<{ top: number; bottom: number }> = [];
       if (anatomySectionRef.current) {
         const r1 = anatomySectionRef.current.getBoundingClientRect();
@@ -670,10 +679,10 @@ export function CreareSiteWebPage({
         </section>
       </div>
 
-      {/* Clean Architectural 5-Metric Guarantee Strip (Below Hero, Zero Overlap) */}
+      {/* Clean Architectural 5-Metric Guarantee Strip (Tablet & Desktop; omitted on phones to keep Screen 1 -> Screen 2 pure) */}
       <div
         data-theme-section="true"
-        className="bg-transparent border-y border-neutral-200/80 dark:border-white/10 py-6 md:py-8 px-4 sm:px-6 md:px-10 lg:px-20 transition-colors duration-500 ease-out"
+        className="hidden md:block bg-transparent border-y border-neutral-200/80 dark:border-white/10 py-8 px-6 md:px-10 lg:px-20 transition-colors duration-500 ease-out"
       >
         <div className="max-w-[1240px] mx-auto">
           <dl
@@ -718,13 +727,13 @@ export function CreareSiteWebPage({
           data-testid="creare-manifesto-track"
           data-revealed-words={scrollState.revealedWords}
           data-total-words={TOTAL_CREARE_WORDS}
-          className="relative h-auto py-12 md:py-0 md:h-[165vh] w-full"
+          className="relative max-md:min-h-[100svh] max-md:flex max-md:flex-col max-md:justify-center max-md:snap-start max-md:pt-20 max-md:pb-16 md:h-[165vh] w-full"
         >
-          <div className="relative md:sticky md:top-0 h-auto md:h-screen w-full flex flex-col items-center justify-center px-4 sm:px-6 md:px-12 lg:px-20 overflow-hidden">
+          <div className="relative md:sticky md:top-0 h-auto md:h-screen w-full flex flex-col items-center justify-center px-5 sm:px-6 md:px-12 lg:px-20 overflow-hidden">
             {/* Subtle Ambient Radial Spotlight synced to scroll progress */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 flex items-center justify-center"
+              className="hidden md:flex pointer-events-none absolute inset-0 items-center justify-center"
             >
               <div
                 className="w-[620px] h-[380px] rounded-full blur-3xl transition-opacity duration-300"
@@ -737,9 +746,9 @@ export function CreareSiteWebPage({
               />
             </div>
 
-            <div className="relative z-10 max-w-[920px] mx-auto text-center">
-              {/* Minimalist Monospace Kicker with Flanking Hairlines */}
-              <div className="inline-flex items-center gap-3 mb-7">
+            <div className="relative z-10 max-w-[920px] mx-auto text-center px-1 sm:px-0">
+              {/* Minimalist Monospace Kicker with Flanking Hairlines (Tablet & Desktop) */}
+              <div className="hidden md:inline-flex items-center gap-3 mb-7">
                 <span
                   aria-hidden="true"
                   className="h-[1px] w-7 bg-[#0D5FF9]/40 origin-right transition-transform duration-300"
@@ -761,7 +770,7 @@ export function CreareSiteWebPage({
 
               <h2
                 id="creare-manifesto-heading"
-                className="text-[clamp(1.75rem,4.6vw,4rem)] font-bold tracking-[-0.035em] leading-[1.12] text-balance"
+                className="text-[clamp(1.45rem,6vw,2.2rem)] md:text-[clamp(1.75rem,4.6vw,4rem)] font-bold tracking-[-0.035em] leading-[1.16] md:leading-[1.12] text-balance"
               >
                 {CREARE_MANIFESTO_WORDS.map((word, idx) => {
                   const weight = computeWordSmoothReveal(
@@ -809,7 +818,7 @@ export function CreareSiteWebPage({
                 })}
               </h2>
 
-              <p className="mt-8 text-[clamp(1.15rem,2vw,1.55rem)] font-semibold tracking-[-0.02em] leading-[1.38] max-w-[580px] mx-auto">
+              <p className="mt-4 md:mt-8 text-[14.5px] md:text-[clamp(1.15rem,2vw,1.55rem)] font-medium md:font-semibold tracking-[-0.015em] leading-[1.45] md:leading-[1.38] max-w-[540px] mx-auto">
                 {CREARE_SUB_WORDS.map((word, idx) => {
                   const globalIdx = CREARE_MANIFESTO_WORDS.length + idx;
                   const weight = computeWordSmoothReveal(
@@ -943,11 +952,11 @@ export function CreareSiteWebPage({
           onSelectProjectById={handleSelectProjectById}
         />
 
-        {/* Part 2D: Minimalist 6-Website-Type Interactive Studio Selector */}
+        {/* Part 2D: Minimalist 6-Website-Type Interactive Studio Selector (Tablet & Desktop; on phones Pricing already covers tiers cleanly) */}
         <div
           id="tipuri-site"
           ref={typesRevealRef}
-          className={`max-w-[1240px] mx-auto px-4 sm:px-6 md:px-10 lg:px-20 pt-10 pb-14 md:pt-16 md:pb-24 border-t border-neutral-100 dark:border-white/10 transition-all duration-700 ease-out ${isTypesVisible
+          className={`hidden md:block max-w-[1240px] mx-auto px-6 md:px-10 lg:px-20 pt-16 pb-24 border-t border-neutral-100 dark:border-white/10 transition-all duration-700 ease-out ${isTypesVisible
               ? 'opacity-100 translate-y-0'
               : 'opacity-0 translate-y-4'
             }`}
@@ -1093,19 +1102,62 @@ export function CreareSiteWebPage({
         data-theme-section="true"
         data-dark-phase={anatomyPhase}
         aria-labelledby="anatomy-heading"
-        className={`py-12 md:py-24 px-4 sm:px-6 md:px-10 lg:px-20 transition-colors duration-500 ease-out ${effectiveDark ? 'bg-transparent text-white' : 'bg-transparent text-[#141517]'
+        className={`max-md:min-h-[100svh] max-md:flex max-md:flex-col max-md:justify-center max-md:snap-start max-md:pt-20 max-md:pb-14 md:py-24 px-4 sm:px-6 md:px-10 lg:px-20 transition-colors duration-500 ease-out ${effectiveDark ? 'bg-transparent text-white' : 'bg-transparent text-[#141517]'
           }`}
       >
-        <div className="max-w-[1240px] mx-auto space-y-8 md:space-y-16">
-          {/* Top Obsidian Container: 4-Pillar Selector + Live MacBook Frame */}
+        <div className="max-w-[1240px] w-full mx-auto space-y-8 md:space-y-16">
+          {/* Top Obsidian Container: Clean 4-item list on phone, Interactive 4-Pillar + MacBook on tablet/desktop */}
           <div
-            className={`rounded-[24px] md:rounded-[28px] p-5 sm:p-8 md:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center overflow-hidden border transition-all duration-500 ease-out ${effectiveDark
+            className={`rounded-[22px] md:rounded-[28px] p-5 sm:p-8 md:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center overflow-hidden border transition-all duration-500 ease-out ${effectiveDark
                 ? 'bg-[#131417] border-white/10 shadow-[0_30px_80px_rgba(0,0,0,0.45)]'
                 : 'bg-[#131417] border-neutral-800/80 shadow-[0_24px_60px_rgba(20,21,23,0.16)]'
               }`}
           >
-            {/* Left Column: 4 Technical & Commercial Standards */}
-            <div className="lg:col-span-6 space-y-5 md:space-y-6">
+            {/* Phone (< 768px): Scannable static 4-pillar list with zero accordion clutter */}
+            <div className="md:hidden space-y-4">
+              <div>
+                <h2 className="text-[clamp(1.6rem,6.8vw,2.1rem)] font-bold tracking-[-0.03em] leading-[1.1] text-white">
+                  SEO Tehnic &amp; Standarde
+                </h2>
+                <p className="mt-2 text-[14px] text-neutral-300 leading-[1.5]">
+                  Fiecare site include fundația SEO on-page și viteză Core Web Vitals.
+                </p>
+              </div>
+
+              <ol className="divide-y divide-white/10 border-y border-white/10">
+                {TECHNICAL_ANATOMY_PILLARS.map((pillar) => (
+                  <li key={pillar.step} className="py-3 flex items-start gap-3">
+                    <span className="text-[11px] font-mono-code font-bold text-[#7DD3FC] pt-0.5 shrink-0 tabular-nums">
+                      {pillar.step}
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="text-[14.5px] font-bold text-white leading-snug">
+                        {pillar.title}
+                      </h3>
+                      <p className="mt-0.5 text-[13px] text-neutral-400 leading-snug">
+                        {pillar.deliverable}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+
+              <button
+                type="button"
+                onClick={() =>
+                  handlePreselectAndScrollToForm(
+                    'Site avansat orientat spre conversie (€700 – €1.200)'
+                  )
+                }
+                className="w-full min-h-[44px] px-6 py-2.5 rounded-full bg-[#0D5FF9] hover:bg-[#256EFF] active:scale-[0.98] text-white text-[14px] font-semibold tracking-tight transition-all duration-200 inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>Solicită diagnostic gratuit</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </button>
+            </div>
+
+            {/* Left Column (Tablet & Desktop >= 768px): 4 Technical & Commercial Standards */}
+            <div className="hidden md:block lg:col-span-6 space-y-6">
               <FigmaSelectionFrame
                 mode="dark"
                 showMidHandles={false}
@@ -1119,7 +1171,7 @@ export function CreareSiteWebPage({
                 </h2>
               </FigmaSelectionFrame>
 
-              <p className="text-[14.5px] sm:text-[15.5px] md:text-[17px] font-semibold text-white/95 leading-[1.5] tracking-[-0.01em]">
+              <p className="text-[15.5px] md:text-[17px] font-semibold text-white/95 leading-[1.5] tracking-[-0.01em]">
                 Nu lăsăm capitole tehnice neterminate. Fiecare site include gratuit fundația SEO on-page, viteză Core Web Vitals și reguli stricte de onestitate.
               </p>
 
@@ -1154,21 +1206,6 @@ export function CreareSiteWebPage({
                           {pillar.label}
                         </span>
                       </button>
-
-                      {/* Phone (< 768px): Inline cobalt card right under selected pillar */}
-                      {isActive && (
-                        <div className="md:hidden rounded-2xl bg-gradient-to-br from-[#0D5FF9] via-[#1C64F2] to-[#2B6BF6] p-4 text-white space-y-1.5">
-                          <p className="text-[11px] font-mono-code uppercase tracking-wider text-sky-200">
-                            {pillar.deliverable}
-                          </p>
-                          <p className="text-[13px] text-white/95 leading-relaxed">
-                            {pillar.detail}
-                          </p>
-                          <p className="text-[11px] font-mono-code text-emerald-200 pt-0.5">
-                            ✓ {pillar.guardrailNote}
-                          </p>
-                        </div>
-                      )}
                     </div>
                   );
                 })}
@@ -1182,7 +1219,7 @@ export function CreareSiteWebPage({
                       'Site avansat orientat spre conversie (€700 – €1.200)'
                     )
                   }
-                  className="w-full sm:w-auto min-h-[46px] px-6 sm:px-7 py-3 rounded-full bg-[#0D5FF9] hover:bg-[#256EFF] text-white text-[13.5px] sm:text-[14px] font-semibold tracking-tight transition-all duration-200 shadow-[0_10px_30px_rgba(13,95,249,0.35)] max-w-full text-center sm:whitespace-nowrap shrink-0 cursor-pointer"
+                  className="w-full sm:w-auto min-h-[46px] px-7 py-3 rounded-full bg-[#0D5FF9] hover:bg-[#256EFF] text-white text-[14px] font-semibold tracking-tight transition-all duration-200 shadow-[0_10px_30px_rgba(13,95,249,0.35)] max-w-full text-center whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Solicită diagnostic gratuit pentru site-ul tău
                 </button>
@@ -1236,8 +1273,8 @@ export function CreareSiteWebPage({
             </div>
           </div>
 
-          {/* Minimalist Interactive 5-Platform Technology Selector Strip */}
-          <div className="rounded-[24px] bg-[#131417]/90 border border-white/10 p-6 md:p-8">
+          {/* Minimalist Interactive 5-Platform Technology Selector Strip (Tablet & Desktop) */}
+          <div className="hidden md:block rounded-[24px] bg-[#131417]/90 border border-white/10 p-6 md:p-8">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
               <div>
                 <p className="text-xs font-mono-code uppercase tracking-widest text-[#7DD3FC]">
@@ -1306,18 +1343,28 @@ export function CreareSiteWebPage({
         ref={portfolioRevealRef}
         data-theme-section="true"
         aria-labelledby="creare-portfolio-heading"
-        className={`scroll-mt-24 bg-transparent py-12 md:py-24 px-4 sm:px-6 md:px-10 lg:px-16 max-w-[1380px] mx-auto transition-all duration-700 ease-out ${isPortfolioVisible
+        className={`max-md:min-h-[100svh] max-md:flex max-md:flex-col max-md:justify-center max-md:snap-start max-md:scroll-mt-0 max-md:pt-20 max-md:pb-14 max-md:!opacity-100 max-md:!translate-y-0 md:scroll-mt-24 bg-transparent md:py-24 px-4 sm:px-6 md:px-10 lg:px-16 max-w-[1380px] mx-auto transition-all duration-700 ease-out ${isPortfolioVisible
             ? 'opacity-100 translate-y-0'
             : 'opacity-0 translate-y-4'
           }`}
       >
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 md:mb-12">
-          <SectionHeader
-            id="creare-portfolio-heading"
-            eyebrow="Referințe Reale din Portofoliul RoGrowth"
-            title="Proiecte construite pe Next.js, WordPress & WooCommerce"
-            description="Fiecare proiect este verificat uman, optimizat pentru mobil și predat cu 100% drepturi de proprietate."
-          />
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 md:gap-5 mb-6 md:mb-12">
+          <div className="md:hidden">
+            <h2 className="text-[clamp(1.75rem,7.2vw,2.3rem)] font-extrabold tracking-[-0.035em] leading-[1.08] text-[#141517]">
+              Proiecte reale.
+            </h2>
+            <p className="mt-1.5 text-[13.5px] text-neutral-500">
+              Glisează proiectele și apasă pe cel apropiat de afacerea ta.
+            </p>
+          </div>
+          <div className="hidden md:block">
+            <SectionHeader
+              id="creare-portfolio-heading"
+              eyebrow="Referințe Reale din Portofoliul RoGrowth"
+              title="Proiecte construite pe Next.js, WordPress & WooCommerce"
+              description="Fiecare proiect este verificat uman, optimizat pentru mobil și predat cu 100% drepturi de proprietate."
+            />
+          </div>
 
           <div className="hidden md:block overflow-x-auto scrollbar-hide max-w-full self-stretch lg:self-end shrink-0">
             <div className="inline-flex items-center gap-1.5 bg-neutral-100 dark:bg-white/10 p-1.5 rounded-full transition-colors duration-500">
@@ -1397,26 +1444,31 @@ export function CreareSiteWebPage({
         id="proprietate-si-faq"
         data-theme-section="true"
         aria-labelledby="ownership-faq-heading"
-        className="py-12 md:py-24 px-4 sm:px-6 md:px-10 lg:px-20 bg-transparent text-[#141517] transition-colors duration-500 ease-out"
+        className="max-md:min-h-[100svh] max-md:flex max-md:flex-col max-md:justify-center max-md:snap-start max-md:pt-20 max-md:pb-14 md:py-24 px-4 sm:px-6 md:px-10 lg:px-20 bg-transparent text-[#141517] transition-colors duration-500 ease-out"
       >
-        <div className="max-w-[1240px] mx-auto">
-          <div className="rounded-[24px] md:rounded-[32px] bg-neutral-50/70 border border-neutral-200/80 p-5 sm:p-8 md:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start shadow-[0_4px_24px_rgba(0,0,0,0.02)]">
+        <div className="max-w-[1240px] w-full mx-auto">
+          <div className="rounded-[22px] md:rounded-[32px] bg-neutral-50/70 border border-neutral-200/80 p-5 sm:p-8 md:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 lg:gap-14 items-start shadow-[0_4px_24px_rgba(0,0,0,0.02)]">
             {/* Left Column: Anti-Lock-In & Ownership Rules + Core Web Vitals Card */}
-            <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
-              <div className="space-y-4">
-                <div className="text-[11px] font-mono-code uppercase tracking-wider text-neutral-500 font-semibold">
+            <div className="lg:col-span-5 flex flex-col justify-between space-y-4 md:space-y-8">
+              <div className="space-y-2.5 md:space-y-4">
+                <div className="hidden md:block text-[11px] font-mono-code uppercase tracking-wider text-neutral-500 font-semibold">
                   Drepturi Depline ale Clientului · Fără Vendor Lock-In
                 </div>
 
                 <h2
                   id="ownership-faq-heading"
-                  className="text-[clamp(1.9rem,3.2vw,2.75rem)] font-bold tracking-[-0.035em] leading-[1.1] text-[#141517] text-balance"
+                  className="text-[clamp(1.65rem,6.8vw,2.2rem)] md:text-[clamp(1.9rem,3.2vw,2.75rem)] font-bold tracking-[-0.035em] leading-[1.1] text-[#141517] text-balance"
                 >
                   100% Codul Tău. 0% Dependență Forțată.
                 </h2>
 
-                <p className="text-[14px] md:text-[15px] text-neutral-600 leading-[1.65]">
-                  Domeniul web (.ro, .com) se înregistrează strict pe numele companiei tale. La plata finală primești tot codul sursă, baza de date și activele grafice. Poți găzdui site-ul pe propriul server sau prin serviciul administrat RoGrowth (uptime, securitate, backup-uri).
+                <p className="text-[14px] md:text-[15px] text-neutral-600 leading-[1.55] md:leading-[1.65]">
+                  <span className="md:hidden">
+                    Domeniul, codul sursă și baza de date rămân 100% pe numele companiei tale.
+                  </span>
+                  <span className="hidden md:inline">
+                    Domeniul web (.ro, .com) se înregistrează strict pe numele companiei tale. La plata finală primești tot codul sursă, baza de date și activele grafice. Poți găzdui site-ul pe propriul server sau prin serviciul administrat RoGrowth (uptime, securitate, backup-uri).
+                  </span>
                 </p>
 
                 <button
@@ -1426,7 +1478,7 @@ export function CreareSiteWebPage({
                       'Site de prezentare simplu (€300 – €400)'
                     )
                   }
-                  className="group inline-flex items-center gap-2.5 pt-1 text-[14px] font-semibold text-[#141517] hover:text-[#0D5FF9] transition-colors cursor-pointer"
+                  className="hidden md:inline-flex group items-center gap-2.5 pt-1 text-[14px] font-semibold text-[#141517] hover:text-[#0D5FF9] transition-colors cursor-pointer"
                 >
                   <span className="w-6 h-6 rounded-full bg-neutral-100 group-hover:bg-[#0D5FF9] group-hover:text-white text-[#141517] flex items-center justify-center transition-all group-hover:translate-x-0.5">
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -1435,16 +1487,23 @@ export function CreareSiteWebPage({
                 </button>
               </div>
 
-              <CoreWebVitalsCard
-                mode="light"
-                previewImage="/assets/aistudio/ekonstudio_showcase.webp"
-                previewAlt="Standard Tehnic RoGrowth — EKON Studio — 100% proprietate client și performanță maximă"
-              />
+              <div className="hidden md:block">
+                <CoreWebVitalsCard
+                  mode="light"
+                  previewImage="/assets/aistudio/ekonstudio_showcase.webp"
+                  previewAlt="Standard Tehnic RoGrowth — EKON Studio — 100% proprietate client și performanță maximă"
+                />
+              </div>
             </div>
 
-            {/* Right Column: Minimalist Commercial & SEO FAQ Accordion */}
+            {/* Right Column: Minimalist Commercial & SEO FAQ Accordion (collapsed by default on phones to fit cleanly) */}
             <div className="lg:col-span-7 flex flex-col justify-center">
-              <ElectricFaqAccordion items={CREARE_SITE_FAQ_ITEMS} variant="minimal" />
+              <div className="md:hidden">
+                <ElectricFaqAccordion items={CREARE_SITE_FAQ_ITEMS} defaultOpenId="" variant="minimal" />
+              </div>
+              <div className="hidden md:block">
+                <ElectricFaqAccordion items={CREARE_SITE_FAQ_ITEMS} variant="minimal" />
+              </div>
             </div>
           </div>
         </div>
