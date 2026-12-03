@@ -183,7 +183,7 @@ const CROSSOVER_CSS = `
   padding: 0;
   text-align: center;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
-  font-size: clamp(3.8rem, 13.2vw, 12.6rem);
+  font-size: clamp(2.65rem, 12.2vw, 12.6rem);
   font-weight: 500;
   line-height: 0.96;
   letter-spacing: -0.045em;

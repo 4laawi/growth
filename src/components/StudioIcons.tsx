@@ -145,6 +145,7 @@ export function MultiplayerCursor({
 export function ToolSquircle({
   tool,
   className = '',
+  size = 'md',
 }: {
   tool:
     | 'vscode'
@@ -156,7 +157,13 @@ export function ToolSquircle({
     | 'gdocs'
     | 'cube';
   className?: string;
+  size?: 'sm' | 'md';
 }) {
+  const containerSz = size === 'sm' ? 'w-10 h-10' : 'w-14 h-14';
+  const imgSz = size === 'sm' ? 'w-10 h-10' : 'w-14 h-14';
+  const iconSz = size === 'sm' ? 18 : 26;
+  const innerIconClass = size === 'sm' ? 'w-6 h-6' : 'w-8 h-8';
+
   if (tool === 'figma' || tool === 'framer') {
     const src =
       tool === 'figma'
@@ -164,14 +171,14 @@ export function ToolSquircle({
         : '/assets/aistudio/image-removebg-preview_60b15c00.webp';
     return (
       <div
-        className={`w-14 h-14 rounded-2xl flex items-center justify-center select-none ${className}`}
+        className={`${containerSz} rounded-2xl flex items-center justify-center select-none ${className}`}
         aria-hidden="true"
       >
         <img
           src={src}
           alt=""
           referrerPolicy="no-referrer"
-          className="w-14 h-14 object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,0.18)]"
+          className={`${imgSz} object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,0.18)]`}
         />
       </div>
     );
@@ -179,11 +186,11 @@ export function ToolSquircle({
 
   return (
     <div
-      className={`w-14 h-14 rounded-2xl bg-white shadow-[0_10px_30px_rgba(0,0,0,0.06)] border border-neutral-100 flex items-center justify-center select-none ${className}`}
+      className={`${containerSz} rounded-2xl bg-white shadow-[0_10px_30px_rgba(0,0,0,0.06)] border border-neutral-100 flex items-center justify-center select-none ${className}`}
       aria-hidden="true"
     >
       {tool === 'vscode' && (
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <svg width={iconSz} height={iconSz} viewBox="0 0 24 24" fill="none">
           <path
             d="M17.5 2L7.2 11.4L3.2 8.3L1.5 9.2V14.8L3.2 15.7L7.2 12.6L17.5 22L22.5 19.9V4.1L17.5 2ZM17.5 16.8L10.8 12L17.5 7.2V16.8Z"
             fill="#007ACC"
@@ -191,29 +198,29 @@ export function ToolSquircle({
         </svg>
       )}
       {tool === 'notion' && (
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <svg width={iconSz} height={iconSz} viewBox="0 0 24 24" fill="none">
           <rect x="3" y="3" width="18" height="18" rx="3" stroke="#141517" strokeWidth="1.8" />
           <path d="M8 16V8L15.5 16V8" stroke="#141517" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       )}
       {tool === 'nextjs' && (
-        <div className="w-8 h-8 rounded-full bg-[#141517] text-white flex items-center justify-center font-bold text-sm tracking-tighter">
+        <div className={`${innerIconClass} rounded-full bg-[#141517] text-white flex items-center justify-center font-bold text-xs tracking-tighter`}>
           N
         </div>
       )}
       {tool === 'wordpress' && (
-        <div className="w-8 h-8 rounded-full border-2 border-[#141517] text-[#141517] flex items-center justify-center font-serif font-bold text-sm">
+        <div className={`${innerIconClass} rounded-full border-2 border-[#141517] text-[#141517] flex items-center justify-center font-serif font-bold text-xs`}>
           W
         </div>
       )}
       {tool === 'gdocs' && (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <svg width={iconSz} height={iconSz} viewBox="0 0 24 24" fill="none">
           <rect x="4" y="2" width="16" height="20" rx="2.5" fill="#2563EB" />
           <path d="M8 8H16M8 12H16M8 16H13" stroke="white" strokeWidth="1.8" strokeLinecap="round" />
         </svg>
       )}
       {tool === 'cube' && (
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <svg width={iconSz} height={iconSz} viewBox="0 0 24 24" fill="none">
           <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" fill="#141517" />
           <path d="M12 12L21 7M12 12V22M12 12L3 7" stroke="white" strokeWidth="1.6" />
         </svg>

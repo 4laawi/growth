@@ -8,6 +8,7 @@ import {
 import { useSectionReveal } from './ui/StudioPrimitives';
 import { RoGrowthWordmarkFooter } from './ui/wordmark-footer';
 import { Instagram, Linkedin, CheckCircle2, ArrowRight, Phone, MapPin } from 'lucide-react';
+import { MobileCollageForm } from './ui/MobileCollageForm';
 
 const EASE_OUT_EXPO = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
@@ -15,12 +16,86 @@ interface InsightsAndContactSectionProps {
   onOpenContact: (presetService?: string) => void;
   onOpenLegalModal: (type: 'terminos' | 'privacidad') => void;
   onNavigateDesignSystem?: () => void;
+  onFormInView?: (inView: boolean) => void;
 }
 
 export function InsightsAndContactSection({
   onOpenContact,
   onOpenLegalModal,
   onNavigateDesignSystem,
+  onFormInView,
+}: InsightsAndContactSectionProps) {
+  const [inlineName, setInlineName] = useState('');
+  const [inlineEmail, setInlineEmail] = useState('');
+  const [inlineOrg, setInlineOrg] = useState('');
+  const [inlineService, setInlineService] = useState(
+    'Site de prezentare simplu (€300 – €400)'
+  );
+  const [inlineMessage, setInlineMessage] = useState('');
+  const [inlineErrors, setInlineErrors] = useState<Record<string, string>>({});
+  const [inlineSubmitted, setInlineSubmitted] = useState(false);
+
+  const contactReveal = useSectionReveal<HTMLElement>();
+
+  const handleInlineSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const res = validateContactInquiry({
+      name: inlineName,
+      email: inlineEmail,
+      organization: inlineOrg,
+      service: inlineService,
+      message: inlineMessage,
+    });
+    if (!res.valid) {
+      setInlineErrors(res.errors);
+      return;
+    }
+    setInlineErrors({});
+    setInlineSubmitted(true);
+  };
+
+  // Render mobile version on small screens, desktop version on large screens
+  return (
+    <div className="bg-transparent">
+      {/* Mobile: < 1024px */}
+      <div className="lg:hidden">
+        <MobileCollageForm
+          onOpenContact={onOpenContact}
+          onOpenLegalModal={onOpenLegalModal}
+          onNavigateDesignSystem={onNavigateDesignSystem}
+          isCreareSiteWeb={false}
+          onFormInView={onFormInView}
+        />
+        <RoGrowthWordmarkFooter
+          onOpenLegalModal={onOpenLegalModal}
+          onNavigate={(path) => {
+            if (path === '/design-system' && onNavigateDesignSystem) {
+              onNavigateDesignSystem();
+            } else if (typeof window !== 'undefined') {
+              window.location.href = path;
+            }
+          }}
+        />
+      </div>
+
+      {/* Desktop: >= 1024px */}
+      <div className="hidden lg:block">
+        <InsightsAndContactSectionDesktop
+          onOpenContact={onOpenContact}
+          onOpenLegalModal={onOpenLegalModal}
+          onNavigateDesignSystem={onNavigateDesignSystem}
+          onFormInView={onFormInView}
+        />
+      </div>
+    </div>
+  );
+}
+
+function InsightsAndContactSectionDesktop({
+  onOpenContact,
+  onOpenLegalModal,
+  onNavigateDesignSystem,
+  onFormInView,
 }: InsightsAndContactSectionProps) {
   const [inlineName, setInlineName] = useState('');
   const [inlineEmail, setInlineEmail] = useState('');

@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { SectionHeader, useSectionReveal } from './StudioPrimitives';
+import { MobileTestimonialsSection } from './MobileTestimonials';
 
 const SQRT_5000 = Math.sqrt(5000);
 
@@ -421,6 +422,23 @@ export const StaggerTestimonials: React.FC<StaggerTestimonialsProps> = ({
 };
 
 export function StaggerTestimonialsSection() {
+  // Render mobile version on small screens, desktop version on large screens
+  return (
+    <>
+      {/* Mobile: < 768px */}
+      <div className="lg:hidden">
+        <MobileTestimonialsSection />
+      </div>
+
+      {/* Desktop: >= 768px */}
+      <div className="hidden lg:block">
+        <StaggerTestimonialsSectionDesktop />
+      </div>
+    </>
+  );
+}
+
+function StaggerTestimonialsSectionDesktop() {
   const reveal = useSectionReveal<HTMLElement>();
   const ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
 

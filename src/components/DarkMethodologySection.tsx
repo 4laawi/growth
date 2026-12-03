@@ -3,6 +3,7 @@ import {
   FigmaSelectionFrame,
   MacBookHardwareFrame,
 } from './ui/StudioPrimitives';
+import { MobileMethodologyTabs } from './ui/MobileMethodologyTabs';
 
 interface DarkMethodologySectionProps {
   onOpenContact: (presetService?: string) => void;
@@ -112,118 +113,128 @@ export function DarkMethodologySection({
   }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      id="metodologia"
-      aria-labelledby="de-cero-a-uno-heading"
-      className="bg-transparent py-20 md:py-28 px-6 md:px-12 lg:px-20"
-    >
-      <div className="max-w-[1240px] mx-auto">
-        {/* "Ziua 1, nu Ziua 100" + 4-Step Transparent Interactive Workflow */}
-        <div className="rounded-[28px] border border-neutral-200/90 bg-[#F5F6F8] text-[#141517] p-8 md:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center overflow-hidden shadow-[0_4px_25px_rgba(0,0,0,0.03)]">
-          {/* Left Column: Core Philosophy + Visible 4-Step Selector List */}
-          <div className="lg:col-span-6 space-y-6">
-            <FigmaSelectionFrame
-              mode="light"
-              showMidHandles={false}
-              className="inline-block px-3.5 py-1.5"
-            >
-              <h2
-                id="de-cero-a-uno-heading"
-                className="text-[clamp(2rem,3.6vw,3.1rem)] font-bold tracking-[-0.03em] leading-none"
-              >
-                Ziua 1, nu Ziua 100
-              </h2>
-            </FigmaSelectionFrame>
-
-            <p className="text-[16px] md:text-[18px] font-semibold leading-[1.45] tracking-[-0.01em] text-neutral-700">
-              Fără pachete rigide sau costuri inutile. Diagnosticăm nevoile reale ale afacerii și lansăm rapid pe o fundație curată.
-            </p>
-
-            {/* All 4 Workflow Steps Visible at a Glance */}
-            <div className="space-y-2.5 pt-1">
-              {PROCESS_STEPS.map((item, idx) => {
-                const isActive = activeStepIdx === idx;
-                return (
-                  <button
-                    key={item.step}
-                    type="button"
-                    onClick={() => handleStepSelect(idx)}
-                    className={`w-full text-left p-3.5 rounded-xl border transition-all duration-200 cursor-pointer flex items-center gap-3 ${isActive
-                        ? 'bg-white border-[#0D5FF9] text-[#141517] shadow-sm'
-                        : 'bg-white/60 border-neutral-200/80 text-neutral-700 hover:bg-white hover:border-neutral-300'
-                      }`}
-                  >
-                    <span
-                      className={`text-xs font-mono-code font-bold px-2 py-1 rounded shrink-0 ${isActive
-                          ? 'bg-[#0D5FF9] text-white'
-                          : 'bg-neutral-100 text-neutral-600'
-                        }`}
-                    >
-                      {item.step}
-                    </span>
-                    <span className="text-sm font-bold truncate">
-                      {item.title}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="pt-2">
-              <button
-                type="button"
-                onClick={() => onOpenContact('Site de prezentare simplu (€300 – €400)')}
-                className="px-7 py-3.5 rounded-full bg-[#0D5FF9] hover:bg-[#256EFF] text-white text-[14px] font-semibold tracking-tight transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                Solicită diagnostic & ofertă
-              </button>
-            </div>
-          </div>
-
-          {/* Right Column: Sleek MacBook Pro Display Mockup with Step Detail */}
-          <div className="lg:col-span-6 flex flex-col items-center lg:items-end">
-            <MacBookHardwareFrame className="max-w-[510px]">
-              <div className="pt-2 flex items-center justify-between text-xs font-mono-code text-white/80">
-                <span>ROGROWTH.RO · FLUX TRANSPARENT</span>
-                <span>ETAPA {PROCESS_STEPS[activeStepIdx].step}/04</span>
-              </div>
-
-              <div className="my-auto py-3 space-y-2.5">
-                <p className="text-xs font-mono-code uppercase tracking-wider text-sky-200">
-                  {PROCESS_STEPS[activeStepIdx].label} · {PROCESS_STEPS[activeStepIdx].deliverable}
-                </p>
-                <h3 className="text-xl md:text-2xl font-bold text-white tracking-tight leading-snug">
-                  {PROCESS_STEPS[activeStepIdx].title}
-                </h3>
-                <p className="text-xs md:text-sm text-white/90 leading-relaxed">
-                  {PROCESS_STEPS[activeStepIdx].detail}
-                </p>
-              </div>
-
-              {/* Interactive step selector inside the laptop screen */}
-              <div className="grid grid-cols-4 gap-1.5 pt-2.5 border-t border-white/20">
-                {PROCESS_STEPS.map((s, idx) => (
-                  <button
-                    key={s.step}
-                    type="button"
-                    onClick={() => handleStepSelect(idx)}
-                    className={`px-2 py-1.5 rounded-md text-left transition-colors cursor-pointer ${activeStepIdx === idx
-                        ? 'bg-white text-[#0D5FF9] font-semibold'
-                        : 'bg-white/10 text-white/80 hover:bg-white/20'
-                      }`}
-                  >
-                    <span className="block text-[10px] font-mono-code leading-none mb-0.5">
-                      {s.step}
-                    </span>
-                    <span className="block text-[11px] truncate">{s.label}</span>
-                  </button>
-                ))}
-              </div>
-            </MacBookHardwareFrame>
-          </div>
-        </div>
+    <>
+      {/* Mobile: < 768px */}
+      <div className="lg:hidden">
+        <MobileMethodologyTabs onOpenContact={onOpenContact} />
       </div>
-    </section>
+
+      {/* Desktop: >= 768px */}
+      <div className="hidden lg:block">
+        <section
+          ref={sectionRef}
+          id="metodologia"
+          aria-labelledby="de-cero-a-uno-heading"
+          className="bg-transparent py-20 md:py-28 px-6 md:px-12 lg:px-20"
+        >
+          <div className="max-w-[1240px] mx-auto">
+            {/* "Ziua 1, nu Ziua 100" + 4-Step Transparent Interactive Workflow */}
+            <div className="rounded-[28px] border border-neutral-200/90 bg-[#F5F6F8] text-[#141517] p-8 md:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center overflow-hidden shadow-[0_4px_25px_rgba(0,0,0,0.03)]">
+              {/* Left Column: Core Philosophy + Visible 4-Step Selector List */}
+              <div className="lg:col-span-6 space-y-6">
+                <FigmaSelectionFrame
+                  mode="light"
+                  showMidHandles={false}
+                  className="inline-block px-3.5 py-1.5"
+                >
+                  <h2
+                    id="de-cero-a-uno-heading"
+                    className="text-[clamp(2rem,3.6vw,3.1rem)] font-bold tracking-[-0.03em] leading-none"
+                  >
+                    Ziua 1, nu Ziua 100
+                  </h2>
+                </FigmaSelectionFrame>
+
+                <p className="text-[16px] md:text-[18px] font-semibold leading-[1.45] tracking-[-0.01em] text-neutral-700">
+                  Fără pachete rigide sau costuri inutile. Diagnosticăm nevoile reale ale afacerii și lansăm rapid pe o fundație curată.
+                </p>
+
+                {/* All 4 Workflow Steps Visible at a Glance */}
+                <div className="space-y-2.5 pt-1">
+                  {PROCESS_STEPS.map((item, idx) => {
+                    const isActive = activeStepIdx === idx;
+                    return (
+                      <button
+                        key={item.step}
+                        type="button"
+                        onClick={() => handleStepSelect(idx)}
+                        className={`w-full text-left p-3.5 rounded-xl border transition-all duration-200 cursor-pointer flex items-center gap-3 ${isActive
+                            ? 'bg-white border-[#0D5FF9] text-[#141517] shadow-sm'
+                            : 'bg-white/60 border-neutral-200/80 text-neutral-700 hover:bg-white hover:border-neutral-300'
+                          }`}
+                      >
+                        <span
+                          className={`text-xs font-mono-code font-bold px-2 py-1 rounded shrink-0 ${isActive
+                              ? 'bg-[#0D5FF9] text-white'
+                              : 'bg-neutral-100 text-neutral-600'
+                            }`}
+                        >
+                          {item.step}
+                        </span>
+                        <span className="text-sm font-bold truncate">
+                          {item.title}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="pt-2">
+                  <button
+                    type="button"
+                    onClick={() => onOpenContact('Site de prezentare simplu (€300 – €400)')}
+                    className="px-7 py-3.5 rounded-full bg-[#0D5FF9] hover:bg-[#256EFF] text-white text-[14px] font-semibold tracking-tight transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    Solicită diagnostic & ofertă
+                  </button>
+                </div>
+              </div>
+
+              {/* Right Column: Sleek MacBook Pro Display Mockup with Step Detail */}
+              <div className="lg:col-span-6 flex flex-col items-center lg:items-end">
+                <MacBookHardwareFrame className="max-w-[510px]">
+                  <div className="pt-2 flex items-center justify-between text-xs font-mono-code text-white/80">
+                    <span>ROGROWTH.RO · FLUX TRANSPARENT</span>
+                    <span>ETAPA {PROCESS_STEPS[activeStepIdx].step}/04</span>
+                  </div>
+
+                  <div className="my-auto py-3 space-y-2.5">
+                    <p className="text-xs font-mono-code uppercase tracking-wider text-sky-200">
+                      {PROCESS_STEPS[activeStepIdx].label} · {PROCESS_STEPS[activeStepIdx].deliverable}
+                    </p>
+                    <h3 className="text-xl md:text-2xl font-bold text-white tracking-tight leading-snug">
+                      {PROCESS_STEPS[activeStepIdx].title}
+                    </h3>
+                    <p className="text-xs md:text-sm text-white/90 leading-relaxed">
+                      {PROCESS_STEPS[activeStepIdx].detail}
+                    </p>
+                  </div>
+
+                  {/* Interactive step selector inside the laptop screen */}
+                  <div className="grid grid-cols-4 gap-1.5 pt-2.5 border-t border-white/20">
+                    {PROCESS_STEPS.map((s, idx) => (
+                      <button
+                        key={s.step}
+                        type="button"
+                        onClick={() => handleStepSelect(idx)}
+                        className={`px-2 py-1.5 rounded-md text-left transition-colors cursor-pointer ${activeStepIdx === idx
+                            ? 'bg-white text-[#0D5FF9] font-semibold'
+                            : 'bg-white/10 text-white/80 hover:bg-white/20'
+                          }`}
+                      >
+                        <span className="block text-[10px] font-mono-code leading-none mb-0.5">
+                          {s.step}
+                        </span>
+                        <span className="block text-[11px] truncate">{s.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </MacBookHardwareFrame>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </>
   );
 }

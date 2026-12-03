@@ -3,6 +3,7 @@ import {
   computeTeamSectionScrollState,
   computeWordSmoothReveal,
 } from '../data/studioData';
+import { MobileTeam } from './ui/MobileTeam';
 
 interface TeamSectionProps {
   onOpenCareersModal?: () => void;
@@ -388,148 +389,159 @@ export function TeamSection({
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
+  // Render mobile version on small screens, desktop version on large screens
   return (
-    <section
-      ref={trackRef}
-      id="equipo"
-      data-theme-section="true"
-      data-testid="team-scroll-track"
-      data-team-revealed="false"
-      data-team-reveal-progress="0.000"
-      data-team-scroll-progress="0.000"
-      aria-labelledby="equipo-heading"
-      className="relative w-full bg-transparent lg:h-[180vh] transition-colors duration-500 ease-out"
-    >
-      {/* Full-Page 100svh Sticky Stage */}
-      <div className="sticky top-0 w-full min-h-[100svh] lg:h-[100svh] px-6 md:px-12 py-16 lg:py-0 overflow-hidden flex flex-col items-center justify-center">
-        {/* Subtle architectural dashed grid across the full-page stage */}
-        <div
-          ref={gridBackdropRef}
-          className="pointer-events-none absolute inset-0"
-          aria-hidden="true"
-          style={{
-            opacity: 0,
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M 96 0 L 0 0 0 96' fill='none' stroke='rgba(20,21,23,0.08)' stroke-width='1' stroke-dasharray='2 2'/%3E%3C/svg%3E")`,
-            backgroundSize: '96px 96px',
-            maskImage:
-              'radial-gradient(ellipse 85% 75% at 50% 50%, black 55%, transparent 100%)',
-            WebkitMaskImage:
-              'radial-gradient(ellipse 85% 75% at 50% 50%, black 55%, transparent 100%)',
-          }}
-        />
+    <>
+      {/* Mobile: < 768px */}
+      <div className="lg:hidden">
+        <MobileTeam onOpenCareersModal={onOpenCareersModal} />
+      </div>
 
-        {/* Full-Viewport Stage Composition */}
-        <div
-          ref={stageContentRef}
-          style={{ visibility: 'hidden', pointerEvents: 'none' }}
-          className="relative w-full max-w-[1400px] mx-auto min-h-[560px] lg:h-[calc(100svh-3rem)] lg:min-h-[640px] lg:max-h-[860px] flex flex-col items-center justify-center select-none"
+      {/* Desktop: >= 768px */}
+      <div className="hidden lg:block">
+        <section
+          ref={trackRef}
+          id="equipo"
+          data-theme-section="true"
+          data-testid="team-scroll-track"
+          data-team-revealed="false"
+          data-team-reveal-progress="0.000"
+          data-team-scroll-progress="0.000"
+          aria-labelledby="equipo-heading"
+          className="relative w-full bg-transparent lg:h-[180vh] transition-colors duration-500 ease-out"
         >
-          {/* Circular Orbit Floating Framework Logos (Center-referenced, spiral entrance, no backgrounds) */}
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            {FRAMEWORK_LOGOS.map((item, idx) => (
-              <div
-                key={item.id}
-                ref={(el) => {
-                  logoRefs.current[idx] = el;
-                }}
-                style={{
-                  opacity: 0,
-                  transform: 'translate3d(0, 0, 0) scale(0.5)',
-                }}
-                className="absolute pointer-events-none will-change-[transform,opacity] flex items-center justify-center"
-              >
-                <img
-                  src={item.src}
-                  alt={item.name}
-                  loading="lazy"
-                  decoding="async"
+          {/* Full-Page 100svh Sticky Stage */}
+          <div className="sticky top-0 w-full min-h-[100svh] lg:h-[100svh] px-6 md:px-12 py-16 lg:py-0 overflow-hidden flex flex-col items-center justify-center">
+            {/* Subtle architectural dashed grid across the full-page stage */}
+            <div
+              ref={gridBackdropRef}
+              className="pointer-events-none absolute inset-0"
+              aria-hidden="true"
+              style={{
+                opacity: 0,
+                backgroundImage: `url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M 96 0 L 0 0 0 96' fill='none' stroke='rgba(20,21,23,0.08)' stroke-width='1' stroke-dasharray='2 2'/%3E%3C/svg%3E")`,
+                backgroundSize: '96px 96px',
+                maskImage:
+                  'radial-gradient(ellipse 85% 75% at 50% 50%, black 55%, transparent 100%)',
+                WebkitMaskImage:
+                  'radial-gradient(ellipse 85% 75% at 50% 50%, black 55%, transparent 100%)',
+              }}
+            />
+
+            {/* Full-Viewport Stage Composition */}
+            <div
+              ref={stageContentRef}
+              style={{ visibility: 'hidden', pointerEvents: 'none' }}
+              className="relative w-full max-w-[1400px] mx-auto min-h-[560px] lg:h-[calc(100svh-3rem)] lg:min-h-[640px] lg:max-h-[860px] flex flex-col items-center justify-center select-none"
+            >
+              {/* Circular Orbit Floating Framework Logos (Center-referenced, spiral entrance, no backgrounds) */}
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                {FRAMEWORK_LOGOS.map((item, idx) => (
+                  <div
+                    key={item.id}
+                    ref={(el) => {
+                      logoRefs.current[idx] = el;
+                    }}
+                    style={{
+                      opacity: 0,
+                      transform: 'translate3d(0, 0, 0) scale(0.5)',
+                    }}
+                    className="absolute pointer-events-none will-change-[transform,opacity] flex items-center justify-center"
+                  >
+                    <img
+                      src={item.src}
+                      alt={item.name}
+                      loading="lazy"
+                      decoding="async"
+                      style={{
+                        width: `${item.size}px`,
+                        height: `${item.size}px`,
+                      }}
+                      className="object-contain filter drop-shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:scale-115 transition-transform duration-300"
+                    />
+                  </div>
+                ))}
+              </div>
+
+              {/* Center Minimalist Headline + Royal-Blue Pill CTA */}
+              <div className="relative z-20 text-center px-4 max-w-[1280px] lg:translate-y-1">
+                <div
+                  ref={headlineWrapRef}
                   style={{
-                    width: `${item.size}px`,
-                    height: `${item.size}px`,
+                    opacity: 0,
+                    transform: 'translate3d(0, 24px, 0) scale(0.972)',
                   }}
-                  className="object-contain filter drop-shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:scale-115 transition-transform duration-300"
+                  className="will-change-[transform,opacity]"
+                >
+                  <p className="text-[12px] font-mono-code uppercase tracking-[0.24em] text-[#0D5FF9] font-semibold mb-3">
+                    Tehnologii moderne & cod curat
+                  </p>
+                  <h2
+                    id="equipo-heading"
+                    className="text-[clamp(2rem,4.1vw,3.85rem)] font-extrabold tracking-[-0.04em] leading-[1.14] text-[#141517] dark:text-white transition-colors duration-500 ease-out"
+                  >
+                    <span>Arhitectură pentru </span>
+                    <span className="relative inline-block bg-[#0D5FF9]/[0.14] px-3 py-1">
+                      {/* Left Selection Handle */}
+                      <span
+                        ref={highlightHandleLeftRef}
+                        style={{ opacity: 0, transform: 'scaleY(0)' }}
+                        className="absolute -top-2 left-0 bottom-0 w-[2.5px] bg-[#0D5FF9] origin-bottom pointer-events-none"
+                        aria-hidden="true"
+                      >
+                        <span className="absolute -top-1.5 -left-[4.75px] w-3 h-3 rounded-full bg-[#0D5FF9]" />
+                      </span>
+
+                      performanță.
+
+                      {/* Right Selection Handle */}
+                      <span
+                        ref={highlightHandleRightRef}
+                        style={{ opacity: 0, transform: 'scaleY(0)' }}
+                        className="absolute top-0 right-0 -bottom-2 w-[2.5px] bg-[#0D5FF9] origin-top pointer-events-none"
+                        aria-hidden="true"
+                      >
+                        <span className="absolute -bottom-1.5 -left-[4.75px] w-3 h-3 rounded-full bg-[#0D5FF9]" />
+                      </span>
+                    </span>
+                  </h2>
+                </div>
+
+                <div
+                  ref={ctaWrapRef}
+                  style={{
+                    opacity: 0,
+                    transform: 'translate3d(0, 18px, 0)',
+                  }}
+                  className="mt-10 md:mt-12 will-change-[transform,opacity]"
+                >
+                  <button
+                    type="button"
+                    onClick={scrollToPortfolio}
+                    className="px-10 py-3.5 rounded-full bg-[#0D5FF9] hover:bg-[#004AD9] text-white text-[14.5px] font-semibold tracking-tight transition-all duration-200 shadow-[0_8px_20px_rgba(13,95,249,0.24)] hover:shadow-[0_12px_28px_rgba(13,95,249,0.32)] hover:-translate-y-0.5 whitespace-nowrap shrink-0 cursor-pointer pointer-events-auto"
+                  >
+                    Vezi proiectele realizate
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Minimalist Full-Page Stage Progress Bar at Bottom */}
+            <div className="hidden lg:flex absolute bottom-8 inset-x-0 flex-col items-center z-10 pointer-events-none">
+              <div
+                aria-hidden="true"
+                className="w-24 h-[2px] bg-neutral-100 rounded-full overflow-hidden"
+              >
+                <div
+                  ref={progressBarRef}
+                  className="h-full w-full bg-[#0D5FF9] origin-left will-change-transform"
+                  style={{ transform: 'scaleX(0)' }}
                 />
               </div>
-            ))}
-          </div>
-
-          {/* Center Minimalist Headline + Royal-Blue Pill CTA */}
-          <div className="relative z-20 text-center px-4 max-w-[1280px] lg:translate-y-1">
-            <div
-              ref={headlineWrapRef}
-              style={{
-                opacity: 0,
-                transform: 'translate3d(0, 24px, 0) scale(0.972)',
-              }}
-              className="will-change-[transform,opacity]"
-            >
-              <p className="text-[12px] font-mono-code uppercase tracking-[0.24em] text-[#0D5FF9] font-semibold mb-3">
-                Tehnologii moderne & cod curat
-              </p>
-              <h2
-                id="equipo-heading"
-                className="text-[clamp(2rem,4.1vw,3.85rem)] font-extrabold tracking-[-0.04em] leading-[1.14] text-[#141517] dark:text-white transition-colors duration-500 ease-out"
-              >
-                <span>Arhitectură pentru </span>
-                <span className="relative inline-block bg-[#0D5FF9]/[0.14] px-3 py-1">
-                  {/* Left Selection Handle */}
-                  <span
-                    ref={highlightHandleLeftRef}
-                    style={{ opacity: 0, transform: 'scaleY(0)' }}
-                    className="absolute -top-2 left-0 bottom-0 w-[2.5px] bg-[#0D5FF9] origin-bottom pointer-events-none"
-                    aria-hidden="true"
-                  >
-                    <span className="absolute -top-1.5 -left-[4.75px] w-3 h-3 rounded-full bg-[#0D5FF9]" />
-                  </span>
-
-                  performanță.
-
-                  {/* Right Selection Handle */}
-                  <span
-                    ref={highlightHandleRightRef}
-                    style={{ opacity: 0, transform: 'scaleY(0)' }}
-                    className="absolute top-0 right-0 -bottom-2 w-[2.5px] bg-[#0D5FF9] origin-top pointer-events-none"
-                    aria-hidden="true"
-                  >
-                    <span className="absolute -bottom-1.5 -left-[4.75px] w-3 h-3 rounded-full bg-[#0D5FF9]" />
-                  </span>
-                </span>
-              </h2>
-            </div>
-
-            <div
-              ref={ctaWrapRef}
-              style={{
-                opacity: 0,
-                transform: 'translate3d(0, 18px, 0)',
-              }}
-              className="mt-10 md:mt-12 will-change-[transform,opacity]"
-            >
-              <button
-                type="button"
-                onClick={scrollToPortfolio}
-                className="px-10 py-3.5 rounded-full bg-[#0D5FF9] hover:bg-[#004AD9] text-white text-[14.5px] font-semibold tracking-tight transition-all duration-200 shadow-[0_8px_20px_rgba(13,95,249,0.24)] hover:shadow-[0_12px_28px_rgba(13,95,249,0.32)] hover:-translate-y-0.5 whitespace-nowrap shrink-0 cursor-pointer pointer-events-auto"
-              >
-                Vezi proiectele realizate
-              </button>
             </div>
           </div>
-        </div>
-
-        {/* Minimalist Full-Page Stage Progress Bar at Bottom */}
-        <div className="hidden lg:flex absolute bottom-8 inset-x-0 flex-col items-center z-10 pointer-events-none">
-          <div
-            aria-hidden="true"
-            className="w-24 h-[2px] bg-neutral-100 rounded-full overflow-hidden"
-          >
-            <div
-              ref={progressBarRef}
-              className="h-full w-full bg-[#0D5FF9] origin-left will-change-transform"
-              style={{ transform: 'scaleX(0)' }}
-            />
-          </div>
-        </div>
+        </section>
       </div>
-    </section>
+    </>
   );
 }

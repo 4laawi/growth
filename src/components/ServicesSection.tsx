@@ -9,7 +9,7 @@ import {
 import { PricingTierCard } from './ui/StudioPrimitives';
 
 interface ServicesSectionProps {
-  // Manifesto only — pricing moved to PricingTablesSection
+  onOpenServiceModal: (service: ServiceCardItem) => void;
 }
 
 interface PricingTablesSectionProps {
@@ -261,7 +261,7 @@ export function ServicesSection({}: ServicesSectionProps) {
             className="relative z-10 max-w-[920px] mx-auto text-center will-change-transform"
           >
             {/* Editorial Kicker with Self-Drawing Flanking Hairlines */}
-            <div className="inline-flex items-center gap-3.5 mb-7">
+            <div className="inline-flex items-center gap-3.5 mb-5 sm:mb-7">
               <span
                 ref={kickerLineLeftRef}
                 aria-hidden="true"
@@ -281,7 +281,7 @@ export function ServicesSection({}: ServicesSectionProps) {
 
             <h2
               id="manifesto-heading"
-              className="text-[clamp(2.35rem,4.8vw,4.15rem)] font-bold tracking-[-0.035em] leading-[1.12] text-balance"
+              className="text-[clamp(1.75rem,4.8vw,4.15rem)] font-bold tracking-[-0.035em] leading-[1.12] text-balance"
             >
               {MANIFESTO_WORDS.map((word, idx) => {
                 const isAccentWord = ACCENT_WORD_INDICES.has(idx);
@@ -323,7 +323,7 @@ export function ServicesSection({}: ServicesSectionProps) {
               })}
             </h2>
 
-            <p className="mt-8 text-[clamp(1.2rem,2.1vw,1.6rem)] font-semibold tracking-[-0.02em] leading-[1.38] max-w-[560px] mx-auto">
+            <p className="mt-5 sm:mt-8 text-[clamp(1.05rem,2.1vw,1.6rem)] font-semibold tracking-[-0.02em] leading-[1.38] max-w-[560px] mx-auto">
               {SUB_WORDS.map((word, idx) => (
                 <React.Fragment key={idx}>
                   <span
@@ -425,9 +425,9 @@ function PricingTierCardCRO({
   index: number;
   onSelect: (card: ServiceCardItem) => void;
 }) {
-  const isMostPopular = card.id === 'conversie';
-  const isEntry = card.id === 'prezentare';
-  const isScale = card.id === 'ecommerce';
+  const isMostPopular = card.id.includes('conversie');
+  const isEntry = card.id.includes('prezentare');
+  const isScale = card.id.includes('ecommerce');
 
   const badgeLabel = isMostPopular
     ? '🔸 Cel mai ales'
@@ -454,7 +454,7 @@ function PricingTierCardCRO({
           }
         }}
         aria-label={`${card.title} (${card.priceBadge}) — Selectează acest pachet`}
-        className={`group relative rounded-2xl p-6 sm:p-7 md:p-8 min-h-[420px] md:min-h-[500px] lg:min-h-[530px] text-white flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-[0_18px_40px_rgba(13,95,249,0.16)] cursor-pointer flex-1 ${bgStyles}`}
+        className={`group relative rounded-2xl p-6 sm:p-7 md:p-8 min-h-[380px] md:min-h-[500px] lg:min-h-[530px] text-white flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-[0_18px_40px_rgba(13,95,249,0.16)] cursor-pointer flex-1 ${bgStyles}`}
       >
         <div>
           {/* Top Index + Badge */}
@@ -518,11 +518,11 @@ function PricingTierCardCRO({
 // Helper imported from StudioPrimitives - re-exported locally to avoid circular import
 function getPricingVariantClasses(variant: ServiceCardItem['variant']): string {
   switch (variant) {
-    case 'prezentare':
+    case 'cobalt':
       return 'bg-gradient-to-br from-[#141517] via-[#1A1B1E] to-[#141517]';
-    case 'conversie':
+    case 'cobalt-deep':
       return 'bg-gradient-to-br from-[#0D5FF9] via-[#1C64F2] to-[#0D5FF9] relative';
-    case 'ecommerce':
+    case 'periwinkle':
       return 'bg-gradient-to-br from-[#5E5CE6] via-[#6D6AEE] to-[#5E5CE6]';
     default:
       return 'bg-gradient-to-br from-[#141517] via-[#1A1B1E] to-[#141517]';

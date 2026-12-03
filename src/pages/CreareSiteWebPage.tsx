@@ -24,6 +24,8 @@ import {
 import { RoGrowthWordmarkFooter } from '../components/ui/wordmark-footer';
 import { StaggerTestimonialsSection } from '../components/ui/stagger-testimonials';
 import { FigmaFramerShowcaseSection } from '../components/ui/figma-framer-showcase';
+import { MobileHeroCanvas } from '../components/ui/MobileHeroCanvas';
+import { MobileCollageForm } from '../components/ui/MobileCollageForm';
 import {
   BrowserProjectCard,
   CoreWebVitalsCard,
@@ -421,222 +423,234 @@ export function CreareSiteWebPage({
       {/* =====================================================================
           BLOCK 01 — STUDIO SERVICE HERO (Spacious Canvas Identical to Homepage)
       ===================================================================== */}
-      <section
-        id="creare-site-hero"
-        data-theme-section="true"
-        aria-label="Creare site web profesional RoGrowth.ro"
-        className={`relative min-h-[620px] sm:min-h-[760px] lg:h-[880px] w-full overflow-hidden flex flex-col items-center justify-center pt-24 pb-20 transition-colors duration-500 ease-out ${studioMode && showGrid
-            ? effectiveDark
-              ? 'bg-transparent'
-              : 'bg-onlines-grid'
-            : 'bg-transparent'
-          }`}
-      >
-        {/* Top Mod Studio Toggle */}
-        <div className="relative z-30 mb-8 md:mb-10 flex flex-col items-center">
-          <div className="bg-white/95 backdrop-blur-md px-5 py-2.5 rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.06)] border border-neutral-200/70 flex items-center gap-3.5">
-            <span
-              id="creare-studio-mode-label"
-              className="text-[13px] font-semibold text-[#141517] tracking-tight select-none"
-            >
-              Mod Studio
-            </span>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={studioMode}
-              aria-labelledby="creare-studio-mode-label"
-              onClick={() => setStudioMode((prev) => !prev)}
-              className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0D5FF9] ${studioMode ? 'bg-[#0D5FF9]' : 'bg-neutral-200'
-                }`}
-            >
+      {/* Mobile: < 768px */}
+      <div className="lg:hidden">
+        <MobileHeroCanvas
+          onOpenContact={handlePreselectAndScrollToForm}
+          onSelectProject={handleSelectProjectById}
+          isCreareSiteWeb={true}
+        />
+      </div>
+
+      {/* Desktop: >= 768px */}
+      <div className="hidden lg:block">
+        <section
+          id="creare-site-hero"
+          data-theme-section="true"
+          aria-label="Creare site web profesional RoGrowth.ro"
+          className={`relative min-h-[620px] sm:min-h-[760px] lg:h-[880px] w-full overflow-hidden flex flex-col items-center justify-center pt-24 pb-20 transition-colors duration-500 ease-out ${studioMode && showGrid
+              ? effectiveDark
+                ? 'bg-transparent'
+                : 'bg-onlines-grid'
+              : 'bg-transparent'
+            }`}
+        >
+          {/* Top Mod Studio Toggle */}
+          <div className="relative z-30 mb-8 md:mb-10 flex flex-col items-center">
+            <div className="bg-white/95 backdrop-blur-md px-5 py-2.5 rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.06)] border border-neutral-200/70 flex items-center gap-3.5">
               <span
-                className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${studioMode ? 'translate-x-5' : 'translate-x-0'
-                  }`}
-              />
-            </button>
-          </div>
-        </div>
-
-        {/* Central Focal Anchor: Figma Selection Frame + SEO H1 + 3 Cursors */}
-        <div className="relative z-20 flex flex-col items-center px-6">
-          <div className="relative">
-            {/* Minimalist Cursor #1: Full Ownership */}
-            {studioMode && (
-              <div className="hidden md:block absolute -top-10 left-4 z-30">
-                <MultiplayerCursor
-                  label="100% Proprietatea Ta"
-                  color="#0891B2"
-                  onClick={() =>
-                    handlePreselectAndScrollToForm(
-                      'Site de prezentare simplu (€300 – €400)'
-                    )
-                  }
-                />
-              </div>
-            )}
-
-            {/* Minimalist Cursor #2: Delivery Timeline */}
-            {studioMode && (
-              <div className="hidden md:block absolute -top-10 right-8 z-30">
-                <MultiplayerCursor
-                  label="Livrare în 2–4 săpt."
-                  color="#10B981"
-                  onClick={() =>
-                    handlePreselectAndScrollToForm(
-                      'Site de prezentare simplu (€300 – €400)'
-                    )
-                  }
-                />
-              </div>
-            )}
-
-            {/* Minimalist Cursor #3: Fast WhatsApp Response */}
-            {studioMode && (
-              <div className="hidden md:block absolute -bottom-11 left-12 z-30">
-                <MultiplayerCursor
-                  label="Răspuns < 24h WhatsApp"
-                  color="#5E5CE6"
-                  onClick={() =>
-                    handlePreselectAndScrollToForm(
-                      'Site avansat orientat spre conversie (€700 – €1.200)'
-                    )
-                  }
-                />
-              </div>
-            )}
-
-            <FigmaSelectionFrame
-              mode="light"
-              badgeLabel="Prețuri fixe de la €300 · 0 Costuri Ascunse →"
-              onBadgeClick={() => {
-                const el = document.getElementById('grila-preturi-site');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="px-5 sm:px-8 md:px-16 pt-4 pb-8 md:pt-6 md:pb-11 text-center max-w-full"
-            >
-              <h1
-                ref={heroWordmarkRef}
-                className="text-[clamp(2.35rem,9.8vw,9.2rem)] font-extrabold tracking-[-0.055em] leading-[0.86] text-[#141517] select-none text-center"
+                id="creare-studio-mode-label"
+                className="text-[13px] font-semibold text-[#141517] tracking-tight select-none"
               >
-                {CREARE_H1_CHARS.map((char, idx) => (
-                  <span
-                    key={idx}
-                    ref={(el) => {
-                      heroCharSpanRefs.current[idx] = el;
-                    }}
-                    style={{
-                      opacity: 0.1,
-                      transform: 'translate3d(0, 12px, 0) scale(0.96)',
-                      display: 'inline-block',
-                      willChange: 'transform,opacity',
-                    }}
-                  >
-                    {char}
-                  </span>
-                ))}
-                <span className="sr-only">
-                  {' '}
-                  — Site de prezentare, generare lead-uri, sisteme de programări și magazine online în București și toată România
-                </span>
-              </h1>
-            </FigmaSelectionFrame>
-          </div>
-        </div>
-
-        {/* Minimalist Studio Canvas Framing at the 4 Corners (Identical to Homepage Breathing Room) */}
-        {studioMode && (
-          <div className="w-full max-w-[1440px] mx-auto pointer-events-auto">
-            {/* TOP-LEFT: Wireframe Window + Next.js Squircle */}
-            <div className="hidden lg:block absolute top-[11%] left-[2%] w-[225px] xl:w-[250px] -rotate-6 opacity-90 transition-transform duration-300 hover:rotate-0">
-              <WireframeBrowserCard variant="grid" />
-            </div>
-
-            <div className="hidden lg:block absolute top-[10%] left-[31%] animate-float-slow">
-              <ToolSquircle tool="framer" />
-            </div>
-
-            {/* TOP-RIGHT: Figma Squircle + Kasata Imobiliare Showcase */}
-            <div className="hidden lg:block absolute top-[9%] right-[30%] animate-float-slow">
-              <ToolSquircle tool="figma" />
-            </div>
-
-            <div className="hidden lg:block absolute top-[9%] right-[2%] w-[265px] xl:w-[305px] rotate-3 z-10">
+                Mod Studio
+              </span>
               <button
                 type="button"
-                onClick={() => handleSelectProjectById('kasata-imobiliare')}
-                aria-label="Vezi studiul de caz Kasata Imobiliare (kasata.ro)"
-                className="group block w-full rounded-[24px] bg-white p-2.5 shadow-[0_18px_45px_rgba(0,0,0,0.08)] border border-neutral-200/80 overflow-hidden text-left transition-transform duration-300 hover:scale-[1.02] cursor-pointer"
+                role="switch"
+                aria-checked={studioMode}
+                aria-labelledby="creare-studio-mode-label"
+                onClick={() => setStudioMode((prev) => !prev)}
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0D5FF9] ${studioMode ? 'bg-[#0D5FF9]' : 'bg-neutral-200'
+                  }`}
               >
-                <div className="relative rounded-[18px] overflow-hidden aspect-[16/9] bg-neutral-100">
-                  <img
-                    src="/assets/aistudio/kasataaa_b747262d.webp"
-                    alt="Kasata Imobiliare (kasata.ro) — Portal imobiliar construit pe Next.js"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
+                <span
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${studioMode ? 'translate-x-5' : 'translate-x-0'
+                    }`}
+                />
               </button>
             </div>
+          </div>
 
-            {/* BOTTOM-LEFT: MacBook Pro Showcase (Dental Crown Health) + WordPress Squircle */}
-            <div className="hidden lg:block absolute bottom-[6%] left-[2%] w-[245px] xl:w-[280px] z-10">
-              <button
-                type="button"
-                onClick={() => handleSelectProjectById('dental-crown-health')}
-                aria-label="Vezi studiul de caz Dental Crown Health (dentalcrownhealth.ro)"
-                className="group block w-full text-left cursor-pointer transition-transform duration-300 hover:-translate-y-1"
+          {/* Central Focal Anchor: Figma Selection Frame + SEO H1 + 3 Cursors */}
+          <div className="relative z-20 flex flex-col items-center px-6">
+            <div className="relative">
+              {/* Minimalist Cursor #1: Full Ownership */}
+              {studioMode && (
+                <div className="hidden md:block absolute -top-10 left-4 z-30">
+                  <MultiplayerCursor
+                    label="100% Proprietatea Ta"
+                    color="#0891B2"
+                    onClick={() =>
+                      handlePreselectAndScrollToForm(
+                        'Site de prezentare simplu (€300 – €400)'
+                      )
+                    }
+                  />
+                </div>
+              )}
+
+              {/* Minimalist Cursor #2: Delivery Timeline */}
+              {studioMode && (
+                <div className="hidden md:block absolute -top-10 right-8 z-30">
+                  <MultiplayerCursor
+                    label="Livrare în 2–4 săpt."
+                    color="#10B981"
+                    onClick={() =>
+                      handlePreselectAndScrollToForm(
+                        'Site de prezentare simplu (€300 – €400)'
+                      )
+                    }
+                  />
+                </div>
+              )}
+
+              {/* Minimalist Cursor #3: Fast WhatsApp Response */}
+              {studioMode && (
+                <div className="hidden md:block absolute -bottom-11 left-12 z-30">
+                  <MultiplayerCursor
+                    label="Răspuns < 24h WhatsApp"
+                    color="#5E5CE6"
+                    onClick={() =>
+                      handlePreselectAndScrollToForm(
+                        'Site avansat orientat spre conversie (€700 – €1.200)'
+                      )
+                    }
+                  />
+                </div>
+              )}
+
+              <FigmaSelectionFrame
+                mode="light"
+                badgeLabel="Prețuri fixe de la €300 · 0 Costuri Ascunse →"
+                onBadgeClick={() => {
+                  const el = document.getElementById('grila-preturi-site');
+                  if (el) el.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="px-5 sm:px-8 md:px-16 pt-4 pb-8 md:pt-6 md:pb-11 text-center max-w-full"
               >
-                <div className="rounded-t-2xl bg-[#141517] p-2.5 pb-0 shadow-2xl border border-neutral-700">
-                  <div className="rounded-t-lg overflow-hidden aspect-[16/9.6] bg-neutral-900">
+                <h1
+                  ref={heroWordmarkRef}
+                  className="text-[clamp(2.35rem,9.8vw,9.2rem)] font-extrabold tracking-[-0.055em] leading-[0.86] text-[#141517] select-none text-center"
+                >
+                  {CREARE_H1_CHARS.map((char, idx) => (
+                    <span
+                      key={idx}
+                      ref={(el) => {
+                        heroCharSpanRefs.current[idx] = el;
+                      }}
+                      style={{
+                        opacity: 0.1,
+                        transform: 'translate3d(0, 12px, 0) scale(0.96)',
+                        display: 'inline-block',
+                        willChange: 'transform,opacity',
+                      }}
+                    >
+                      {char}
+                    </span>
+                  ))}
+                  <span className="sr-only">
+                    {' '}
+                    — Site de prezentare, generare lead-uri, sisteme de programări și magazine online în București și toată România
+                  </span>
+                </h1>
+              </FigmaSelectionFrame>
+            </div>
+          </div>
+
+          {/* Minimalist Studio Canvas Framing at the 4 Corners (Identical to Homepage Breathing Room) */}
+          {studioMode && (
+            <div className="w-full max-w-[1440px] mx-auto pointer-events-auto">
+              {/* TOP-LEFT: Wireframe Window + Next.js Squircle */}
+              <div className="hidden lg:block absolute top-[11%] left-[2%] w-[225px] xl:w-[250px] -rotate-6 opacity-90 transition-transform duration-300 hover:rotate-0">
+                <WireframeBrowserCard variant="grid" />
+              </div>
+
+              <div className="hidden lg:block absolute top-[10%] left-[31%] animate-float-slow">
+                <ToolSquircle tool="framer" />
+              </div>
+
+              {/* TOP-RIGHT: Figma Squircle + Kasata Imobiliare Showcase */}
+              <div className="hidden lg:block absolute top-[9%] right-[30%] animate-float-slow">
+                <ToolSquircle tool="figma" />
+              </div>
+
+              <div className="hidden lg:block absolute top-[9%] right-[2%] w-[265px] xl:w-[305px] rotate-3 z-10">
+                <button
+                  type="button"
+                  onClick={() => handleSelectProjectById('kasata-imobiliare')}
+                  aria-label="Vezi studiul de caz Kasata Imobiliare (kasata.ro)"
+                  className="group block w-full rounded-[24px] bg-white p-2.5 shadow-[0_18px_45px_rgba(0,0,0,0.08)] border border-neutral-200/80 overflow-hidden text-left transition-transform duration-300 hover:scale-[1.02] cursor-pointer"
+                >
+                  <div className="relative rounded-[18px] overflow-hidden aspect-[16/9] bg-neutral-100">
                     <img
-                      src="/assets/aistudio/dentalcrownhealth_1219211c.webp"
-                      alt="Dental Crown Health (dentalcrownhealth.ro) — Platformă clinică pe Next.js"
+                      src="/assets/aistudio/kasataaa_b747262d.webp"
+                      alt="Kasata Imobiliare (kasata.ro) — Portal imobiliar construit pe Next.js"
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
-                </div>
-                <div className="h-3 bg-gradient-to-b from-neutral-300 to-neutral-400 rounded-b-xl mx-[-8px] shadow-md border-t border-white/60" />
-              </button>
-            </div>
+                </button>
+              </div>
 
-            <div className="hidden lg:block absolute bottom-[12%] left-[24%] z-20 animate-float-slow">
-              <ToolSquircle tool="wordpress" />
-            </div>
+              {/* BOTTOM-LEFT: MacBook Pro Showcase (Dental Crown Health) + WordPress Squircle */}
+              <div className="hidden lg:block absolute bottom-[6%] left-[2%] w-[245px] xl:w-[280px] z-10">
+                <button
+                  type="button"
+                  onClick={() => handleSelectProjectById('dental-crown-health')}
+                  aria-label="Vezi studiul de caz Dental Crown Health (dentalcrownhealth.ro)"
+                  className="group block w-full text-left cursor-pointer transition-transform duration-300 hover:-translate-y-1"
+                >
+                  <div className="rounded-t-2xl bg-[#141517] p-2.5 pb-0 shadow-2xl border border-neutral-700">
+                    <div className="rounded-t-lg overflow-hidden aspect-[16/9.6] bg-neutral-900">
+                      <img
+                        src="/assets/aistudio/dentalcrownhealth_1219211c.webp"
+                        alt="Dental Crown Health (dentalcrownhealth.ro) — Platformă clinică pe Next.js"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                  </div>
+                  <div className="h-3 bg-gradient-to-b from-neutral-300 to-neutral-400 rounded-b-xl mx-[-8px] shadow-md border-t border-white/60" />
+                </button>
+              </div>
 
-            {/* BOTTOM-RIGHT: Minimal iPhone Frame (Baristas Coffee Shop) */}
-            <div className="hidden lg:block absolute bottom-[5%] right-[2.5%] w-[172px] xl:w-[186px] -rotate-3 z-20">
-              <button
-                type="button"
-                onClick={() => handleSelectProjectById('baristas-coffee')}
-                aria-label="Vezi studiul de caz Baristas Coffee Shop (baristas.ro) pe mobil"
-                className="group block w-full rounded-[34px] bg-[#141517] p-2 shadow-[0_20px_50px_rgba(0,0,0,0.22)] border border-neutral-700/90 cursor-pointer transition-transform duration-300 hover:-translate-y-1"
-              >
-                <div className="relative w-full aspect-[9/15.6] rounded-[26px] overflow-hidden bg-[#141517]">
-                  <img
-                    src="/assets/aistudio/BARSITAS_mobile__8aa0fb37.webp"
-                    alt="Baristas Coffee Shop (baristas.ro) — Magazin online pe telefon"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-              </button>
-            </div>
-          </div>
-        )}
+              <div className="hidden lg:block absolute bottom-[12%] left-[24%] z-20 animate-float-slow">
+                <ToolSquircle tool="wordpress" />
+              </div>
 
-        {/* Custom User-Added Canvas Comments */}
-        {customComments.map((c) => (
-          <div
-            key={c.id}
-            style={{ left: `${c.x}%`, top: `${c.y}%` }}
-            className="hidden md:block absolute z-30"
-          >
-            <OnlinesNotificationBubble timeAgo="acum" message={c.text} />
-          </div>
-        ))}
-      </section>
+              {/* BOTTOM-RIGHT: Minimal iPhone Frame (Baristas Coffee Shop) */}
+              <div className="hidden lg:block absolute bottom-[5%] right-[2.5%] w-[172px] xl:w-[186px] -rotate-3 z-20">
+                <button
+                  type="button"
+                  onClick={() => handleSelectProjectById('baristas-coffee')}
+                  aria-label="Vezi studiul de caz Baristas Coffee Shop (baristas.ro) pe mobil"
+                  className="group block w-full rounded-[34px] bg-[#141517] p-2 shadow-[0_20px_50px_rgba(0,0,0,0.22)] border border-neutral-700/90 cursor-pointer transition-transform duration-300 hover:-translate-y-1"
+                >
+                  <div className="relative w-full aspect-[9/15.6] rounded-[26px] overflow-hidden bg-[#141517]">
+                    <img
+                      src="/assets/aistudio/BARSITAS_mobile__8aa0fb37.webp"
+                      alt="Baristas Coffee Shop (baristas.ro) — Magazin online pe telefon"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Custom User-Added Canvas Comments */}
+          {customComments.map((c) => (
+            <div
+              key={c.id}
+              style={{ left: `${c.x}%`, top: `${c.y}%` }}
+              className="hidden md:block absolute z-30"
+            >
+              <OnlinesNotificationBubble timeAgo="acum" message={c.text} />
+            </div>
+          ))}
+        </section>
+      </div>
 
       {/* Clean Architectural 5-Metric Guarantee Strip (Below Hero, Zero Overlap) */}
       <div
@@ -646,13 +660,14 @@ export function CreareSiteWebPage({
         <div className="max-w-[1240px] mx-auto">
           <dl
             aria-label="Garanții și metrici comerciale RoGrowth"
-            className="grid grid-cols-2 md:grid-cols-5 gap-6 divide-y md:divide-y-0 md:divide-x divide-neutral-200/70 dark:divide-white/10"
+            className="grid grid-cols-2 md:grid-cols-5 gap-5 sm:gap-6 md:divide-x divide-neutral-200/70 dark:divide-white/10"
           >
             {ROGROWTH_GUARANTEE_METRICS.map((metric, idx) => (
               <div
                 key={metric.id}
-                className={`${idx > 0 ? 'pt-4 md:pt-0 md:pl-6' : ''
-                  } flex flex-col justify-between`}
+                className={`${idx > 0 ? 'md:pl-6' : ''} ${
+                  idx >= 2 ? 'pt-4 border-t border-neutral-200/60 dark:border-white/10 md:pt-0 md:border-t-0' : ''
+                } ${idx === 4 ? 'col-span-2 md:col-span-1' : ''} flex flex-col justify-between`}
               >
                 <dt className="text-[11px] font-mono-code uppercase tracking-wider text-[#0D5FF9] dark:text-[#7DD3FC] transition-colors duration-500">
                   {metric.label}
@@ -1362,357 +1377,370 @@ export function CreareSiteWebPage({
       {/* =====================================================================
           BLOCK 06 — DOT-MATRIX STUDIO COLLAGE + PRE-SELECTED QUOTE FORM
       ===================================================================== */}
-      <section
-        id="creare-site-oferta"
-        ref={quoteRevealRef}
-        data-theme-section="true"
-        aria-labelledby="creare-oferta-heading"
-        className={`py-24 px-6 md:px-12 lg:px-16 max-w-[1340px] mx-auto bg-transparent transition-all duration-700 ease-out ${isQuoteVisible
-            ? 'opacity-100 translate-y-0'
-            : 'opacity-0 translate-y-4'
-          }`}
-      >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Left Column: Dot-Matrix Studio Collage (.bg-onlines-dots) */}
-          <div className="lg:col-span-6 relative min-h-[520px] md:min-h-[580px] bg-onlines-dots rounded-3xl p-4 flex items-center justify-center overflow-hidden border border-neutral-200/60 dark:border-white/10 transition-colors duration-500">
-            <svg
-              viewBox="0 0 400 300"
-              className="w-[360px] h-[260px] text-neutral-200/60 select-none pointer-events-none"
-              fill="none"
-              aria-hidden="true"
-            >
-              <text
-                x="24"
-                y="225"
-                fontSize="210"
-                fontWeight="800"
-                stroke="currentColor"
-                strokeWidth="2"
-                fontFamily="Plus Jakarta Sans, sans-serif"
-              >
-                RO
-              </text>
-            </svg>
+      {/* Mobile: < 1024px */}
+      <div className="lg:hidden">
+        <MobileCollageForm
+          onOpenContact={handlePreselectAndScrollToForm}
+          onOpenLegalModal={onOpenLegalModal}
+          onNavigateDesignSystem={onNavigateDesignSystem}
+          isCreareSiteWeb={true}
+        />
+      </div>
 
-            {/* Top-Left: Google Search Console & Core Web Vitals Card */}
-            <div className="absolute top-[5%] left-[3%] w-[275px] sm:w-[310px] rounded-2xl bg-white p-4 shadow-[0_12px_35px_rgba(0,0,0,0.06)] border border-neutral-200/80 z-10">
-              <div className="flex items-center justify-between text-[10px] text-neutral-500 font-medium mb-2">
-                <span>Google Search Console (Inclus)</span>
-                <span className="text-emerald-600 font-mono-code font-bold">
-                  HTTPS + Sitemap
-                </span>
-              </div>
-              <div className="relative h-24 w-full">
-                <svg
-                  viewBox="0 0 240 80"
-                  className="w-full h-full overflow-visible"
-                  fill="none"
+      {/* Desktop: >= 768px */}
+      <div className="hidden lg:block">
+        <section
+          id="creare-site-oferta"
+          ref={quoteRevealRef}
+          data-theme-section="true"
+          aria-labelledby="creare-oferta-heading"
+          className={`py-24 px-6 md:px-12 lg:px-16 max-w-[1340px] mx-auto bg-transparent transition-all duration-700 ease-out ${isQuoteVisible
+              ? 'opacity-100 translate-y-0'
+              : 'opacity-0 translate-y-4'
+            }`}
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            {/* Left Column: Dot-Matrix Studio Collage (.bg-onlines-dots) */}
+            <div className="lg:col-span-6 relative min-h-[520px] md:min-h-[580px] bg-onlines-dots rounded-3xl p-4 flex items-center justify-center overflow-hidden border border-neutral-200/60 dark:border-white/10 transition-colors duration-500">
+              <svg
+                viewBox="0 0 400 300"
+                className="w-[360px] h-[260px] text-neutral-200/60 select-none pointer-events-none"
+                fill="none"
+                aria-hidden="true"
+              >
+                <text
+                  x="24"
+                  y="225"
+                  fontSize="210"
+                  fontWeight="800"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  fontFamily="Plus Jakarta Sans, sans-serif"
                 >
-                  <line
-                    x1="0"
-                    y1="15"
-                    x2="240"
-                    y2="15"
-                    stroke="#F3F4F6"
-                    strokeWidth="1"
-                  />
-                  <line
-                    x1="0"
-                    y1="45"
-                    x2="240"
-                    y2="45"
-                    stroke="#F3F4F6"
-                    strokeWidth="1"
-                  />
-                  <path
-                    d="M0 68 L28 58 L56 42 L88 46 L122 28 L158 32 L196 16 L240 8"
-                    stroke="#0D5FF9"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </div>
-              <div className="mt-2 flex items-center justify-between text-[9.5px] font-mono-code text-neutral-400">
-                <span>Link Privat Preview</span>
-                <span>QA Formulare & DNS</span>
-                <span>Indexare Ziua 1</span>
-              </div>
-            </div>
+                  RO
+                </text>
+              </svg>
 
-            {/* Top-Right: Real Project Preview (RentDacia) */}
-            <div className="absolute top-[6%] right-[4%] w-[205px] sm:w-[235px] -rotate-6 z-20">
-              <div className="rounded-2xl bg-white p-2 shadow-[0_16px_40px_rgba(0,0,0,0.1)] border border-neutral-200/80">
-                <div className="rounded-xl overflow-hidden aspect-[16/10] bg-neutral-100">
-                  <img
-                    src="/assets/aistudio/rentdacia_dfda43e0.webp"
-                    alt="Rent Dacia București (rentdacia.ro) — Închirieri auto"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-top"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* Floating Studio Tool Squircles */}
-            <div className="absolute top-[46%] left-[8%] z-20 animate-float-slow">
-              <ToolSquircle tool="nextjs" />
-            </div>
-
-            <div className="absolute top-[44%] right-[18%] z-20 animate-float-slow">
-              <ToolSquircle tool="figma" />
-            </div>
-
-            <div className="absolute bottom-[30%] right-[3%] z-30 animate-float-slow">
-              <ToolSquircle tool="vscode" />
-            </div>
-
-            {/* Bottom-Left: Real Project Preview (Baristas Coffee) */}
-            <div className="absolute bottom-[6%] left-[8%] w-[215px] sm:w-[250px] -rotate-3 z-20">
-              <div className="rounded-2xl bg-white p-2 shadow-[0_16px_40px_rgba(0,0,0,0.09)] border border-neutral-200/80">
-                <div className="rounded-xl overflow-hidden aspect-[16/10] bg-neutral-900">
-                  <img
-                    src="/assets/aistudio/BARSITAS_bc81f494.webp"
-                    alt="Baristas Coffee Shop (baristas.ro) — Magazin online WooCommerce"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-top"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* Bottom-Right: Notification Bubble */}
-            <div className="hidden sm:block absolute bottom-[9%] right-[6%] z-20">
-              <OnlinesNotificationBubble
-                compact
-                timeAgo="< 24h"
-                message="Răspuns rapid pe WhatsApp & telefon."
-                onClick={() =>
-                  window.open(
-                    ROGROWTH_CONTACT.whatsappHref,
-                    '_blank',
-                    'noopener,noreferrer'
-                  )
-                }
-              />
-            </div>
-          </div>
-
-          {/* Right Column: Validated Inline Quote Form */}
-          <div className="lg:col-span-6 lg:pl-6 space-y-6">
-            <div>
-              <p className="text-xs font-mono-code uppercase tracking-widest text-[#0D5FF9] dark:text-[#7DD3FC] mb-2 transition-colors duration-500">
-                Diagnostic Gratuit & Ofertă Scrisă în &lt; 24h
-              </p>
-              <h2
-                id="creare-oferta-heading"
-                className="text-[clamp(2.15rem,4.2vw,3.5rem)] font-extrabold tracking-[-0.04em] leading-[1.05] text-[#141517] dark:text-white transition-colors duration-500"
-              >
-                Începem proiectul tău web?
-              </h2>
-              <p className="mt-3 text-[15px] md:text-[16px] text-neutral-500 dark:text-neutral-300 font-normal leading-[1.6] transition-colors duration-500">
-                Spune-ne pe scurt ce vinde afacerea ta. Analizăm nevoia ta reală și revenim în mai puțin de 24 de ore cu recomandarea tehnică, prețul fix și termenul de livrare.
-              </p>
-            </div>
-
-            {inlineSubmitted ? (
-              <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-6 space-y-3">
-                <div className="flex items-center gap-2.5 text-emerald-800 font-bold text-base">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
-                  <span>Am primit solicitarea ta, {inlineName}!</span>
-                </div>
-                <p className="text-sm text-emerald-900/80 leading-relaxed">
-                  Echipa RoGrowth analizează detaliile pentru{' '}
-                  <strong>{inlineOrg}</strong> ({inlineService}) și îți răspunde în{' '}
-                  <strong>sub 24 de ore</strong> pe <strong>{inlineEmail}</strong> cu
-                  diagnosticul și oferta fixă în scris.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setInlineName('');
-                    setInlineEmail('');
-                    setInlineOrg('');
-                    setInlineMessage('');
-                    setInlineSubmitted(false);
-                  }}
-                  className="text-xs font-semibold text-emerald-800 underline cursor-pointer"
-                >
-                  Trimite o altă cerere de ofertă
-                </button>
-              </div>
-            ) : (
-              <form
-                onSubmit={handleInlineSubmit}
-                noValidate
-                aria-label="Formular ofertă creare site web RoGrowth.ro"
-                className="rounded-[24px] bg-neutral-50 dark:bg-[#131417] border border-neutral-200/80 dark:border-white/10 p-6 space-y-4 shadow-sm transition-colors duration-500 ease-out"
-              >
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <div>
-                    <label
-                      htmlFor="creare-name"
-                      className="block text-xs font-semibold text-[#141517] dark:text-neutral-100 mb-1 transition-colors duration-500"
-                    >
-                      Nume și prenume
-                    </label>
-                    <input
-                      id="creare-name"
-                      type="text"
-                      value={inlineName}
-                      onChange={(e) => setInlineName(e.target.value)}
-                      placeholder="Ex. Andrei Popescu"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#0B0C0E] dark:text-white border border-neutral-200 dark:border-white/15 text-sm focus:outline-none focus:border-[#0D5FF9] transition-colors duration-500"
-                    />
-                    {inlineErrors.name && (
-                      <p className="mt-1 text-xs text-red-600">
-                        {inlineErrors.name}
-                      </p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="creare-email"
-                      className="block text-xs font-semibold text-[#141517] dark:text-neutral-100 mb-1 transition-colors duration-500"
-                    >
-                      Adresă de e-mail
-                    </label>
-                    <input
-                      id="creare-email"
-                      type="email"
-                      value={inlineEmail}
-                      onChange={(e) => setInlineEmail(e.target.value)}
-                      placeholder="contact@afacereata.ro"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#0B0C0E] dark:text-white border border-neutral-200 dark:border-white/15 text-sm focus:outline-none focus:border-[#0D5FF9] transition-colors duration-500"
-                    />
-                    {inlineErrors.email && (
-                      <p className="mt-1 text-xs text-red-600">
-                        {inlineErrors.email}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <div>
-                    <label
-                      htmlFor="creare-org"
-                      className="block text-xs font-semibold text-[#141517] dark:text-neutral-100 mb-1 transition-colors duration-500"
-                    >
-                      Companie / Domeniu activitate
-                    </label>
-                    <input
-                      id="creare-org"
-                      type="text"
-                      value={inlineOrg}
-                      onChange={(e) => setInlineOrg(e.target.value)}
-                      placeholder="Ex. Clinică / Imobiliare / D2C"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#0B0C0E] dark:text-white border border-neutral-200 dark:border-white/15 text-sm focus:outline-none focus:border-[#0D5FF9] transition-colors duration-500"
-                    />
-                    {inlineErrors.organization && (
-                      <p className="mt-1 text-xs text-red-600">
-                        {inlineErrors.organization}
-                      </p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="creare-service"
-                      className="block text-xs font-semibold text-[#141517] dark:text-neutral-100 mb-1 transition-colors duration-500"
-                    >
-                      Tipul de site dorit
-                    </label>
-                    <select
-                      id="creare-service"
-                      value={inlineService}
-                      onChange={(e) => setInlineService(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#0B0C0E] dark:text-white border border-neutral-200 dark:border-white/15 text-sm focus:outline-none focus:border-[#0D5FF9] transition-colors duration-500"
-                    >
-                      <option value="Site de prezentare simplu (€300 – €400)">
-                        Site de prezentare simplu (€300 – €400)
-                      </option>
-                      <option value="Site avansat orientat spre conversie (€700 – €1.200)">
-                        Site avansat orientat spre conversie (€700 – €1.200)
-                      </option>
-                      <option value="Magazin online / Aplicație web (€1.000 – €2.300+)">
-                        Magazin online / Aplicație web (€1.000 – €2.300+)
-                      </option>
-                      <option value="Site cu programări online / Landing Page Ads">
-                        Site cu programări online / Landing Page Ads
-                      </option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="creare-message"
-                    className="block text-xs font-semibold text-[#141517] dark:text-neutral-100 mb-1 transition-colors duration-500"
-                  >
-                    Detalii despre proiect și obiectiv
-                  </label>
-                  <textarea
-                    id="creare-message"
-                    rows={2}
-                    value={inlineMessage}
-                    onChange={(e) => setInlineMessage(e.target.value)}
-                    placeholder="Ce servicii sau produse oferi și în cât timp dorești lansarea?"
-                    className="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-[#0B0C0E] dark:text-white border border-neutral-200 dark:border-white/15 text-sm focus:outline-none focus:border-[#0D5FF9] transition-colors duration-500"
-                  />
-                  {inlineErrors.message && (
-                    <p className="mt-1 text-xs text-red-600">
-                      {inlineErrors.message}
-                    </p>
-                  )}
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <button
-                      type="submit"
-                      className="px-7 py-3.5 rounded-full bg-[#0D5FF9] hover:bg-[#004AD9] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(13,95,249,0.35)] text-white text-sm font-semibold tracking-tight transition-all duration-200 shadow-[0_10px_25px_rgba(13,95,249,0.25)] inline-flex items-center gap-2 cursor-pointer whitespace-nowrap btn-magnetic"
-                    >
-                      <span>Cere ofertă</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-
-                    <a
-                      href={ROGROWTH_CONTACT.whatsappHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Scrie pe WhatsApp la ${ROGROWTH_CONTACT.phoneDisplay}`}
-                      className="px-5 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(5,150,105,0.35)] text-white text-sm font-semibold tracking-tight transition-all duration-200 shadow-[0_8px_20px_rgba(5,150,105,0.22)] inline-flex items-center gap-2 whitespace-nowrap btn-magnetic"
-                    >
-                      <WhatsAppIcon className="w-4 h-4 shrink-0" />
-                      <span>WhatsApp →</span>
-                    </a>
-                  </div>
-
-                  <span className="text-xs font-mono-code text-neutral-400">
-                    30% avans · 100% proprietatea ta
+              {/* Top-Left: Google Search Console & Core Web Vitals Card */}
+              <div className="absolute top-[5%] left-[3%] w-[275px] sm:w-[310px] rounded-2xl bg-white p-4 shadow-[0_12px_35px_rgba(0,0,0,0.06)] border border-neutral-200/80 z-10">
+                <div className="flex items-center justify-between text-[10px] text-neutral-500 font-medium mb-2">
+                  <span>Google Search Console (Inclus)</span>
+                  <span className="text-emerald-600 font-mono-code font-bold">
+                    HTTPS + Sitemap
                   </span>
                 </div>
-              </form>
-            )}
+                <div className="relative h-24 w-full">
+                  <svg
+                    viewBox="0 0 240 80"
+                    className="w-full h-full overflow-visible"
+                    fill="none"
+                  >
+                    <line
+                      x1="0"
+                      y1="15"
+                      x2="240"
+                      y2="15"
+                      stroke="#F3F4F6"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="0"
+                      y1="45"
+                      x2="240"
+                      y2="45"
+                      stroke="#F3F4F6"
+                      strokeWidth="1"
+                    />
+                    <path
+                      d="M0 68 L28 58 L56 42 L88 46 L122 28 L158 32 L196 16 L240 8"
+                      stroke="#0D5FF9"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div className="mt-2 flex items-center justify-between text-[9.5px] font-mono-code text-neutral-400">
+                  <span>Link Privat Preview</span>
+                  <span>QA Formulare & DNS</span>
+                  <span>Indexare Ziua 1</span>
+                </div>
+              </div>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs text-neutral-500 dark:text-neutral-400">
-              <a
-                href={ROGROWTH_CONTACT.phoneHref}
-                className="inline-flex items-center gap-1.5 font-semibold text-[#141517] dark:text-white hover:text-[#0D5FF9] transition-colors tabular-nums"
-              >
-                <Phone className="w-3.5 h-3.5 text-[#0D5FF9] shrink-0" aria-hidden="true" />
-                <span>{ROGROWTH_CONTACT.phoneDisplay}</span>
-              </a>
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-neutral-400 shrink-0" aria-hidden="true" />
-                <span>{ROGROWTH_CONTACT.addressFull}</span>
-              </span>
+              {/* Top-Right: Real Project Preview (RentDacia) */}
+              <div className="absolute top-[6%] right-[4%] w-[205px] sm:w-[235px] -rotate-6 z-20">
+                <div className="rounded-2xl bg-white p-2 shadow-[0_16px_40px_rgba(0,0,0,0.1)] border border-neutral-200/80">
+                  <div className="rounded-xl overflow-hidden aspect-[16/10] bg-neutral-100">
+                    <img
+                      src="/assets/aistudio/rentdacia_dfda43e0.webp"
+                      alt="Rent Dacia București (rentdacia.ro) — Închirieri auto"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Floating Studio Tool Squircles */}
+              <div className="absolute top-[46%] left-[8%] z-20 animate-float-slow">
+                <ToolSquircle tool="nextjs" />
+              </div>
+
+              <div className="absolute top-[44%] right-[18%] z-20 animate-float-slow">
+                <ToolSquircle tool="figma" />
+              </div>
+
+              <div className="absolute bottom-[30%] right-[3%] z-30 animate-float-slow">
+                <ToolSquircle tool="vscode" />
+              </div>
+
+              {/* Bottom-Left: Real Project Preview (Baristas Coffee) */}
+              <div className="absolute bottom-[6%] left-[8%] w-[215px] sm:w-[250px] -rotate-3 z-20">
+                <div className="rounded-2xl bg-white p-2 shadow-[0_16px_40px_rgba(0,0,0,0.09)] border border-neutral-200/80">
+                  <div className="rounded-xl overflow-hidden aspect-[16/10] bg-neutral-900">
+                    <img
+                      src="/assets/aistudio/BARSITAS_bc81f494.webp"
+                      alt="Baristas Coffee Shop (baristas.ro) — Magazin online WooCommerce"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Bottom-Right: Notification Bubble */}
+              <div className="hidden sm:block absolute bottom-[9%] right-[6%] z-20">
+                <OnlinesNotificationBubble
+                  compact
+                  timeAgo="< 24h"
+                  message="Răspuns rapid pe WhatsApp & telefon."
+                  onClick={() =>
+                    window.open(
+                      ROGROWTH_CONTACT.whatsappHref,
+                      '_blank',
+                      'noopener,noreferrer'
+                    )
+                  }
+                />
+              </div>
+            </div>
+
+            {/* Right Column: Validated Inline Quote Form */}
+            <div className="lg:col-span-6 lg:pl-6 space-y-6">
+              <div>
+                <p className="text-xs font-mono-code uppercase tracking-widest text-[#0D5FF9] dark:text-[#7DD3FC] mb-2 transition-colors duration-500">
+                  Diagnostic Gratuit & Ofertă Scrisă în &lt; 24h
+                </p>
+                <h2
+                  id="creare-oferta-heading"
+                  className="text-[clamp(2.15rem,4.2vw,3.5rem)] font-extrabold tracking-[-0.04em] leading-[1.05] text-[#141517] dark:text-white transition-colors duration-500"
+                >
+                  Începem proiectul tău web?
+                </h2>
+                <p className="mt-3 text-[15px] md:text-[16px] text-neutral-500 dark:text-neutral-300 font-normal leading-[1.6] transition-colors duration-500">
+                  Spune-ne pe scurt ce vinde afacerea ta. Analizăm nevoia ta reală și revenim în mai puțin de 24 de ore cu recomandarea tehnică, prețul fix și termenul de livrare.
+                </p>
+              </div>
+
+              {inlineSubmitted ? (
+                <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-6 space-y-3">
+                  <div className="flex items-center gap-2.5 text-emerald-800 font-bold text-base">
+                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                    <span>Am primit solicitarea ta, {inlineName}!</span>
+                  </div>
+                  <p className="text-sm text-emerald-900/80 leading-relaxed">
+                    Echipa RoGrowth analizează detaliile pentru{' '}
+                    <strong>{inlineOrg}</strong> ({inlineService}) și îți răspunde în{' '}
+                    <strong>sub 24 de ore</strong> pe <strong>{inlineEmail}</strong> cu
+                    diagnosticul și oferta fixă în scris.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setInlineName('');
+                      setInlineEmail('');
+                      setInlineOrg('');
+                      setInlineMessage('');
+                      setInlineSubmitted(false);
+                    }}
+                    className="text-xs font-semibold text-emerald-800 underline cursor-pointer"
+                  >
+                    Trimite o altă cerere de ofertă
+                  </button>
+                </div>
+              ) : (
+                <form
+                  onSubmit={handleInlineSubmit}
+                  noValidate
+                  aria-label="Formular ofertă creare site web RoGrowth.ro"
+                  className="rounded-[24px] bg-neutral-50 dark:bg-[#131417] border border-neutral-200/80 dark:border-white/10 p-6 space-y-4 shadow-sm transition-colors duration-500 ease-out"
+                >
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                      <label
+                        htmlFor="creare-name"
+                        className="block text-xs font-semibold text-[#141517] dark:text-neutral-100 mb-1 transition-colors duration-500"
+                      >
+                        Nume și prenume
+                      </label>
+                      <input
+                        id="creare-name"
+                        type="text"
+                        value={inlineName}
+                        onChange={(e) => setInlineName(e.target.value)}
+                        placeholder="Ex. Andrei Popescu"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#0B0C0E] dark:text-white border border-neutral-200 dark:border-white/15 text-sm focus:outline-none focus:border-[#0D5FF9] transition-colors duration-500"
+                      />
+                      {inlineErrors.name && (
+                        <p className="mt-1 text-xs text-red-600">
+                          {inlineErrors.name}
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="creare-email"
+                        className="block text-xs font-semibold text-[#141517] dark:text-neutral-100 mb-1 transition-colors duration-500"
+                      >
+                        Adresă de e-mail
+                      </label>
+                      <input
+                        id="creare-email"
+                        type="email"
+                        value={inlineEmail}
+                        onChange={(e) => setInlineEmail(e.target.value)}
+                        placeholder="contact@afacereata.ro"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#0B0C0E] dark:text-white border border-neutral-200 dark:border-white/15 text-sm focus:outline-none focus:border-[#0D5FF9] transition-colors duration-500"
+                      />
+                      {inlineErrors.email && (
+                        <p className="mt-1 text-xs text-red-600">
+                          {inlineErrors.email}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                      <label
+                        htmlFor="creare-org"
+                        className="block text-xs font-semibold text-[#141517] dark:text-neutral-100 mb-1 transition-colors duration-500"
+                      >
+                        Companie / Domeniu activitate
+                      </label>
+                      <input
+                        id="creare-org"
+                        type="text"
+                        value={inlineOrg}
+                        onChange={(e) => setInlineOrg(e.target.value)}
+                        placeholder="Ex. Clinică / Imobiliare / D2C"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#0B0C0E] dark:text-white border border-neutral-200 dark:border-white/15 text-sm focus:outline-none focus:border-[#0D5FF9] transition-colors duration-500"
+                      />
+                      {inlineErrors.organization && (
+                        <p className="mt-1 text-xs text-red-600">
+                          {inlineErrors.organization}
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="creare-service"
+                        className="block text-xs font-semibold text-[#141517] dark:text-neutral-100 mb-1 transition-colors duration-500"
+                      >
+                        Tipul de site dorit
+                      </label>
+                      <select
+                        id="creare-service"
+                        value={inlineService}
+                        onChange={(e) => setInlineService(e.target.value)}
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#0B0C0E] dark:text-white border border-neutral-200 dark:border-white/15 text-sm focus:outline-none focus:border-[#0D5FF9] transition-colors duration-500"
+                      >
+                        <option value="Site de prezentare simplu (€300 – €400)">
+                          Site de prezentare simplu (€300 – €400)
+                        </option>
+                        <option value="Site avansat orientat spre conversie (€700 – €1.200)">
+                          Site avansat orientat spre conversie (€700 – €1.200)
+                        </option>
+                        <option value="Magazin online / Aplicație web (€1.000 – €2.300+)">
+                          Magazin online / Aplicație web (€1.000 – €2.300+)
+                        </option>
+                        <option value="Site cu programări online / Landing Page Ads">
+                          Site cu programări online / Landing Page Ads
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="creare-message"
+                      className="block text-xs font-semibold text-[#141517] dark:text-neutral-100 mb-1 transition-colors duration-500"
+                    >
+                      Detalii despre proiect și obiectiv
+                    </label>
+                    <textarea
+                      id="creare-message"
+                      rows={2}
+                      value={inlineMessage}
+                      onChange={(e) => setInlineMessage(e.target.value)}
+                      placeholder="Ce servicii sau produse oferi și în cât timp dorești lansarea?"
+                      className="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-[#0B0C0E] dark:text-white border border-neutral-200 dark:border-white/15 text-sm focus:outline-none focus:border-[#0D5FF9] transition-colors duration-500"
+                    />
+                    {inlineErrors.message && (
+                      <p className="mt-1 text-xs text-red-600">
+                        {inlineErrors.message}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <button
+                        type="submit"
+                        className="px-7 py-3.5 rounded-full bg-[#0D5FF9] hover:bg-[#004AD9] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(13,95,249,0.35)] text-white text-sm font-semibold tracking-tight transition-all duration-200 shadow-[0_10px_25px_rgba(13,95,249,0.25)] inline-flex items-center gap-2 cursor-pointer whitespace-nowrap btn-magnetic"
+                      >
+                        <span>Cere ofertă</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+
+                      <a
+                        href={ROGROWTH_CONTACT.whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Scrie pe WhatsApp la ${ROGROWTH_CONTACT.phoneDisplay}`}
+                        className="px-5 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(5,150,105,0.35)] text-white text-sm font-semibold tracking-tight transition-all duration-200 shadow-[0_8px_20px_rgba(5,150,105,0.22)] inline-flex items-center gap-2 whitespace-nowrap btn-magnetic"
+                      >
+                        <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                        <span>WhatsApp →</span>
+                      </a>
+                    </div>
+
+                    <span className="text-xs font-mono-code text-neutral-400">
+                      30% avans · 100% proprietatea ta
+                    </span>
+                  </div>
+                </form>
+              )}
+
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <a
+                  href={ROGROWTH_CONTACT.phoneHref}
+                  className="inline-flex items-center gap-1.5 font-semibold text-[#141517] dark:text-white hover:text-[#0D5FF9] transition-colors tabular-nums"
+                >
+                  <Phone className="w-3.5 h-3.5 text-[#0D5FF9] shrink-0" aria-hidden="true" />
+                  <span>{ROGROWTH_CONTACT.phoneDisplay}</span>
+                </a>
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-neutral-400 shrink-0" aria-hidden="true" />
+                  <span>{ROGROWTH_CONTACT.addressFull}</span>
+                </span>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       {/* Branded Wordmark Footer */}
       <RoGrowthWordmarkFooter
@@ -1768,11 +1796,11 @@ export function CreareSiteWebPage({
         </div>
       )}
 
-      {/* Bottom-Left Floating Studio Canvas Toolbar */}
+      {/* Bottom-Left Floating Studio Canvas Toolbar (Desktop Canvas Only) */}
       <div
         role="toolbar"
         aria-label="Instrumente canvas Creare Site Web"
-        className="fixed bottom-5 left-5 z-40 bg-white/95 backdrop-blur-md border border-neutral-200/80 rounded-full p-1.5 shadow-[0_8px_25px_rgba(0,0,0,0.07)] flex items-center gap-1"
+        className="hidden lg:flex fixed bottom-5 left-5 z-40 bg-white/95 backdrop-blur-md border border-neutral-200/80 rounded-full p-1.5 shadow-[0_8px_25px_rgba(0,0,0,0.07)] items-center gap-1"
       >
         <button
           type="button"
@@ -1925,11 +1953,11 @@ function PricingTierCardCRO({
 // Helper imported from StudioPrimitives - re-exported locally to avoid circular import
 function getPricingVariantClasses(variant: ServiceCardItem['variant']): string {
   switch (variant) {
-    case 'prezentare':
+    case 'cobalt':
       return 'bg-gradient-to-br from-[#141517] via-[#1A1B1E] to-[#141517]';
-    case 'conversie':
+    case 'cobalt-deep':
       return 'bg-gradient-to-br from-[#0D5FF9] via-[#1C64F2] to-[#0D5FF9] relative';
-    case 'ecommerce':
+    case 'periwinkle':
       return 'bg-gradient-to-br from-[#5E5CE6] via-[#6D6AEE] to-[#5E5CE6]';
     default:
       return 'bg-gradient-to-br from-[#141517] via-[#1A1B1E] to-[#141517]';

@@ -47,6 +47,9 @@ export default function App() {
   );
   const [submittedInquiriesCount, setSubmittedInquiriesCount] = useState(0);
 
+  // Track when contact form is in view to hide WhatsApp FAB
+  const [contactFormInView, setContactFormInView] = useState(false);
+
   const [careersModalOpen, setCareersModalOpen] = useState(false);
   const [selectedJob, setSelectedJob] = useState<HiringNotification | null>(null);
 
@@ -289,7 +292,7 @@ export default function App() {
           <nav
             id="mobile-nav-menu"
             aria-label="Navigare mobilă RoGrowth.ro"
-            className={`fixed top-[66px] inset-x-4 z-40 md:hidden rounded-2xl border p-3 shadow-[0_24px_60px_rgba(0,0,0,0.16)] backdrop-blur-xl transition-colors duration-300 ${effectiveDarkMode
+            className={`fixed top-[66px] inset-x-4 z-40 md:hidden max-h-[calc(100svh-84px)] overflow-y-auto rounded-2xl border p-3 shadow-[0_24px_60px_rgba(0,0,0,0.16)] backdrop-blur-xl transition-colors duration-300 ${effectiveDarkMode
                 ? 'bg-[#0B0C0E]/95 border-white/15 text-white'
                 : 'bg-white/95 border-neutral-200/90 text-[#141517]'
               }`}
@@ -438,6 +441,7 @@ export default function App() {
             {/* 3. Methodology ("Ziua 1, nu Ziua 100" + 4-Step Transparent Workflow) */}
             <DarkMethodologySection
               onOpenContact={handleOpenContact}
+              onDarkModeChange={setIsDarkSectionActive}
             />
 
             {/* 4. Team & Frameworks Architecture ("Arhitectură pentru performanță.") */}
@@ -471,6 +475,7 @@ export default function App() {
               onOpenContact={() => handleOpenContact()}
               onOpenLegalModal={(type) => setLegalModalType(type)}
               onNavigateDesignSystem={() => navigateToRoute('/design-system')}
+              onFormInView={setContactFormInView}
             />
           </>
         )}
@@ -538,16 +543,18 @@ export default function App() {
         </div>
       )}
 
-      {/* Floating WhatsApp Direct Button */}
-      <a
-        href={ROGROWTH_CONTACT.whatsappHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Contactează-ne pe WhatsApp (${ROGROWTH_CONTACT.phoneDisplay})`}
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center justify-center w-12 h-12 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-[0_10px_28px_rgba(5,150,105,0.28)] transition-all duration-200 hover:-translate-y-0.5"
-      >
-        <WhatsAppIcon className="w-5 h-5 shrink-0" />
-      </a>
+      {/* Floating WhatsApp Direct Button - Hidden when contact form is in view */}
+      {!contactFormInView && (
+        <a
+          href={ROGROWTH_CONTACT.whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Contactează-ne pe WhatsApp (${ROGROWTH_CONTACT.phoneDisplay})`}
+          className="fixed bottom-5 right-5 z-40 inline-flex items-center justify-center w-12 h-12 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-[0_10px_28px_rgba(5,150,105,0.28)] transition-all duration-200 hover:-translate-y-0.5"
+        >
+          <WhatsAppIcon className="w-5 h-5 shrink-0" />
+        </a>
+      )}
     </div>
   );
 }
