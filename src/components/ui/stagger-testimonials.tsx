@@ -157,7 +157,7 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({
           handleMove(position, true);
         }
       }}
-      className={`absolute left-1/2 top-1/2 cursor-pointer border-2 p-7 sm:p-8 select-none will-change-transform ${isCenter
+      className={`absolute left-1/2 top-1/2 cursor-pointer border-2 p-5 sm:p-8 select-none will-change-transform ${isCenter
         ? 'z-10 bg-[#0D5FF9] text-white border-[#0D5FF9]'
         : 'z-0 bg-white dark:bg-[#131417] text-[#141517] dark:text-white border-neutral-200 dark:border-white/10 hover:border-[#0D5FF9]/50'
         }`}
@@ -222,7 +222,7 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({
       </div>
 
       <h3
-        className={`text-base sm:text-[19px] font-semibold leading-[1.38] tracking-[-0.015em] ${isCenter ? 'text-white' : 'text-[#141517] dark:text-white'
+        className={`text-[14.5px] sm:text-[19px] font-semibold leading-[1.38] tracking-[-0.015em] ${isCenter ? 'text-white' : 'text-[#141517] dark:text-white'
           }`}
         style={{
           transition: 'color 700ms cubic-bezier(0.22, 1, 0.36, 1)',
@@ -232,7 +232,7 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({
       </h3>
 
       <p
-        className={`absolute bottom-7 left-7 right-7 sm:bottom-8 sm:left-8 sm:right-8 mt-2 text-xs sm:text-sm italic ${isCenter ? 'text-white/85' : 'text-neutral-500 dark:text-neutral-400'
+        className={`absolute bottom-5 left-5 right-5 sm:bottom-8 sm:left-8 sm:right-8 mt-2 text-xs sm:text-sm italic ${isCenter ? 'text-white/85' : 'text-neutral-500 dark:text-neutral-400'
           }`}
         style={{
           transition: 'color 700ms cubic-bezier(0.22, 1, 0.36, 1)',
@@ -446,9 +446,9 @@ export function StaggerTestimonialsSection() {
       >
         <SectionHeader
           id="impresii-heading"
-          eyebrow="Ce Spun Oamenii Despre Modul Nostru de Lucru"
-          title="Cum se simte colaborarea cu RoGrowth"
-          description="Ce apreciază antreprenorii și echipele cu care discutăm: de la diagnosticul onest și prețul fix în scris până la predarea 100% a codului sursă."
+          eyebrow="Testimoniale"
+          title="Ce spun clienții."
+          description="Ce apreciază antreprenorii: diagnosticul onest, prețul fix în scris, 100% proprietate cod."
         />
       </div>
 

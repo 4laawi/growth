@@ -30,7 +30,7 @@ import {
   ServiceDetailModal,
 } from './components/StudioModals';
 import { WhatsAppIcon } from './components/StudioIcons';
-import { X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 export default function App() {
   const [currentRoute, setCurrentRoute] = useState<AppRoute>(() =>
@@ -39,6 +39,7 @@ export default function App() {
       : '/'
   );
   const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isDarkSectionActive, setIsDarkSectionActive] = useState(false);
   const [contactModalOpen, setContactModalOpen] = useState(false);
   const [contactServicePreset, setContactServicePreset] = useState<string>(
@@ -75,16 +76,32 @@ export default function App() {
     };
     const handlePopState = () => {
       setCurrentRoute(resolveAppRoute(window.location.pathname));
+      setMobileMenuOpen(false);
+    };
+    const handleResize = () => {
+      if (window.innerWidth >= 768) {
+        setMobileMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('popstate', handlePopState);
+    window.addEventListener('resize', handleResize, { passive: true });
+    window.addEventListener('keydown', handleKeyDown);
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('keydown', handleKeyDown);
     };
   }, []);
 
   const navigateToRoute = (route: AppRoute, anchorId?: string) => {
+    setMobileMenuOpen(false);
     if (typeof window !== 'undefined' && window.location.pathname !== route) {
       window.history.pushState({}, '', anchorId ? `${route}#${anchorId}` : route);
     }
@@ -104,6 +121,7 @@ export default function App() {
     e: React.MouseEvent<HTMLAnchorElement>,
     anchorId: string
   ) => {
+    setMobileMenuOpen(false);
     if (currentRoute !== '/') {
       e.preventDefault();
       navigateToRoute('/', anchorId);
@@ -111,6 +129,7 @@ export default function App() {
   };
 
   const handleOpenContact = (presetService?: string) => {
+    setMobileMenuOpen(false);
     if (presetService) setContactServicePreset(presetService);
     setContactModalOpen(true);
   };
@@ -135,7 +154,7 @@ export default function App() {
     >
       {/* Sticky 3-Zone Top Bar (Shared Across All Routes) */}
       <header
-        className={`fixed top-0 inset-x-0 z-40 flex items-center justify-between gap-8 px-6 md:px-10 py-4 backdrop-blur-md border-b transition-colors duration-500 ease-out ${effectiveDarkMode
+        className={`fixed top-0 inset-x-0 z-40 flex items-center justify-between gap-3 sm:gap-6 md:gap-8 px-4 sm:px-6 md:px-10 py-3.5 md:py-4 backdrop-blur-md border-b transition-colors duration-500 ease-out ${effectiveDarkMode
             ? 'bg-[#050505]/85 border-white/10'
             : 'bg-white/85 border-neutral-100/80'
           }`}
@@ -222,20 +241,163 @@ export default function App() {
           </a>
         </nav>
 
-        {/* Zone 3: 1 primary action button ("Cere o ofertă" pill) */}
-        <div className="flex items-center shrink-0">
+        {/* Zone 3: 1 primary action button ("Cere o ofertă" pill) + Mobile Hamburger Menu Trigger */}
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           <button
             type="button"
             onClick={() => handleOpenContact()}
-            className={`px-5 py-2 text-[13px] font-semibold text-white rounded-full transition-colors duration-300 whitespace-nowrap shrink-0 cursor-pointer ${effectiveDarkMode
+            className={`px-4 sm:px-5 py-2 text-[12.5px] sm:text-[13px] font-semibold text-white rounded-full transition-colors duration-300 whitespace-nowrap shrink-0 cursor-pointer ${effectiveDarkMode
                 ? 'bg-[#0D5FF9] hover:bg-[#256EFF]'
                 : 'bg-[#141517] hover:bg-[#0D5FF9]'
               }`}
           >
             Cere o ofertă
           </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav-menu"
+            aria-label={
+              mobileMenuOpen
+                ? 'Închide meniul de navigare'
+                : 'Deschide meniul de navigare'
+            }
+            className={`md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border transition-colors duration-200 cursor-pointer shrink-0 ${effectiveDarkMode
+                ? 'border-white/15 bg-white/10 text-white hover:bg-white/20'
+                : 'border-neutral-200/90 bg-neutral-50 text-[#141517] hover:bg-neutral-100'
+              }`}
+          >
+            {mobileMenuOpen ? (
+              <X className="w-4 h-4" />
+            ) : (
+              <Menu className="w-4 h-4" />
+            )}
+          </button>
         </div>
       </header>
+
+      {/* Mobile Navigation Drawer (Phones & Small Tablets) */}
+      {mobileMenuOpen && (
+        <>
+          <div
+            aria-hidden="true"
+            onClick={() => setMobileMenuOpen(false)}
+            className="fixed inset-0 z-30 bg-black/25 backdrop-blur-[2px] md:hidden"
+          />
+          <nav
+            id="mobile-nav-menu"
+            aria-label="Navigare mobilă RoGrowth.ro"
+            className={`fixed top-[66px] inset-x-4 z-40 md:hidden rounded-2xl border p-3 shadow-[0_24px_60px_rgba(0,0,0,0.16)] backdrop-blur-xl transition-colors duration-300 ${effectiveDarkMode
+                ? 'bg-[#0B0C0E]/95 border-white/15 text-white'
+                : 'bg-white/95 border-neutral-200/90 text-[#141517]'
+              }`}
+          >
+            <div className="flex flex-col gap-1">
+              <a
+                href="/creare-siteweb"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToRoute('/creare-siteweb');
+                }}
+                className={`flex items-center justify-between px-4 py-3 min-h-[44px] rounded-xl text-[15px] font-semibold transition-colors ${currentRoute === '/creare-siteweb'
+                    ? 'bg-[#0D5FF9]/10 text-[#0D5FF9]'
+                    : effectiveDarkMode
+                      ? 'text-neutral-200 hover:bg-white/10'
+                      : 'text-[#141517] hover:bg-neutral-100/80'
+                  }`}
+              >
+                <span>Creare Site Web</span>
+                <span className="text-[11px] font-mono-code opacity-60">01</span>
+              </a>
+
+              <a
+                href={currentRoute === '/creare-siteweb' ? '#grila-preturi-site' : '#metodologia'}
+                onClick={(e) => {
+                  if (currentRoute === '/creare-siteweb') {
+                    e.preventDefault();
+                    setMobileMenuOpen(false);
+                    const el = document.getElementById('grila-preturi-site');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  } else {
+                    handleSectionNavClick(e, 'metodologia');
+                  }
+                }}
+                className={`flex items-center justify-between px-4 py-3 min-h-[44px] rounded-xl text-[15px] font-semibold transition-colors ${effectiveDarkMode
+                    ? 'text-neutral-200 hover:bg-white/10'
+                    : 'text-[#141517] hover:bg-neutral-100/80'
+                  }`}
+              >
+                <span>Servicii</span>
+                <span className="text-[11px] font-mono-code opacity-60">02</span>
+              </a>
+
+              <a
+                href={currentRoute === '/creare-siteweb' ? '#referinte-portofoliu' : '#portfolio'}
+                onClick={(e) => {
+                  if (currentRoute === '/creare-siteweb') {
+                    e.preventDefault();
+                    setMobileMenuOpen(false);
+                    const el = document.getElementById('referinte-portofoliu');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  } else {
+                    handleSectionNavClick(e, 'portfolio');
+                  }
+                }}
+                className={`flex items-center justify-between px-4 py-3 min-h-[44px] rounded-xl text-[15px] font-semibold transition-colors ${effectiveDarkMode
+                    ? 'text-neutral-200 hover:bg-white/10'
+                    : 'text-[#141517] hover:bg-neutral-100/80'
+                  }`}
+              >
+                <span>Portofoliu</span>
+                <span className="text-[11px] font-mono-code opacity-60">03</span>
+              </a>
+
+              <a
+                href="/design-system"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToRoute('/design-system');
+                }}
+                className={`flex items-center justify-between px-4 py-3 min-h-[44px] rounded-xl text-[15px] font-semibold transition-colors ${currentRoute === '/design-system'
+                    ? 'bg-[#0D5FF9]/10 text-[#0D5FF9]'
+                    : effectiveDarkMode
+                      ? 'text-neutral-200 hover:bg-white/10'
+                      : 'text-[#141517] hover:bg-neutral-100/80'
+                  }`}
+              >
+                <span>Sistem UI</span>
+                <span className="text-[11px] font-mono-code opacity-60">04</span>
+              </a>
+            </div>
+
+            <div
+              className={`mt-2 pt-2.5 border-t flex items-center justify-between gap-2 px-1 ${effectiveDarkMode ? 'border-white/10' : 'border-neutral-100'
+                }`}
+            >
+              <a
+                href={ROGROWTH_CONTACT.phoneHref}
+                className={`inline-flex items-center px-3 py-2 min-h-[40px] rounded-full text-xs font-mono-code tabular-nums ${effectiveDarkMode
+                    ? 'text-neutral-300 hover:text-white'
+                    : 'text-neutral-600 hover:text-[#141517]'
+                  }`}
+              >
+                {ROGROWTH_CONTACT.phoneDisplay}
+              </a>
+              <a
+                href={ROGROWTH_CONTACT.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors"
+              >
+                <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </nav>
+        </>
+      )}
 
       <main>
         {currentRoute === '/design-system' ? (
@@ -270,13 +432,6 @@ export default function App() {
               onOpenServiceModal={(service) => setSelectedService(service)}
             />
 
-            {/* 2A. Revealing Tilted Figma & Framer Showcase + Interactive "Pick Two" Configurator */}
-            <FigmaFramerShowcaseSection
-              variant="homepage"
-              onOpenContact={handleOpenContact}
-              onSelectProjectById={handleSelectProjectById}
-            />
-
             {/* 2B. Scroll-Driven Crossover Typography & 3-Image Parallax Showcase ("Ninety minutes") */}
             <CrossoverTextSection isDarkMode={effectiveDarkMode} />
 
@@ -285,24 +440,31 @@ export default function App() {
               onOpenContact={handleOpenContact}
             />
 
-            {/* 4. Team & Frameworks Architecture ("O arhitectură construită pe performanță și claritate.") */}
+            {/* 4. Team & Frameworks Architecture ("Arhitectură pentru performanță.") */}
             <TeamSection
               onOpenCareersModal={handleOpenCareers}
               isDarkMode={false}
             />
 
-            {/* 5. Real Portfolio Projects & Case Studies Showcase */}
+            {/* 5. Design & Build Craft Showcase (Figma + Framer/Next.js layered previews) */}
+            <FigmaFramerShowcaseSection
+              variant="homepage"
+              onOpenContact={handleOpenContact}
+              onSelectProjectById={handleSelectProjectById}
+            />
+
+            {/* 6. Real Portfolio Projects & Case Studies Showcase */}
             <DetailsAndPortfolioSection
               onSelectProject={(project) => setSelectedProject(project)}
             />
 
-            {/* 5A. 3 Cobalt Service & Pricing Tables */}
+            {/* 7. What People Say / Impressions Section (Stagger Testimonials) */}
+            <StaggerTestimonialsSection />
+
+            {/* 8. Pricing Tables — after proof, before contact */}
             <PricingTablesSection
               onOpenServiceModal={(service) => setSelectedService(service)}
             />
-
-            {/* 5B. What People Say / Impressions Section (Stagger Testimonials) */}
-            <StaggerTestimonialsSection />
 
             {/* 6. "Construim site-ul afacerii tale?" Collage & Bucharest/National Footer */}
             <InsightsAndContactSection

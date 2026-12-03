@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   MultiplayerCursor,
   OnlinesNotificationBubble,
@@ -11,6 +11,7 @@ import {
   MessageSquarePlus,
   Sparkles,
 } from 'lucide-react';
+import { computeWordSmoothReveal } from '../data/studioData';
 
 interface HeroCanvasProps {
   onOpenContact: (presetService?: string) => void;
@@ -24,6 +25,8 @@ interface CustomComment {
   text: string;
 }
 
+const ROGROWTH_CHARS = 'rogrowth.'.split('');
+
 export function HeroCanvas({
   onOpenContact,
   onSelectProject,
@@ -34,6 +37,67 @@ export function HeroCanvas({
   const [customComments, setCustomComments] = useState<CustomComment[]>([]);
   const [commentDraft, setCommentDraft] = useState('');
   const [showCommentInput, setShowCommentInput] = useState(false);
+
+  // Per-character stagger reveal for "rogrowth." wordmark
+  const wordmarkRef = useRef<HTMLHeadingElement>(null);
+  const charSpanRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const [revealProgress, setRevealProgress] = useState(0);
+  const [isRevealed, setIsRevealed] = useState(false);
+
+  useEffect(() => {
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      setRevealProgress(1);
+      setIsRevealed(true);
+      return;
+    }
+
+    const el = wordmarkRef.current;
+    if (!el) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry.isIntersecting && !isRevealed) {
+          setIsRevealed(true);
+          // Animate progress from 0 to 1 over ~1.2s
+          let start: number | null = null;
+          const duration = 1200;
+          const animate = (now: number) => {
+            if (!start) start = now;
+            const progress = Math.min(1, (now - start) / duration);
+            setRevealProgress(progress);
+            if (progress < 1) {
+              requestAnimationFrame(animate);
+            }
+          };
+          requestAnimationFrame(animate);
+        }
+      },
+      { threshold: 0.3, rootMargin: '0px 0px -20% 0px' }
+    );
+
+    io.observe(el);
+    return () => io.disconnect();
+  }, [isRevealed]);
+
+  // Apply per-character styles on each render
+  useEffect(() => {
+    ROGROWTH_CHARS.forEach((_, idx) => {
+      const el = charSpanRefs.current[idx];
+      if (!el) return;
+      const w = computeWordSmoothReveal(revealProgress, idx, ROGROWTH_CHARS.length, 4.0);
+      const translateY = (1 - w) * 12;
+      const opacity = 0.1 + 0.9 * w;
+      const scale = 0.96 + 0.04 * w;
+      el.style.opacity = opacity.toFixed(3);
+      el.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) scale(${scale.toFixed(3)})`;
+    });
+  }, [revealProgress]);
 
   const handleAddCommentSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -56,7 +120,7 @@ export function HeroCanvas({
     <section
       id="inicio"
       aria-label="Canvas principal interactiv RoGrowth.ro"
-      className={`relative min-h-[820px] lg:h-[880px] w-full overflow-hidden flex flex-col items-center justify-center pt-20 pb-20 transition-colors duration-500 ${
+      className={`relative min-h-[620px] sm:min-h-[760px] lg:h-[880px] w-full overflow-hidden flex flex-col items-center justify-center pt-24 pb-20 transition-colors duration-500 ${
         aiMode && showGrid ? 'bg-onlines-grid' : 'bg-white'
       }`}
     >
@@ -89,8 +153,8 @@ export function HeroCanvas({
       </div>
 
       {/* Central "rogrowth." wordmark with Figma bounding box & concise value focal point */}
-      <div className="relative z-20 flex flex-col items-center">
-        <div className="relative px-8 md:px-16 pt-4 pb-8 md:pt-6 md:pb-11">
+      <div className="relative z-20 flex flex-col items-center max-w-full px-4">
+        <div className="relative px-5 sm:px-8 md:px-16 pt-4 pb-8 md:pt-6 md:pb-11 max-w-full">
           {aiMode && (
             <>
               <div
@@ -109,9 +173,9 @@ export function HeroCanvas({
               <button
                 type="button"
                 onClick={() => onOpenContact()}
-                className="absolute -bottom-4 left-1/2 -translate-x-1/2 z-30 px-5 py-1.5 rounded-full bg-[#0D5FF9] hover:bg-[#004AD9] text-white text-[12px] font-semibold tracking-tight shadow-[0_8px_22px_rgba(13,95,249,0.28)] whitespace-nowrap cursor-pointer transition-transform duration-200 hover:scale-105"
+                className="absolute -bottom-4 left-1/2 -translate-x-1/2 z-30 px-4 sm:px-5 py-1.5 rounded-full bg-[#0D5FF9] hover:bg-[#004AD9] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(13,95,249,0.35)] text-white text-[11px] sm:text-[12px] font-semibold tracking-tight shadow-[0_8px_22px_rgba(13,95,249,0.28)] whitespace-nowrap max-w-[calc(100vw-2.5rem)] truncate cursor-pointer transition-all duration-200 btn-magnetic"
               >
-                Site-uri Web & E-Commerce · De la €300 →
+                Site Web de la €300 →
               </button>
             </>
           )}
@@ -149,8 +213,26 @@ export function HeroCanvas({
             </div>
           )}
 
-          <h1 className="text-[clamp(4.2rem,13vw,12.6rem)] font-extrabold tracking-[-0.055em] leading-[0.86] text-[#141517] select-none text-center">
-            rogrowth.
+          <h1
+            ref={wordmarkRef}
+            className="text-[clamp(2.85rem,13vw,12.6rem)] font-extrabold tracking-[-0.055em] leading-[0.86] text-[#141517] select-none text-center"
+          >
+            {ROGROWTH_CHARS.map((char, idx) => (
+              <span
+                key={idx}
+                ref={(el) => {
+                  charSpanRefs.current[idx] = el;
+                }}
+                style={{
+                  opacity: 0.1,
+                  transform: 'translate3d(0, 12px, 0) scale(0.96)',
+                  display: 'inline-block',
+                  willChange: 'transform,opacity',
+                }}
+              >
+                {char}
+              </span>
+            ))}
             <span className="sr-only">
               {' '}
               — Agenție de Creare Site Web, Web Design, Magazine Online și Marketing Digital în București și toată România
@@ -254,7 +336,7 @@ export function HeroCanvas({
 
       {/* Popover input for adding a canvas comment */}
       {showCommentInput && (
-        <div className="fixed bottom-20 left-6 z-50 bg-white rounded-2xl p-4 shadow-2xl border border-neutral-200 w-72">
+        <div className="fixed bottom-20 left-4 right-4 sm:right-auto sm:left-6 z-50 bg-white rounded-2xl p-4 shadow-2xl border border-neutral-200 sm:w-72">
           <form onSubmit={handleAddCommentSubmit} className="space-y-2.5">
             <label htmlFor="canvas-comment-input" className="block text-xs font-semibold text-[#141517]">
               Lasă o notă pe canvas-ul RoGrowth.ro

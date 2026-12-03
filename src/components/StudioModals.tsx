@@ -265,10 +265,10 @@ export function ContactModal({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Scrie pe WhatsApp la ${ROGROWTH_CONTACT.phoneDisplay}`}
-                  className="px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                  className="px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(5,150,105,0.35)] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-all duration-200 whitespace-nowrap btn-magnetic"
                 >
                   <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
-                  <span>WhatsApp</span>
+                  <span>WhatsApp →</span>
                 </a>
                 <a
                   href={ROGROWTH_CONTACT.phoneHref}
@@ -289,9 +289,9 @@ export function ContactModal({
                 </button>
                 <button
                   type="submit"
-                  className="px-7 py-3 rounded-full bg-[#0D5FF9] hover:bg-[#004AD9] text-white text-sm font-semibold shadow-[0_10px_25px_rgba(13,95,249,0.28)] transition-colors cursor-pointer"
+                  className="px-7 py-3 rounded-full bg-[#0D5FF9] hover:bg-[#004AD9] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(13,95,249,0.35)] text-white text-sm font-semibold shadow-[0_10px_25px_rgba(13,95,249,0.28)] transition-all duration-200 cursor-pointer btn-magnetic"
                 >
-                  Trimite cererea de ofertă
+                  Cere ofertă
                 </button>
               </div>
             </div>

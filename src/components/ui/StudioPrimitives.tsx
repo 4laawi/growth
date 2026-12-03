@@ -126,7 +126,7 @@ export function FigmaSelectionFrame({
         <button
           type="button"
           onClick={onBadgeClick}
-          className="absolute -bottom-4 left-1/2 -translate-x-1/2 z-30 px-5 py-1.5 rounded-full bg-[#0D5FF9] hover:bg-[#004AD9] text-white text-[12px] font-semibold tracking-tight shadow-[0_8px_22px_rgba(13,95,249,0.28)] whitespace-nowrap cursor-pointer transition-transform duration-200 hover:scale-105"
+          className="absolute -bottom-4 left-1/2 -translate-x-1/2 z-30 px-4 sm:px-5 py-1.5 rounded-full bg-[#0D5FF9] hover:bg-[#004AD9] text-white text-[11px] sm:text-[12px] font-semibold tracking-tight shadow-[0_8px_22px_rgba(13,95,249,0.28)] whitespace-nowrap max-w-[calc(100vw-2.5rem)] truncate cursor-pointer transition-transform duration-200 hover:scale-105"
         >
           {badgeLabel}
         </button>
@@ -238,7 +238,7 @@ export function PricingTierCard({
           }
         }}
         aria-label={`${card.title} (${card.priceBadge}) — Vezi detalii și livrabile`}
-        className={`group relative rounded-2xl p-7 md:p-8 min-h-[500px] lg:min-h-[530px] text-white flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-[0_18px_40px_rgba(13,95,249,0.16)] cursor-pointer flex-1 ${bgStyles}`}
+        className={`group relative rounded-2xl p-6 sm:p-7 md:p-8 min-h-[420px] md:min-h-[500px] lg:min-h-[530px] text-white flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-[0_18px_40px_rgba(13,95,249,0.16)] cursor-pointer flex-1 ${bgStyles}`}
       >
         <div>
           {/* Top Index */}
@@ -609,7 +609,7 @@ export function MacBookHardwareFrame({
   return (
     <div className={`w-full ${className}`}>
       <div className="rounded-t-[20px] bg-[#0A0A0C] p-3 pb-0 border-t border-x border-neutral-700 shadow-2xl">
-        <div className="rounded-t-[12px] bg-gradient-to-br from-[#0D5FF9] via-[#1C64F2] to-[#3B76F6] aspect-[16/10.5] p-6 flex flex-col justify-between relative overflow-hidden">
+        <div className="rounded-t-[12px] bg-gradient-to-br from-[#0D5FF9] via-[#1C64F2] to-[#3B76F6] min-h-[250px] sm:min-h-0 sm:aspect-[16/10.5] p-4 sm:p-6 flex flex-col justify-between relative overflow-hidden">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-20 h-3 bg-[#0A0A0C] rounded-b-lg" />
           {children}
         </div>

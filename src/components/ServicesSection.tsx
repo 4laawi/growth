@@ -4,10 +4,15 @@ import {
   ServiceCardItem,
   computeManifestoScrollState,
   computeWordSmoothReveal,
+  computeStaggerDelayMs,
 } from '../data/studioData';
 import { PricingTierCard } from './ui/StudioPrimitives';
 
 interface ServicesSectionProps {
+  // Manifesto only — pricing moved to PricingTablesSection
+}
+
+interface PricingTablesSectionProps {
   onOpenServiceModal: (service: ServiceCardItem) => void;
 }
 
@@ -45,7 +50,7 @@ const TOTAL_WORDS = MANIFESTO_WORDS.length + SUB_WORDS.length;
 const ACCENT_WORD_INDICES = new Set([5, 6, 7]); // "orientate spre conversie"
 const UNDERLINE_WORD_INDICES = new Set([11]); // "România."
 
-export function ServicesSection({ onOpenServiceModal }: ServicesSectionProps) {
+export function ServicesSection({}: ServicesSectionProps) {
   const manifestoTrackRef = useRef<HTMLDivElement>(null);
   const stageContainerRef = useRef<HTMLDivElement>(null);
   const ambientAuraRef = useRef<HTMLDivElement>(null);
@@ -347,7 +352,7 @@ export function ServicesSection({ onOpenServiceModal }: ServicesSectionProps) {
 
 export function PricingTablesSection({
   onOpenServiceModal,
-}: ServicesSectionProps) {
+}: PricingTablesSectionProps) {
   return (
     <section
       id="pachete-preturi"
@@ -355,30 +360,23 @@ export function PricingTablesSection({
       aria-labelledby="pricing-heading"
       className="bg-transparent pt-8 pb-20 lg:pt-10 lg:pb-24 transition-colors duration-500 ease-out"
     >
-      {/* Centered Pricing Anchor Cue Near Pricing Table */}
-      <div className="flex flex-col items-center gap-3 mb-14 lg:mb-16">
-        <div
-          aria-hidden="true"
-          className="w-28 h-[2px] bg-[#0D5FF9] rounded-full"
-        />
-        <a
-          href="#pachete-preturi-cards"
-          className="text-[11.5px] font-mono-code text-neutral-400 hover:text-[#141517] transition-colors whitespace-nowrap"
-        >
-          Pachete &amp; prețuri mai jos ↓
-        </a>
+      {/* Trust Strip — Authentic Boutique Capacity */}
+      <div className="max-w-[1240px] mx-auto px-6 md:px-12 lg:px-20 mb-10">
+        <p className="text-xs font-mono-code text-[#0D5FF9] text-center tracking-widest uppercase">
+          4 proiecte/lună · 100% proprietate client · Garanție 30 zile post-lansare
+        </p>
       </div>
 
       <div className="max-w-[1240px] mx-auto px-6 md:px-12 lg:px-20">
         <div className="mb-12">
           <p className="text-xs font-mono-code uppercase tracking-widest text-[#0D5FF9] mb-2">
-            Pachete &amp; Prețuri
+            Prețuri fixe · În scris
           </p>
           <h2
             id="pricing-heading"
             className="text-[clamp(2rem,4vw,3.3rem)] font-extrabold tracking-[-0.035em] leading-[1.06] text-[#141517]"
           >
-            Pachete transparente, fără costuri ascunse
+            Prețuri fixe. Fără costuri ascunse. Gata de lansat.
           </h2>
         </div>
 
@@ -386,15 +384,147 @@ export function PricingTablesSection({
           id="pachete-preturi-cards"
           className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7 items-stretch scroll-mt-24"
         >
-          {SERVICE_CARDS.map((card) => (
-            <PricingTierCard
+          {SERVICE_CARDS.map((card, idx) => (
+            <div
               key={card.id}
-              card={card}
-              onSelect={onOpenServiceModal}
-            />
+              style={{
+                transitionDelay: `${computeStaggerDelayMs(idx, 90, 270)}ms`,
+              }}
+              className={`transition-all duration-700 ease-out opacity-100 translate-y-0`}
+            >
+              <PricingTierCardCRO
+                card={card}
+                index={idx}
+                onSelect={onOpenServiceModal}
+              />
+            </div>
           ))}
+        </div>
+
+        {/* Payment Terms Strip */}
+        <div className="mt-10 pt-6 border-t border-neutral-200/80 flex flex-wrap items-center justify-center gap-4 text-xs text-neutral-500">
+          <span className="font-semibold text-[#141517]">Termeni:</span>
+          <span className="tabular-nums font-mono-code text-[#0D5FF9]">30% avans</span>
+          <span aria-hidden="true">·</span>
+          <span className="tabular-nums font-mono-code text-[#0D5FF9]">70% la live</span>
+          <span aria-hidden="true">·</span>
+          <span className="font-mono-code text-[#0D5FF9]">2 revizii incluse</span>
         </div>
       </div>
     </section>
   );
+}
+
+// CRO-enhanced PricingTierCard with value anchoring + authentic scarcity
+function PricingTierCardCRO({
+  card,
+  index,
+  onSelect,
+}: {
+  card: ServiceCardItem;
+  index: number;
+  onSelect: (card: ServiceCardItem) => void;
+}) {
+  const isMostPopular = card.id === 'conversie';
+  const isEntry = card.id === 'prezentare';
+  const isScale = card.id === 'ecommerce';
+
+  const badgeLabel = isMostPopular
+    ? '🔸 Cel mai ales'
+    : isEntry
+    ? 'Punct de plecare'
+    : 'Pentru scalare';
+
+  const scarcityNote = isMostPopular
+    ? 'Limitat la 4 proiecte/lună pentru calitate'
+    : '';
+
+  const bgStyles = getPricingVariantClasses(card.variant);
+
+  return (
+    <div className="flex flex-col">
+      <div
+        onClick={() => onSelect(card)}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onSelect(card);
+          }
+        }}
+        aria-label={`${card.title} (${card.priceBadge}) — Selectează acest pachet`}
+        className={`group relative rounded-2xl p-6 sm:p-7 md:p-8 min-h-[420px] md:min-h-[500px] lg:min-h-[530px] text-white flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-[0_18px_40px_rgba(13,95,249,0.16)] cursor-pointer flex-1 ${bgStyles}`}
+      >
+        <div>
+          {/* Top Index + Badge */}
+          <div className="flex items-center justify-between text-xs font-mono-code text-white/80 pb-4 mb-5 border-b border-white/15">
+            <span>{card.number}. PACHET</span>
+            {index === 1 && (
+              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-white/20 text-white">
+                {badgeLabel}
+              </span>
+            )}
+          </div>
+
+          {/* Prominent Price Display */}
+          <div className="mb-4">
+            <span className="text-[28px] lg:text-[32px] font-extrabold tracking-tight text-white tabular-nums block">
+              {card.priceBadge}
+            </span>
+            {scarcityNote && (
+              <p className="mt-1.5 text-[11px] font-mono-code text-white/70">
+                {scarcityNote}
+              </p>
+            )}
+          </div>
+
+          <h3 className="text-[20px] lg:text-[22px] font-bold tracking-[-0.025em] leading-[1.2] mb-3 text-balance">
+            {card.title}
+          </h3>
+
+          <p className="text-[13px] lg:text-[13.5px] text-white/85 leading-relaxed font-normal mb-5">
+            {card.cardDescription}
+          </p>
+
+          {/* Concrete Deliverables directly visible on card */}
+          <ul className="space-y-2.5 border-t border-white/15 pt-4 text-[12.5px] text-white/95">
+            {card.deliverables.slice(0, 3).map((item, i) => (
+              <li key={i} className="flex items-start gap-2">
+                <svg className="w-3.5 h-3.5 text-sky-200 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" /></svg>
+                <span className="leading-snug">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="pt-7 flex items-center justify-between">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelect(card);
+            }}
+            className="w-full px-5 py-3 rounded-full bg-white text-[#0D5FF9] hover:bg-neutral-100 text-[13px] font-bold tracking-tight transition-colors whitespace-nowrap shrink-0 cursor-pointer text-center shadow-sm"
+          >
+            Selectează acest pachet
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Helper imported from StudioPrimitives - re-exported locally to avoid circular import
+function getPricingVariantClasses(variant: ServiceCardItem['variant']): string {
+  switch (variant) {
+    case 'prezentare':
+      return 'bg-gradient-to-br from-[#141517] via-[#1A1B1E] to-[#141517]';
+    case 'conversie':
+      return 'bg-gradient-to-br from-[#0D5FF9] via-[#1C64F2] to-[#0D5FF9] relative';
+    case 'ecommerce':
+      return 'bg-gradient-to-br from-[#5E5CE6] via-[#6D6AEE] to-[#5E5CE6]';
+    default:
+      return 'bg-gradient-to-br from-[#141517] via-[#1A1B1E] to-[#141517]';
+  }
 }

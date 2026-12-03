@@ -18,11 +18,9 @@ import {
   ROGROWTH_GUARANTEE_METRICS,
   TECH_PLATFORM_STANDARDS,
   TECHNICAL_ANATOMY_PILLARS,
-  WEBSITE_TYPE_CAROUSEL_ITEMS,
   WEBSITE_TYPES_CATALOG,
   buildCreareSiteWebJsonLd,
 } from '../data/creareSiteWebData';
-import ArcCardCarousel from '../components/ui/arc-card-carousel';
 import { RoGrowthWordmarkFooter } from '../components/ui/wordmark-footer';
 import { StaggerTestimonialsSection } from '../components/ui/stagger-testimonials';
 import { FigmaFramerShowcaseSection } from '../components/ui/figma-framer-showcase';
@@ -32,7 +30,6 @@ import {
   ElectricFaqAccordion,
   FigmaSelectionFrame,
   MacBookHardwareFrame,
-  PricingTierCard,
   SectionHeader,
   useSectionReveal,
 } from '../components/ui/StudioPrimitives';
@@ -49,7 +46,6 @@ import {
   Check,
   CheckCircle2,
   Grid,
-  Layers,
   MapPin,
   MessageSquarePlus,
   MousePointer,
@@ -90,7 +86,7 @@ const CREARE_UNDERLINE_INDEX = 11;
 
 const CREARE_SUB_WORDS = [
   'Fără',
-  'pachete',
+  'șabloane',
   'rigide.',
   'Cod',
   'verificat',
@@ -105,6 +101,8 @@ const CREARE_SUB_WORDS = [
 
 const TOTAL_CREARE_WORDS =
   CREARE_MANIFESTO_WORDS.length + CREARE_SUB_WORDS.length;
+
+const CREARE_H1_CHARS = 'creare site web.'.split('');
 
 export function CreareSiteWebPage({
   isDarkMode = false,
@@ -143,6 +141,12 @@ export function CreareSiteWebPage({
   const [inlineErrors, setInlineErrors] = useState<Record<string, string>>({});
   const [inlineSubmitted, setInlineSubmitted] = useState(false);
 
+  // Per-character stagger reveal for "creare site web." wordmark
+  const heroWordmarkRef = useRef<HTMLHeadingElement>(null);
+  const heroCharSpanRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const [heroRevealProgress, setHeroRevealProgress] = useState(0);
+  const [heroIsRevealed, setHeroIsRevealed] = useState(false);
+
   // Scroll-reveal Manifesto state (60fps smoothstep wave)
   const manifestoTrackRef = useRef<HTMLDivElement>(null);
   const [scrollState, setScrollState] = useState(() => ({
@@ -155,6 +159,61 @@ export function CreareSiteWebPage({
   const targetProgressRef = useRef(0);
   const currentProgressRef = useRef(0);
   const rafIdRef = useRef<number | null>(null);
+
+  // Per-character stagger reveal for Hero wordmark
+  useEffect(() => {
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      setHeroRevealProgress(1);
+      setHeroIsRevealed(true);
+      return;
+    }
+
+    const el = heroWordmarkRef.current;
+    if (!el) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry.isIntersecting && !heroIsRevealed) {
+          setHeroIsRevealed(true);
+          let start: number | null = null;
+          const duration = 1200;
+          const animate = (now: number) => {
+            if (!start) start = now;
+            const progress = Math.min(1, (now - start) / duration);
+            setHeroRevealProgress(progress);
+            if (progress < 1) {
+              requestAnimationFrame(animate);
+            }
+          };
+          requestAnimationFrame(animate);
+        }
+      },
+      { threshold: 0.3, rootMargin: '0px 0px -20% 0px' }
+    );
+
+    io.observe(el);
+    return () => io.disconnect();
+  }, [heroIsRevealed]);
+
+  // Apply per-character styles on each render
+  useEffect(() => {
+    CREARE_H1_CHARS.forEach((_, idx) => {
+      const el = heroCharSpanRefs.current[idx];
+      if (!el) return;
+      const w = computeWordSmoothReveal(heroRevealProgress, idx, CREARE_H1_CHARS.length, 4.0);
+      const translateY = (1 - w) * 12;
+      const opacity = 0.1 + 0.9 * w;
+      const scale = 0.96 + 0.04 * w;
+      el.style.opacity = opacity.toFixed(3);
+      el.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) scale(${scale.toFixed(3)})`;
+    });
+  }, [heroRevealProgress]);
 
   // Scroll-driven Dark Mode refs & state for Block 03 (#standard-tehnic-seo)
   const anatomySectionRef = useRef<HTMLElement>(null);
@@ -366,7 +425,7 @@ export function CreareSiteWebPage({
         id="creare-site-hero"
         data-theme-section="true"
         aria-label="Creare site web profesional RoGrowth.ro"
-        className={`relative min-h-[820px] lg:h-[880px] w-full overflow-hidden flex flex-col items-center justify-center pt-20 pb-20 transition-colors duration-500 ease-out ${studioMode && showGrid
+        className={`relative min-h-[620px] sm:min-h-[760px] lg:h-[880px] w-full overflow-hidden flex flex-col items-center justify-center pt-24 pb-20 transition-colors duration-500 ease-out ${studioMode && showGrid
             ? effectiveDark
               ? 'bg-transparent'
               : 'bg-onlines-grid'
@@ -454,10 +513,28 @@ export function CreareSiteWebPage({
                 const el = document.getElementById('grila-preturi-site');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="px-8 md:px-16 pt-4 pb-8 md:pt-6 md:pb-11 text-center"
+              className="px-5 sm:px-8 md:px-16 pt-4 pb-8 md:pt-6 md:pb-11 text-center max-w-full"
             >
-              <h1 className="text-[clamp(3.2rem,9.8vw,9.2rem)] font-extrabold tracking-[-0.055em] leading-[0.86] text-[#141517] select-none text-center">
-                creare site web.
+              <h1
+                ref={heroWordmarkRef}
+                className="text-[clamp(2.35rem,9.8vw,9.2rem)] font-extrabold tracking-[-0.055em] leading-[0.86] text-[#141517] select-none text-center"
+              >
+                {CREARE_H1_CHARS.map((char, idx) => (
+                  <span
+                    key={idx}
+                    ref={(el) => {
+                      heroCharSpanRefs.current[idx] = el;
+                    }}
+                    style={{
+                      opacity: 0.1,
+                      transform: 'translate3d(0, 12px, 0) scale(0.96)',
+                      display: 'inline-block',
+                      willChange: 'transform,opacity',
+                    }}
+                  >
+                    {char}
+                  </span>
+                ))}
                 <span className="sr-only">
                   {' '}
                   — Site de prezentare, generare lead-uri, sisteme de programări și magazine online în București și toată România
@@ -756,7 +833,7 @@ export function CreareSiteWebPage({
           </div>
         </div>
 
-        {/* Part 2B: 3-Tier Transparent Pricing Cards */}
+        {/* Part 2B: 3-Tier Transparent Pricing Cards — CRO Optimized */}
         <div
           id="grila-preturi-site"
           ref={pricingRevealRef}
@@ -765,10 +842,16 @@ export function CreareSiteWebPage({
               : 'opacity-0 translate-y-4'
             }`}
         >
+          {/* Trust Strip — Authentic Boutique Capacity */}
+          <div className="mb-10">
+            <p className="text-xs font-mono-code text-[#0D5FF9] text-center tracking-widest uppercase">
+              4 proiecte/lună · 100% proprietate client · Garanție 30 zile post-lansare
+            </p>
+          </div>
+
           <SectionHeader
-            eyebrow="Prețuri Fixe Agreate în Scris · 0 Costuri Ascunse"
-            title="Cât costă crearea unui site web în 2026?"
-            description="Fără pachete rigide umflate artificial. Alegem împreună încadrarea corectă după complexitatea reală a afacerii tale."
+            eyebrow="Prețuri fixe · În scris"
+            title="Prețuri fixe. Fără costuri ascunse. Gata de lansat."
             className="mb-12"
           />
 
@@ -784,60 +867,34 @@ export function CreareSiteWebPage({
                     : 'opacity-0 translate-y-4'
                   }`}
               >
-                <PricingTierCard
+                <PricingTierCardCRO
                   card={card}
+                  index={idx}
                   onSelect={(selected) => onOpenServiceModal(selected)}
                 />
               </div>
             ))}
           </div>
 
-          {/* Minimalist Unboxed Commercial Contract Terms Strip */}
-          <div className="mt-8 pt-6 border-t border-neutral-200/80 dark:border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs text-neutral-500 dark:text-neutral-400 transition-colors duration-500">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span className="font-semibold text-[#141517] dark:text-white transition-colors duration-500">
-                Termeni de plată standard:
-              </span>
-              <span className="tabular-nums">
-                30% avans la semnare / 70% la finalizare și lansare
-              </span>
-              <span aria-hidden="true">·</span>
-              <span className="tabular-nums">
-                Proiecte mari etapizate: 30% avans / 40% după aprobarea vizuală / 30% înainte de live
-              </span>
-            </div>
-            <div className="font-mono-code text-[11px] text-[#0D5FF9] dark:text-[#7DD3FC]">
-              2 runde majore de revizii incluse în contract
-            </div>
+          {/* Payment Terms Strip */}
+          <div className="mt-10 pt-6 border-t border-neutral-200/80 dark:border-white/10 flex flex-wrap items-center justify-center gap-4 text-xs text-neutral-500 dark:text-neutral-400 transition-colors duration-500">
+            <span className="font-semibold text-[#141517] dark:text-white">Termeni:</span>
+            <span className="tabular-nums font-mono-code text-[#0D5FF9] dark:text-[#7DD3FC]">30% avans</span>
+            <span aria-hidden="true">·</span>
+            <span className="tabular-nums font-mono-code text-[#0D5FF9] dark:text-[#7DD3FC]">70% la live</span>
+            <span aria-hidden="true">·</span>
+            <span className="font-mono-code text-[#0D5FF9] dark:text-[#7DD3FC]">2 revizii incluse</span>
           </div>
         </div>
 
-        {/* Part 2B.2: Revealing Tilted Figma & Framer Showcase + Interactive "Pick Two" Configurator */}
+        {/* Part 2C: Design & Build Craft Showcase (Figma + Framer/Next.js layered previews) */}
         <FigmaFramerShowcaseSection
           variant="creare-site"
           onOpenContact={handlePreselectAndScrollToForm}
           onSelectProjectById={handleSelectProjectById}
         />
 
-        {/* Part 2C: Arc Card Carousel — Minimalist Visual Wheel of Website Types */}
-        <div
-          id="galerie-tipuri-site"
-          data-theme-section="true"
-          className="bg-transparent transition-colors duration-500 ease-out"
-        >
-          <ArcCardCarousel
-            items={WEBSITE_TYPE_CAROUSEL_ITEMS}
-            height="100svh"
-            scrollPerCard={0.55}
-            step={19}
-            radius={12}
-            caption={true}
-            loop={false}
-            ariaLabel="Carusel tipuri de site-uri web pe industrii în România"
-          />
-        </div>
-
-        {/* Part 2D: Minimalist 6-Website-Type Interactive Studio Selector (Zero Card Clutter) */}
+        {/* Part 2D: Minimalist 6-Website-Type Interactive Studio Selector */}
         <div
           id="tipuri-site"
           ref={typesRevealRef}
@@ -948,9 +1005,9 @@ export function CreareSiteWebPage({
                       activeWebsiteType.presetServiceOption
                     )
                   }
-                  className="px-6 py-3 rounded-full bg-[#0D5FF9] hover:bg-[#004AD9] text-white text-xs font-semibold tracking-tight transition-colors inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shadow-[0_8px_22px_rgba(13,95,249,0.22)]"
+                  className="px-6 py-3 rounded-full bg-[#0D5FF9] hover:bg-[#004AD9] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(13,95,249,0.35)] text-white text-xs font-semibold tracking-tight transition-all duration-200 inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shadow-[0_8px_22px_rgba(13,95,249,0.22)] btn-magnetic"
                 >
-                  <span>Solicită ofertă: {activeWebsiteType.shortTitle}</span>
+                  <span>Cere ofertă: {activeWebsiteType.shortTitle}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -1055,7 +1112,7 @@ export function CreareSiteWebPage({
                       'Site avansat orientat spre conversie (€700 – €1.200)'
                     )
                   }
-                  className="px-7 py-3.5 rounded-full bg-[#0D5FF9] hover:bg-[#256EFF] text-white text-[14px] font-semibold tracking-tight transition-all duration-200 shadow-[0_10px_30px_rgba(13,95,249,0.35)] whitespace-nowrap shrink-0 cursor-pointer"
+                  className="px-6 sm:px-7 py-3.5 rounded-full bg-[#0D5FF9] hover:bg-[#256EFF] text-white text-[13.5px] sm:text-[14px] font-semibold tracking-tight transition-all duration-200 shadow-[0_10px_30px_rgba(13,95,249,0.35)] max-w-full text-center sm:whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Solicită diagnostic gratuit pentru site-ul tău
                 </button>
@@ -1615,9 +1672,9 @@ export function CreareSiteWebPage({
                   <div className="flex flex-wrap items-center gap-2.5">
                     <button
                       type="submit"
-                      className="px-7 py-3.5 rounded-full bg-[#0D5FF9] hover:bg-[#004AD9] text-white text-sm font-semibold tracking-tight transition-all duration-200 shadow-[0_10px_25px_rgba(13,95,249,0.25)] inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
+                      className="px-7 py-3.5 rounded-full bg-[#0D5FF9] hover:bg-[#004AD9] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(13,95,249,0.35)] text-white text-sm font-semibold tracking-tight transition-all duration-200 shadow-[0_10px_25px_rgba(13,95,249,0.25)] inline-flex items-center gap-2 cursor-pointer whitespace-nowrap btn-magnetic"
                     >
-                      <span>Solicită oferta în scris</span>
+                      <span>Cere ofertă</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
 
@@ -1626,10 +1683,10 @@ export function CreareSiteWebPage({
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Scrie pe WhatsApp la ${ROGROWTH_CONTACT.phoneDisplay}`}
-                      className="px-5 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold tracking-tight transition-colors shadow-[0_8px_20px_rgba(5,150,105,0.22)] inline-flex items-center gap-2 whitespace-nowrap"
+                      className="px-5 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(5,150,105,0.35)] text-white text-sm font-semibold tracking-tight transition-all duration-200 shadow-[0_8px_20px_rgba(5,150,105,0.22)] inline-flex items-center gap-2 whitespace-nowrap btn-magnetic"
                     >
                       <WhatsAppIcon className="w-4 h-4 shrink-0" />
-                      <span>WhatsApp</span>
+                      <span>WhatsApp →</span>
                     </a>
                   </div>
 
@@ -1676,7 +1733,7 @@ export function CreareSiteWebPage({
 
       {/* Popover input for adding a canvas comment */}
       {showCommentInput && (
-        <div className="fixed bottom-20 left-6 z-50 bg-white rounded-2xl p-4 shadow-2xl border border-neutral-200 w-72">
+        <div className="fixed bottom-20 left-4 right-4 sm:right-auto sm:left-6 z-50 bg-white rounded-2xl p-4 shadow-2xl border border-neutral-200 sm:w-72">
           <form onSubmit={handleAddCommentSubmit} className="space-y-2.5">
             <label
               htmlFor="creare-canvas-comment-input"
@@ -1763,4 +1820,118 @@ export function CreareSiteWebPage({
       </div>
     </div>
   );
+}
+
+// CRO-enhanced PricingTierCard for Creare Site Web page
+function PricingTierCardCRO({
+  card,
+  index,
+  onSelect,
+}: {
+  card: ServiceCardItem;
+  index: number;
+  onSelect: (card: ServiceCardItem) => void;
+}) {
+  const isMostPopular = card.id === 'conversie';
+  const isEntry = card.id === 'prezentare';
+  const isScale = card.id === 'ecommerce';
+
+  const badgeLabel = isMostPopular
+    ? '🔸 Cel mai ales'
+    : isEntry
+    ? 'Punct de plecare'
+    : 'Pentru scalare';
+
+  const scarcityNote = isMostPopular
+    ? 'Limitat la 4 proiecte/lună pentru calitate'
+    : '';
+
+  const bgStyles = getPricingVariantClasses(card.variant);
+
+  return (
+    <div className="flex flex-col">
+      <div
+        onClick={() => onSelect(card)}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onSelect(card);
+          }
+        }}
+        aria-label={`${card.title} (${card.priceBadge}) — Selectează acest pachet`}
+        className={`group relative rounded-2xl p-6 sm:p-7 md:p-8 min-h-[420px] md:min-h-[500px] lg:min-h-[530px] text-white flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-[0_18px_40px_rgba(13,95,249,0.16)] cursor-pointer flex-1 ${bgStyles}`}
+      >
+        <div>
+          {/* Top Index + Badge */}
+          <div className="flex items-center justify-between text-xs font-mono-code text-white/80 pb-4 mb-5 border-b border-white/15">
+            <span>{card.number}. PACHET</span>
+            {index === 1 && (
+              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-white/20 text-white">
+                {badgeLabel}
+              </span>
+            )}
+          </div>
+
+          {/* Prominent Price Display */}
+          <div className="mb-4">
+            <span className="text-[28px] lg:text-[32px] font-extrabold tracking-tight text-white tabular-nums block">
+              {card.priceBadge}
+            </span>
+            {scarcityNote && (
+              <p className="mt-1.5 text-[11px] font-mono-code text-white/70">
+                {scarcityNote}
+              </p>
+            )}
+          </div>
+
+          <h3 className="text-[20px] lg:text-[22px] font-bold tracking-[-0.025em] leading-[1.2] mb-3 text-balance">
+            {card.title}
+          </h3>
+
+          <p className="text-[13px] lg:text-[13.5px] text-white/85 leading-relaxed font-normal mb-5">
+            {card.cardDescription}
+          </p>
+
+          {/* Concrete Deliverables directly visible on card */}
+          <ul className="space-y-2.5 border-t border-white/15 pt-4 text-[12.5px] text-white/95">
+            {card.deliverables.slice(0, 3).map((item, i) => (
+              <li key={i} className="flex items-start gap-2">
+                <svg className="w-3.5 h-3.5 text-sky-200 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" /></svg>
+                <span className="leading-snug">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="pt-7 flex items-center justify-between">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelect(card);
+            }}
+            className="w-full px-5 py-3 rounded-full bg-white text-[#0D5FF9] hover:bg-neutral-100 text-[13px] font-bold tracking-tight transition-colors whitespace-nowrap shrink-0 cursor-pointer text-center shadow-sm"
+          >
+            Selectează acest pachet
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Helper imported from StudioPrimitives - re-exported locally to avoid circular import
+function getPricingVariantClasses(variant: ServiceCardItem['variant']): string {
+  switch (variant) {
+    case 'prezentare':
+      return 'bg-gradient-to-br from-[#141517] via-[#1A1B1E] to-[#141517]';
+    case 'conversie':
+      return 'bg-gradient-to-br from-[#0D5FF9] via-[#1C64F2] to-[#0D5FF9] relative';
+    case 'ecommerce':
+      return 'bg-gradient-to-br from-[#5E5CE6] via-[#6D6AEE] to-[#5E5CE6]';
+    default:
+      return 'bg-gradient-to-br from-[#141517] via-[#1A1B1E] to-[#141517]';
+  }
 }

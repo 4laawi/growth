@@ -59,7 +59,7 @@ export function DetailsAndPortfolioSection({
               id="portfolio-heading"
               className="text-[clamp(2rem,4vw,3.3rem)] font-extrabold tracking-[-0.035em] leading-[1.06] text-[#141517]"
             >
-              Site-uri și platforme web care generează clienți
+              Proiecte reale. Next.js, WordPress, WooCommerce.
             </h2>
           </div>
 

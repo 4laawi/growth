@@ -211,8 +211,10 @@ export function TeamSection({
       const stageEl = stageContentRef.current;
       const stageW = stageEl ? stageEl.clientWidth : 1200;
       const stageH = stageEl ? stageEl.clientHeight : 700;
-      const halfW = Math.max(300, stageW * 0.5);
-      const halfH = Math.max(240, stageH * 0.5);
+      const isMobileStage = stageW < 640;
+      const halfW = isMobileStage ? Math.max(135, stageW * 0.46) : Math.max(300, stageW * 0.5);
+      const halfH = isMobileStage ? Math.max(200, stageH * 0.44) : Math.max(240, stageH * 0.5);
+      const logoMobileScale = isMobileStage ? 0.68 : 1;
 
       const totalLogos = FRAMEWORK_LOGOS.length;
       for (let i = 0; i < totalLogos; i++) {
@@ -240,14 +242,15 @@ export function TeamSection({
         
         // Radius expansion factor
         const radiusFactor = 0.22 + 0.78 * smoothProgress;
-        const targetRadiusX = (logo.radiusXPercent / 100) * (halfW - logo.size * 0.8) * radiusFactor;
-        const targetRadiusY = (logo.radiusYPercent / 100) * (halfH - logo.size * 0.8) * radiusFactor;
+        const effectiveSize = logo.size * logoMobileScale;
+        const targetRadiusX = (logo.radiusXPercent / 100) * Math.max(80, halfW - effectiveSize * 0.8) * radiusFactor;
+        const targetRadiusY = (logo.radiusYPercent / 100) * Math.max(110, halfH - effectiveSize * 0.8) * radiusFactor;
 
         const posX = Math.cos(currentAngleRad) * targetRadiusX;
         const posY = Math.sin(currentAngleRad) * targetRadiusY + wave;
 
         // Smooth subtle scale & opacity
-        const scale = 0.5 + 0.5 * smoothProgress;
+        const scale = (0.5 + 0.5 * smoothProgress) * logoMobileScale;
         const opacity = itemWeight * itemWeight; // extra clean fade-in without pop
 
         el.style.opacity = opacity.toFixed(3);
@@ -467,7 +470,7 @@ export function TeamSection({
                 id="equipo-heading"
                 className="text-[clamp(2rem,4.1vw,3.85rem)] font-extrabold tracking-[-0.04em] leading-[1.14] text-[#141517] dark:text-white transition-colors duration-500 ease-out"
               >
-                <span>O arhitectură construită pe </span>
+                <span>Arhitectură pentru </span>
                 <span className="relative inline-block bg-[#0D5FF9]/[0.14] px-3 py-1">
                   {/* Left Selection Handle */}
                   <span
@@ -479,7 +482,7 @@ export function TeamSection({
                     <span className="absolute -top-1.5 -left-[4.75px] w-3 h-3 rounded-full bg-[#0D5FF9]" />
                   </span>
 
-                  performanță și claritate.
+                  performanță.
 
                   {/* Right Selection Handle */}
                   <span

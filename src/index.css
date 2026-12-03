@@ -123,3 +123,20 @@
   animation: floatCursorB 11s ease-in-out infinite;
 }
 
+/* Magnetic hover lift for primary CTA buttons (cobalt & emerald) */
+.btn-magnetic {
+  @apply transition-all duration-200 ease-out;
+}
+.btn-magnetic:hover {
+  @apply -translate-y-0.5;
+}
+.bg-\[\#0D5FF9\].btn-magnetic:hover {
+  box-shadow: 0 12px 28px rgba(13, 95, 249, 0.35);
+}
+.bg-emerald-600.btn-magnetic:hover {
+  box-shadow: 0 12px 28px rgba(5, 150, 105, 0.35);
+}
+.bg-\[\#141517\].btn-magnetic:hover {
+  box-shadow: 0 12px 28px rgba(20, 21, 23, 0.35);
+}
+

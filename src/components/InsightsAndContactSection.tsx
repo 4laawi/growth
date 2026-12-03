@@ -94,7 +94,7 @@ export function InsightsAndContactSection({
             </svg>
 
             {/* Top-Left: Google Search Console Performance Chart Card */}
-            <div className="absolute top-[5%] left-[3%] w-[280px] sm:w-[320px] rounded-2xl bg-white p-4 shadow-[0_12px_35px_rgba(0,0,0,0.06)] border border-neutral-200/80 z-10">
+            <div className="absolute top-[5%] left-[3%] w-[220px] sm:w-[320px] rounded-2xl bg-white p-3 sm:p-4 shadow-[0_12px_35px_rgba(0,0,0,0.06)] border border-neutral-200/80 z-10">
               <div className="flex items-center justify-between text-[10px] text-neutral-500 font-medium mb-2">
                 <span>Clicuri (Search Console)</span>
                 <span>Afișări Organice</span>
@@ -137,7 +137,7 @@ export function InsightsAndContactSection({
             </div>
 
             {/* Top-Right: Clean Real Project Card (Agrumèa Farm) */}
-            <div className="absolute top-[6%] right-[4%] w-[210px] sm:w-[245px] -rotate-6 z-20">
+            <div className="absolute top-[6%] right-[4%] w-[165px] sm:w-[245px] -rotate-6 z-20">
               <div className="rounded-2xl bg-white p-2 shadow-[0_16px_40px_rgba(0,0,0,0.1)] border border-neutral-200/80">
                 <div className="rounded-xl overflow-hidden aspect-[4/3] bg-neutral-100">
                   <img
@@ -168,7 +168,7 @@ export function InsightsAndContactSection({
             </div>
 
             {/* Bottom-Left: Clean Real Project Card (Dubai Rent Luxury) */}
-            <div className="absolute bottom-[5%] left-[9%] w-[220px] sm:w-[255px] -rotate-3 z-20">
+            <div className="absolute bottom-[5%] left-[6%] sm:left-[9%] w-[180px] sm:w-[255px] -rotate-3 z-20">
               <div className="rounded-2xl bg-white p-2 shadow-[0_16px_40px_rgba(0,0,0,0.09)] border border-neutral-200/80">
                 <div className="rounded-xl overflow-hidden aspect-[16/10] bg-neutral-900">
                   <img
@@ -200,16 +200,16 @@ export function InsightsAndContactSection({
           >
             <div>
               <p className="text-xs font-mono-code uppercase tracking-widest text-[#0D5FF9] mb-2">
-                Solicită Diagnostic & Ofertă · București & Național
+                Diagnostic &amp; Ofertă · București &amp; Național
               </p>
               <h2
                 id="hagamos-heading"
                 className="text-[clamp(2.25rem,4.5vw,3.75rem)] font-extrabold tracking-[-0.04em] leading-[1.05] text-[#141517]"
               >
-                Construim site-ul afacerii tale?
+                Începem proiectul tău?
               </h2>
               <p className="mt-3 text-[15px] md:text-[16px] text-neutral-500 font-normal leading-[1.6]">
-                Spune-ne ce vinde afacerea ta și ce obiectiv ai. Îți răspundem cu o recomandare onestă și o ofertă clară în scris (de la €300 pentru site de prezentare), fără costuri ascunse.
+                Spune-ne pe scurt ce vinde afacerea ta. Analizăm nevoia reală și revenim sub 24h cu recomandarea tehnică, prețul fix și termenul de livrare.
               </p>
             </div>
 
@@ -363,9 +363,9 @@ export function InsightsAndContactSection({
                   <div className="flex flex-wrap items-center gap-2.5">
                     <button
                       type="submit"
-                      className="px-7 py-3.5 rounded-full bg-[#0D5FF9] hover:bg-[#004AD9] text-white text-sm font-semibold tracking-tight transition-all duration-200 shadow-[0_10px_25px_rgba(13,95,249,0.25)] inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
+                      className="px-7 py-3.5 rounded-full bg-[#0D5FF9] hover:bg-[#004AD9] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(13,95,249,0.35)] text-white text-sm font-semibold tracking-tight transition-all duration-200 shadow-[0_10px_25px_rgba(13,95,249,0.25)] inline-flex items-center gap-2 cursor-pointer whitespace-nowrap btn-magnetic"
                     >
-                      <span>Trimite cererea de ofertă</span>
+                      <span>Cere ofertă</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
 
@@ -374,21 +374,14 @@ export function InsightsAndContactSection({
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Scrie pe WhatsApp la ${ROGROWTH_CONTACT.phoneDisplay}`}
-                      className="px-5 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold tracking-tight transition-colors shadow-[0_8px_20px_rgba(5,150,105,0.22)] inline-flex items-center gap-2 whitespace-nowrap"
+                      className="px-5 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(5,150,105,0.35)] text-white text-sm font-semibold tracking-tight transition-all duration-200 shadow-[0_8px_20px_rgba(5,150,105,0.22)] inline-flex items-center gap-2 whitespace-nowrap btn-magnetic"
                     >
                       <WhatsAppIcon className="w-4 h-4 shrink-0" />
-                      <span>WhatsApp</span>
+                      <span>WhatsApp →</span>
                     </a>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => onOpenContact()}
-                      className="px-3.5 py-2 rounded-full text-xs font-semibold text-neutral-600 hover:text-[#141517] cursor-pointer whitespace-nowrap"
-                    >
-                      Deschide în fereastră mare
-                    </button>
                     <a
                       href="https://www.instagram.com"
                       target="_blank"

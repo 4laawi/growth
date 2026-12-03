@@ -12,8 +12,8 @@ interface DarkMethodologySectionProps {
 export const PROCESS_STEPS = [
   {
     step: '01',
-    label: 'Descoperire',
-    title: 'Descoperire & Evaluare',
+    label: 'Diagnostic',
+    title: 'Diagnostic & Evaluare',
     deliverable: 'Diagnostic comercial gratuit',
     detail:
       'Analizăm oferta, publicul țintă și obiectivele de vânzare pentru a defini structura exactă.',
