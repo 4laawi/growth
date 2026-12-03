@@ -228,8 +228,8 @@ export function FigmaFramerShowcaseSection({
 
   return (
     <>
-      {/* Mobile: < 768px */}
-      <div className="lg:hidden">
+      {/* Tablet (768px - 1023px): MobileShowcaseRail (omitted on < 768px homepage so each phone screen stays distinct) */}
+      <div className={variant === 'homepage' ? 'hidden md:block lg:hidden' : 'lg:hidden'}>
         <MobileShowcaseRail
           onSelectProjectById={onSelectProjectById}
           onOpenContact={onOpenContact}
@@ -446,7 +446,7 @@ export function FigmaFramerShowcaseSection({
                       onOpenContact();
                     }
                   }}
-                  aria-label={`Deschide studiul de caz ${item.title} (${item.client})`}
+                  aria-label={`Vezi proiectul ${item.title} (${item.client}) în portofoliu`}
                   className={`group relative rounded-[24px] bg-gradient-to-br ${item.surfaceClass} p-5 pt-6 pb-0 h-[275px] sm:h-[295px] overflow-hidden text-left shadow-[0_18px_40px_-15px_rgba(0,0,0,0.12)] border border-neutral-200/70 dark:border-white/10 transition-all duration-300 hover:-translate-y-1.5 cursor-pointer flex flex-col justify-end`}
                 >
                   {/* Layered Main Browser Preview + Tilted Secondary Mobile Preview */}

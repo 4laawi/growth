@@ -284,7 +284,7 @@ export function HeroCanvas({
                 <button
                   type="button"
                   onClick={() => onSelectProject('kasata-imobiliare')}
-                  aria-label="Vezi proiectul Kasata Imobiliare"
+                  aria-label="Vezi proiectul Kasata Imobiliare în portofoliu"
                   className="group block w-full rounded-[24px] bg-white p-2.5 shadow-[0_18px_45px_rgba(0,0,0,0.08)] border border-neutral-200/80 overflow-hidden text-left transition-transform duration-300 hover:scale-[1.02] cursor-pointer"
                 >
                   <div className="relative rounded-[18px] overflow-hidden aspect-[16/9] bg-neutral-100">
@@ -303,7 +303,7 @@ export function HeroCanvas({
                 <button
                   type="button"
                   onClick={() => onSelectProject('dental-crown-health')}
-                  aria-label="Vezi proiectul Dental Crown Health pe laptop"
+                  aria-label="Vezi proiectul Dental Crown Health în portofoliu"
                   className="group block w-full text-left cursor-pointer transition-transform duration-300 hover:-translate-y-1"
                 >
                   <div className="rounded-t-2xl bg-[#141517] p-2.5 pb-0 shadow-2xl border border-neutral-700">
@@ -329,7 +329,7 @@ export function HeroCanvas({
                 <button
                   type="button"
                   onClick={() => onSelectProject('baristas-coffee')}
-                  aria-label="Vezi magazinul online Baristas Coffee pe mobil"
+                  aria-label="Vezi magazinul online Baristas Coffee în portofoliu"
                   className="group block w-full rounded-[34px] bg-[#141517] p-2 shadow-[0_20px_50px_rgba(0,0,0,0.22)] border border-neutral-700/90 cursor-pointer transition-transform duration-300 hover:-translate-y-1"
                 >
                   <div className="relative w-full aspect-[9/15.6] rounded-[26px] overflow-hidden bg-[#141517]">

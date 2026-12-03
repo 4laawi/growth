@@ -2,8 +2,8 @@ import React, { useEffect, useRef } from 'react';
 import {
   computeTeamSectionScrollState,
   computeWordSmoothReveal,
+  scrollToVisibleElement,
 } from '../data/studioData';
-import { MobileTeam } from './ui/MobileTeam';
 
 interface TeamSectionProps {
   onOpenCareersModal?: () => void;
@@ -385,19 +385,11 @@ export function TeamSection({
       onOpenCareersModal();
       return;
     }
-    const el = document.getElementById('portfolio');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    scrollToVisibleElement('portfolio');
   };
 
-  // Render mobile version on small screens, desktop version on large screens
+  // Desktop orbital showcase only (>= 1024px); omitted on mobile/tablet to keep flow tight
   return (
-    <>
-      {/* Mobile: < 768px */}
-      <div className="lg:hidden">
-        <MobileTeam onOpenCareersModal={onOpenCareersModal} />
-      </div>
-
-      {/* Desktop: >= 768px */}
       <div className="hidden lg:block">
         <section
           ref={trackRef}
@@ -542,6 +534,5 @@ export function TeamSection({
           </div>
         </section>
       </div>
-    </>
   );
 }

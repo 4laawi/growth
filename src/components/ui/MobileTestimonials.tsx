@@ -118,84 +118,60 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({
     <button
       type="button"
       onClick={onClick}
-      aria-label={`Selectează impresia de la ${authorFirstName}`}
-      className={`relative border-2 p-5 sm:p-6 select-none text-left flex flex-col justify-between gap-5 transition-all duration-300 cursor-pointer ${
+      aria-label={`Impresie de la ${authorFirstName}`}
+      className={`rounded-2xl border p-5 select-none text-left flex flex-col justify-between gap-4 transition-colors duration-300 cursor-pointer ${
         isActive
-          ? 'z-10 bg-[#0D5FF9] text-white border-[#0D5FF9] shadow-[0_14px_32px_-6px_rgba(13,95,249,0.34)]'
-          : 'z-0 bg-white dark:bg-[#131417] text-[#141517] dark:text-white border-neutral-200 dark:border-white/10 shadow-[0_10px_28px_-10px_rgba(20,21,23,0.08)]'
+          ? 'bg-[#0D5FF9] text-white border-[#0D5FF9] shadow-[0_12px_28px_-6px_rgba(13,95,249,0.28)]'
+          : 'bg-neutral-50/80 dark:bg-[#131417] text-[#141517] dark:text-white border-neutral-200/80 dark:border-white/10'
       }`}
       style={{
         width: cardWidth,
-        minHeight: 300,
-        clipPath:
-          'polygon(36px 0%, calc(100% - 36px) 0%, 100% 36px, 100% 100%, calc(100% - 36px) 100%, 36px 100%, 0 100%, 0 0)',
+        minHeight: 196,
       }}
     >
-      {/* Chamfered top-right corner border line */}
-      <span
-        aria-hidden="true"
-        className={`absolute block origin-top-right rotate-45 ${
-          isActive ? 'bg-[#004AD9]' : 'bg-neutral-200 dark:bg-white/15'
-        }`}
-        style={{
-          right: -2,
-          top: 36,
-          width: SQRT_5000,
-          height: 2,
-        }}
-      />
-
-      <div>
-        <div className="flex items-center justify-between gap-3 mb-4 pr-6">
-          <img
-            src={testimonial.imgSrc || DEFAULT_AVATAR}
-            alt={authorFirstName}
-            referrerPolicy="no-referrer"
-            onError={(e) => {
-              const target = e.currentTarget as HTMLImageElement;
-              if (!target.src.endsWith(DEFAULT_AVATAR)) {
-                target.src = DEFAULT_AVATAR;
-              }
-            }}
-            className="h-11 w-10 bg-neutral-100 object-cover object-top shrink-0"
-            style={{
-              boxShadow: isActive ? '3px 3px 0px #004AD9' : '3px 3px 0px #141517',
-            }}
-          />
-          <span
-            className={`text-[10px] font-mono-code uppercase tracking-wider text-right ${
-              isActive ? 'text-sky-200' : 'text-[#0D5FF9] dark:text-[#7DD3FC]'
-            }`}
-          >
-            {testimonial.contextTag}
-          </span>
-        </div>
-
-        <h3
-          className={`text-[14.5px] sm:text-[16.5px] font-semibold leading-[1.42] tracking-[-0.015em] ${
-            isActive ? 'text-white' : 'text-[#141517] dark:text-white'
-          }`}
-        >
-          „{testimonial.testimonial}”
-        </h3>
-      </div>
-
       <p
-        className={`text-xs sm:text-sm italic pt-2 border-t ${
-          isActive
-            ? 'text-white/90 border-white/20'
-            : 'text-neutral-500 dark:text-neutral-400 border-neutral-100 dark:border-white/10'
+        className={`text-[14.5px] sm:text-[15.5px] font-medium leading-[1.48] ${
+          isActive ? 'text-white' : 'text-[#141517] dark:text-white'
         }`}
       >
-        — {testimonial.by}
+        „{testimonial.testimonial}”
       </p>
+
+      <div
+        className={`flex items-center gap-3 pt-3 border-t ${
+          isActive
+            ? 'border-white/20'
+            : 'border-neutral-200/70 dark:border-white/10'
+        }`}
+      >
+        <img
+          src={testimonial.imgSrc || DEFAULT_AVATAR}
+          alt={authorFirstName}
+          referrerPolicy="no-referrer"
+          onError={(e) => {
+            const target = e.currentTarget as HTMLImageElement;
+            if (!target.src.endsWith(DEFAULT_AVATAR)) {
+              target.src = DEFAULT_AVATAR;
+            }
+          }}
+          className="h-9 w-9 rounded-full bg-neutral-100 object-cover object-top shrink-0"
+        />
+        <span
+          className={`text-xs font-medium truncate ${
+            isActive
+              ? 'text-white/90'
+              : 'text-neutral-600 dark:text-neutral-300'
+          }`}
+        >
+          {testimonial.by}
+        </span>
+      </div>
     </button>
   );
 };
 
 export function MobileTestimonials() {
-  const [cardWidth, setCardWidth] = useState(296);
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [cardWidth, setCardWidth] = useState(288);
   const [activeIndex, setActiveIndex] = useState(0);
   const railRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -203,18 +179,16 @@ export function MobileTestimonials() {
   useEffect(() => {
     const updateSize = () => {
       const w = window.innerWidth;
-      if (w >= 640) setCardWidth(350);
-      else if (w <= 360) setCardWidth(272);
-      else setCardWidth(296);
+      if (w >= 640) setCardWidth(340);
+      else if (w <= 360) setCardWidth(268);
+      else setCardWidth(290);
     };
     updateSize();
     window.addEventListener('resize', updateSize, { passive: true });
     return () => window.removeEventListener('resize', updateSize);
   }, []);
 
-  const visibleTestimonials = isExpanded
-    ? ROGROWTH_TESTIMONIALS
-    : ROGROWTH_TESTIMONIALS.slice(0, 4);
+  const visibleTestimonials = ROGROWTH_TESTIMONIALS.slice(0, 5);
 
   const scrollToIndex = (index: number) => {
     const clamped = Math.max(0, Math.min(visibleTestimonials.length - 1, index));
@@ -257,7 +231,7 @@ export function MobileTestimonials() {
       <div
         ref={railRef}
         onScroll={handleRailScroll}
-        className="flex gap-3.5 overflow-x-auto snap-x snap-mandatory pb-4 -mx-5 px-5 sm:-mx-6 sm:px-6 touch-pan-x scroll-smooth scrollbar-hide"
+        className="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-1 -mx-4 px-4 sm:-mx-6 sm:px-6 scroll-pl-4 sm:scroll-pl-6 touch-pan-x scroll-smooth scrollbar-hide"
         role="region"
         aria-label="Testimoniale clienți"
       >
@@ -267,7 +241,7 @@ export function MobileTestimonials() {
             ref={(el) => {
               cardRefs.current[index] = el;
             }}
-            className="snap-center shrink-0 flex"
+            className="snap-start shrink-0 flex"
             style={{ width: cardWidth }}
           >
             <TestimonialCard
@@ -279,79 +253,6 @@ export function MobileTestimonials() {
           </div>
         ))}
       </div>
-
-      {/* Controls: Prev/Next + Dots */}
-      <div className="flex items-center justify-center gap-3 mt-2 mb-4">
-        <button
-          type="button"
-          onClick={() => scrollToIndex(activeIndex - 1)}
-          disabled={activeIndex === 0}
-          aria-label="Testimonialul anterior"
-          className="w-9 h-9 rounded-full border border-neutral-200 dark:border-white/15 bg-white dark:bg-[#131417] text-[#141517] dark:text-white flex items-center justify-center disabled:opacity-40 cursor-pointer"
-        >
-          <ChevronLeft className="w-4 h-4" />
-        </button>
-
-        <div className="flex items-center gap-1.5">
-          {visibleTestimonials.map((t, idx) => (
-            <button
-              key={t.tempId}
-              type="button"
-              onClick={() => scrollToIndex(idx)}
-              aria-label={`Testimonial ${idx + 1}`}
-              className="p-1 cursor-pointer"
-            >
-              <span
-                className={`block h-1.5 rounded-full transition-all duration-300 ${
-                  idx === activeIndex
-                    ? 'w-5 bg-[#0D5FF9]'
-                    : 'w-1.5 bg-neutral-300 dark:bg-neutral-600'
-                }`}
-              />
-            </button>
-          ))}
-        </div>
-
-        <button
-          type="button"
-          onClick={() => scrollToIndex(activeIndex + 1)}
-          disabled={activeIndex === visibleTestimonials.length - 1}
-          aria-label="Testimonialul următor"
-          className="w-9 h-9 rounded-full border border-neutral-200 dark:border-white/15 bg-white dark:bg-[#131417] text-[#141517] dark:text-white flex items-center justify-center disabled:opacity-40 cursor-pointer"
-        >
-          <ChevronRight className="w-4 h-4" />
-        </button>
-      </div>
-
-      {/* Expand/Collapse button */}
-      {!isExpanded && ROGROWTH_TESTIMONIALS.length > 4 && (
-        <div className="text-center">
-          <button
-            type="button"
-            onClick={() => setIsExpanded(true)}
-            className="inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-full bg-neutral-100 dark:bg-neutral-800 text-[#141517] dark:text-white text-xs font-semibold hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors cursor-pointer"
-          >
-            <span>Vezi toate ({ROGROWTH_TESTIMONIALS.length})</span>
-            <ChevronRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      )}
-
-      {isExpanded && (
-        <div className="text-center">
-          <button
-            type="button"
-            onClick={() => {
-              setIsExpanded(false);
-              if (activeIndex >= 4) scrollToIndex(0);
-            }}
-            className="inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-full bg-neutral-100 dark:bg-neutral-800 text-[#141517] dark:text-white text-xs font-semibold hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors cursor-pointer"
-          >
-            <ChevronLeft className="w-3.5 h-3.5" />
-            <span>Restrânge</span>
-          </button>
-        </div>
-      )}
     </div>
   );
 }
@@ -362,16 +263,15 @@ export function MobileTestimonialsSection() {
       id="impresii"
       data-theme-section="true"
       aria-labelledby="impresii-heading"
-      className="bg-white dark:bg-transparent py-14 px-5 sm:px-6 overflow-x-clip transition-colors duration-500 ease-out"
+      className="max-md:min-h-[100svh] max-md:flex max-md:flex-col max-md:justify-center max-md:snap-start max-md:pt-20 max-md:pb-14 bg-white dark:bg-transparent md:py-16 px-4 sm:px-6 md:px-10 overflow-x-clip transition-colors duration-500 ease-out"
     >
-      <div className="max-w-[1240px] mx-auto mb-8">
-        <SectionHeader
+      <div className="max-w-[920px] w-full mx-auto mb-6">
+        <h2
           id="impresii-heading"
-          eyebrow="Testimoniale"
-          title="Ce spun clienții."
-          description="Ce apreciază antreprenorii: diagnosticul onest, prețul fix în scris, 100% proprietate cod."
-          align="center"
-        />
+          className="text-[clamp(1.75rem,7.2vw,2.3rem)] font-extrabold tracking-[-0.035em] leading-[1.08] text-[#141517] dark:text-white"
+        >
+          Ce spun clienții.
+        </h2>
       </div>
 
       <MobileTestimonials />

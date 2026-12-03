@@ -466,7 +466,11 @@ test('computeSectionRevealState and computeStaggerDelayMs handle smooth hysteres
   assert.equal(computeStaggerDelayMs(8, 75, 360), 360);
 });
 
-import { computePageDarkModeState } from './studioData';
+import {
+  computePageDarkModeState,
+  resolveContactServicePresetForCard,
+  resolveContactServicePresetForProject,
+} from './studioData';
 
 test('computePageDarkModeState syncs dark mode across multiple dark sections on /creare-siteweb and restores light mode between and after them', () => {
   const vh = 900;
@@ -565,4 +569,36 @@ test('FigmaFramerShowcaseSection Pick-Two state machine always keeps 2 active op
   assert.equal(nextPair2.length, 2);
   assert.equal(getPriorityPairKey(nextPair2), 'good-cheap');
   assert.equal(PICK_TWO_PACKAGES['good-cheap'].priceDisplay, '€350');
+});
+
+test('resolveContactServicePresetForProject and resolveContactServicePresetForCard map IDs to valid inline form options', () => {
+  assert.equal(
+    resolveContactServicePresetForProject('kasata-imobiliare'),
+    'Site avansat orientat spre conversie (€700 – €1.200)'
+  );
+  assert.equal(
+    resolveContactServicePresetForProject('baristas-coffee'),
+    'Magazin online / Aplicație web (€1.000 – €2.300+)'
+  );
+  assert.equal(
+    resolveContactServicePresetForProject('dental-crown-health'),
+    'Site cu programări online / Landing Page Ads'
+  );
+  assert.equal(
+    resolveContactServicePresetForProject('dubai-rent-luxury'),
+    'Site de prezentare simplu (€300 – €400)'
+  );
+
+  assert.equal(
+    resolveContactServicePresetForCard('site-prezentare'),
+    'Site de prezentare simplu (€300 – €400)'
+  );
+  assert.equal(
+    resolveContactServicePresetForCard('pkg-leadgen'),
+    'Site avansat orientat spre conversie (€700 – €1.200)'
+  );
+  assert.equal(
+    resolveContactServicePresetForCard('pkg-ecommerce-custom'),
+    'Magazin online / Aplicație web (€1.000 – €2.300+)'
+  );
 });

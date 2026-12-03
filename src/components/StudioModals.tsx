@@ -74,12 +74,12 @@ export function ContactModal({
       aria-labelledby="contact-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
     >
-      <div className="relative w-full max-w-xl rounded-[28px] bg-white p-7 md:p-10 shadow-2xl border border-neutral-200 max-h-[92vh] overflow-y-auto">
+      <div className="relative w-full max-w-xl rounded-[24px] sm:rounded-[28px] bg-white p-5 sm:p-7 md:p-10 shadow-2xl border border-neutral-200 max-h-[92dvh] overflow-y-auto">
         <button
           type="button"
           onClick={onClose}
           aria-label="Închide fereastra de ofertare"
-          className="absolute top-6 right-6 w-9 h-9 rounded-full bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center text-[#141517] transition-colors cursor-pointer"
+          className="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center text-[#141517] transition-colors cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
@@ -148,7 +148,7 @@ export function ContactModal({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Ex. Andrei Popescu"
-                  className="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:border-[#0D5FF9]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-base sm:text-sm focus:outline-none focus:border-[#0D5FF9]"
                 />
                 {errors.name && (
                   <p className="mt-1 text-xs text-red-600">{errors.name}</p>
@@ -168,7 +168,7 @@ export function ContactModal({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="contact@afacereata.ro"
-                  className="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:border-[#0D5FF9]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-base sm:text-sm focus:outline-none focus:border-[#0D5FF9]"
                 />
                 {errors.email && (
                   <p className="mt-1 text-xs text-red-600">{errors.email}</p>
@@ -190,7 +190,7 @@ export function ContactModal({
                   value={organization}
                   onChange={(e) => setOrganization(e.target.value)}
                   placeholder="Ex. Clinica / Magazin / SRL"
-                  className="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:border-[#0D5FF9]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-base sm:text-sm focus:outline-none focus:border-[#0D5FF9]"
                 />
                 {errors.organization && (
                   <p className="mt-1 text-xs text-red-600">{errors.organization}</p>
@@ -208,7 +208,7 @@ export function ContactModal({
                   id="contact-service"
                   value={service}
                   onChange={(e) => setService(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-sm bg-white focus:outline-none focus:border-[#0D5FF9]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-base sm:text-sm bg-white focus:outline-none focus:border-[#0D5FF9]"
                 >
                   <option value="Site de prezentare simplu (€300 – €400)">
                     Site de prezentare simplu (€300 – €400)
@@ -245,7 +245,7 @@ export function ContactModal({
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Spune-ne pe scurt ce servicii/produse oferi, dacă ai deja un site și ce termene sau integrări (ex. Netopia, Fan Courier, programări) ai în vedere..."
-                className="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:border-[#0D5FF9]"
+                className="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-base sm:text-sm focus:outline-none focus:border-[#0D5FF9]"
               />
               {errors.message && (
                 <p className="mt-1 text-xs text-red-600">{errors.message}</p>

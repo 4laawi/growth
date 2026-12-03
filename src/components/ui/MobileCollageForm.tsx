@@ -1,7 +1,11 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from 'react';
-import { ROGROWTH_CONTACT, validateContactInquiry } from '../../data/studioData';
+import {
+  ROGROWTH_CONTACT,
+  scrollToVisibleElement,
+  validateContactInquiry,
+} from '../../data/studioData';
 import { ToolSquircle, WhatsAppIcon } from '../StudioIcons';
 import { ArrowRight, Phone, MapPin, CheckCircle2 } from 'lucide-react';
 
@@ -14,21 +18,29 @@ interface MobileCollageFormProps {
   isCreareSiteWeb?: boolean;
   /** Callback when form enters viewport - used to hide global WhatsApp FAB */
   onFormInView?: (inView: boolean) => void;
+  selectedServicePreset?: string;
 }
 
 export function MobileCollageForm({
   isCreareSiteWeb = false,
   onFormInView,
+  selectedServicePreset,
 }: MobileCollageFormProps) {
   const [inlineName, setInlineName] = useState('');
   const [inlineEmail, setInlineEmail] = useState('');
   const [inlineOrg, setInlineOrg] = useState('');
   const [inlineService, setInlineService] = useState(
-    'Site de prezentare simplu (€300 – €400)'
+    selectedServicePreset || 'Site de prezentare simplu (€300 – €400)'
   );
   const [inlineMessage, setInlineMessage] = useState('');
   const [inlineErrors, setInlineErrors] = useState<Record<string, string>>({});
   const [inlineSubmitted, setInlineSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (selectedServicePreset) {
+      setInlineService(selectedServicePreset);
+    }
+  }, [selectedServicePreset]);
 
   const contactReveal = useRef<HTMLElement>(null);
   const [isRevealed, setIsRevealed] = useState(true);
@@ -105,9 +117,9 @@ export function MobileCollageForm({
       id={sectionId}
       data-section-revealed={isRevealed ? 'true' : 'false'}
       aria-labelledby={headingId}
-      className="pt-12 pb-14 px-4 sm:px-6 max-w-[760px] mx-auto border-t border-neutral-100 dark:border-white/10 transition-colors duration-500 ease-out"
+      className="max-md:min-h-[100svh] max-md:flex max-md:flex-col max-md:justify-center max-md:snap-start max-md:scroll-mt-0 max-md:pt-20 max-md:pb-12 md:scroll-mt-24 md:py-16 px-4 sm:px-6 md:px-10 max-w-[920px] mx-auto border-t border-neutral-100 dark:border-white/10 transition-colors duration-500 ease-out"
     >
-      {/* Mobile Collage Strip - Horizontal Rail */}
+      {/* Compact Tablet Collage Strip (omitted on phones so leads reach the form immediately) */}
       <div
         style={{
           opacity: isRevealed ? 1 : 0,
@@ -116,9 +128,9 @@ export function MobileCollageForm({
             : 'translate3d(0, 18px, 0)',
           transition: `opacity 640ms ${EASE_OUT_EXPO}, transform 640ms ${EASE_OUT_EXPO}`,
         }}
-        className="mb-8 relative min-h-[250px] bg-onlines-dots rounded-3xl p-4 flex flex-col justify-between overflow-hidden border border-neutral-200/60 dark:border-white/10"
+        className="hidden md:flex mb-6 relative bg-onlines-dots rounded-2xl p-4 flex-col justify-between overflow-hidden border border-neutral-200/60 dark:border-white/10"
       >
-        <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory w-full touch-pan-x scroll-smooth scrollbar-hide pb-2">
+        <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory w-full touch-pan-x scroll-smooth scrollbar-hide pb-1">
           {collageProjects.map((project) => (
             <button
               key={project.id}
@@ -127,14 +139,15 @@ export function MobileCollageForm({
                 const targetId = isCreareSiteWeb
                   ? 'referinte-portofoliu'
                   : 'portfolio';
-                const el = document.getElementById(targetId);
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
+                if (!scrollToVisibleElement(`portfolio-project-${project.id}`)) {
+                  scrollToVisibleElement(targetId);
+                }
               }}
               aria-label={`Vezi proiectul ${project.alt}`}
-              className="snap-center shrink-0 w-[180px] sm:w-[205px] transition-transform duration-300 hover:scale-[1.02] cursor-pointer"
+              className="snap-center shrink-0 w-[205px] md:w-[240px] transition-transform duration-300 active:scale-[0.98] cursor-pointer"
             >
               <div className="rounded-xl bg-white p-1.5 shadow-[0_10px_26px_rgba(0,0,0,0.08)] border border-neutral-200/80">
-                <div className="rounded-lg overflow-hidden aspect-[4/3] bg-neutral-100">
+                <div className="rounded-lg overflow-hidden aspect-[16/10] bg-neutral-100">
                   <img
                     src={project.src}
                     alt={project.alt}
@@ -147,8 +160,7 @@ export function MobileCollageForm({
           ))}
         </div>
 
-        {/* Studio Tool Squircles */}
-        <div className="mt-3 flex items-center justify-center gap-2.5">
+        <div className="mt-2.5 flex items-center justify-center gap-2.5">
           <ToolSquircle tool="figma" size="sm" />
           <ToolSquircle tool="framer" size="sm" />
           <ToolSquircle tool="nextjs" size="sm" />
@@ -157,19 +169,22 @@ export function MobileCollageForm({
       </div>
 
       {/* Quote Form */}
-      <div className="space-y-5">
+      <div className="space-y-4 w-full">
         <div>
-          <p className="text-xs font-mono-code uppercase tracking-widest text-[#0D5FF9] mb-2">
+          <p className="hidden md:block text-xs font-mono-code uppercase tracking-widest text-[#0D5FF9] mb-2">
             {eyebrowText}
           </p>
           <h2
             id={headingId}
-            className="text-[clamp(1.85rem,7vw,2.75rem)] font-extrabold tracking-[-0.04em] leading-[1.06] text-[#141517] dark:text-white"
+            className="text-[clamp(1.65rem,6.8vw,2.5rem)] font-extrabold tracking-[-0.035em] leading-[1.08] text-[#141517] dark:text-white"
           >
             {headingText}
           </h2>
-          <p className="mt-3 text-[15px] text-neutral-500 dark:text-neutral-300 font-normal leading-[1.6]">
-            {descriptionText}
+          <p className="mt-2 text-[14px] md:text-[15px] text-neutral-500 dark:text-neutral-300 font-normal leading-[1.5]">
+            <span className="md:hidden">
+              Spune-ne pe scurt ce vrei să construiești. Revenim sub 24h cu preț fix.
+            </span>
+            <span className="hidden md:inline">{descriptionText}</span>
           </p>
         </div>
 
@@ -357,7 +372,7 @@ export function MobileCollageForm({
                 </a>
               </div>
 
-              <span className="text-xs font-mono-code text-neutral-400 text-center">
+              <span className="hidden md:block text-xs font-mono-code text-neutral-400 text-center">
                 30% avans · 70% la predare · 100% proprietatea ta
               </span>
             </div>

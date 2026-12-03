@@ -33,11 +33,24 @@
     --color-primary: #0D5FF9;
   }
 
+  html {
+    scroll-padding-top: 76px;
+    overflow-x: clip;
+  }
+
+  @media (max-width: 767px) {
+    html {
+      scroll-padding-top: 0px;
+      scroll-snap-type: y proximity;
+    }
+  }
+
   body {
     font-family: var(--font-sans);
     color: var(--color-foreground);
     background-color: var(--color-background);
-    overflow-x: hidden;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: rgba(13, 95, 249, 0.12);
     transition:
       background-color var(--theme-transition-duration) var(--theme-transition-easing),
       color var(--theme-transition-duration) var(--theme-transition-easing),

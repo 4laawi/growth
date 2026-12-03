@@ -76,8 +76,8 @@ export function WordmarkFooter({
   const resolvedPhoneHref = phoneHref || (phone ? `tel:${phone.replace(/\s+/g, "")}` : undefined)
 
   return (
-    <footer className={cn("relative overflow-hidden bg-background text-foreground transition-colors duration-500 ease-out", className)} {...props}>
-      <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-6 pt-16 pb-12 max-md:gap-8 max-md:pt-12 max-md:pb-6 md:grid-cols-12 md:px-10">
+    <footer className={cn("relative overflow-hidden bg-background text-foreground max-md:snap-start transition-colors duration-500 ease-out", className)} {...props}>
+      <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-6 pt-16 pb-12 max-md:gap-6 max-md:px-4 max-md:pt-8 max-md:pb-4 md:grid-cols-12 md:px-10">
         <div className="md:col-span-5 flex flex-col justify-between">
           <div>
             {/* Top Logo matching exact navbar style: bold sans-serif with tight tracking */}
@@ -106,7 +106,7 @@ export function WordmarkFooter({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={phone ? `WhatsApp RoGrowth (${phone})` : "WhatsApp RoGrowth"}
-                    className="inline-flex min-h-10 items-center gap-2 rounded-full bg-emerald-600 px-4 py-2 text-[12.5px] font-semibold text-white shadow-sm transition-colors hover:bg-emerald-700"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-600 px-4 py-2.5 text-[12.5px] font-semibold text-white shadow-sm transition-colors hover:bg-emerald-700"
                   >
                     <WhatsAppIcon className="size-3.5 shrink-0" />
                     <span>WhatsApp</span>
@@ -116,7 +116,7 @@ export function WordmarkFooter({
                   <a
                     href={resolvedPhoneHref}
                     className={cn(
-                      "inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border/80 px-3.5 py-2 text-[12.5px] font-medium text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground",
+                      "inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border/80 px-3.5 py-2.5 text-[12.5px] font-medium text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground",
                       tap
                     )}
                   >
@@ -162,14 +162,14 @@ export function WordmarkFooter({
           ))}
         </nav>
         {/* phones: each column folds away; tap a heading to open it */}
-        <nav aria-label={navLabel} className="-mx-4 grid gap-1 md:hidden">
+        <nav aria-label={navLabel} className="-mx-2 grid gap-0.5 md:hidden">
           {columns.map((col) => (
             <details key={col.title} className="group rounded-2xl open:bg-foreground/[0.03]">
-              <summary className="flex h-14 cursor-pointer list-none items-center justify-between px-4 [&::-webkit-details-marker]:hidden">
+              <summary className="flex h-12 cursor-pointer list-none items-center justify-between px-3 [&::-webkit-details-marker]:hidden">
                 <span className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase font-medium">{col.title}</span>
                 <Plus className="size-4 text-muted-foreground/80 transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none" strokeWidth={1.75} aria-hidden="true" />
               </summary>
-              <ul className="px-4 pb-3">
+              <ul className="px-3 pb-2.5">
                 {col.links.map((l) => (
                   <li key={l.label}>
                     <a
@@ -182,7 +182,7 @@ export function WordmarkFooter({
                       }}
                       target={l.external ? "_blank" : undefined}
                       rel={l.external ? "noopener noreferrer" : undefined}
-                      className="block py-3 text-[14px] text-muted-foreground hover:text-foreground cursor-pointer"
+                      className="block py-2.5 min-h-[44px] text-[14px] text-muted-foreground hover:text-foreground cursor-pointer"
                     >
                       {l.label}
                     </a>
@@ -193,17 +193,17 @@ export function WordmarkFooter({
           ))}
         </nav>
       </div>
-      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-2 px-6 pb-8 text-[12px] md:text-[13px] text-muted-foreground/75 sm:flex-row sm:items-center sm:gap-6 md:px-10">
+      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-2 px-4 md:px-10 pb-6 md:pb-8 text-[12px] md:text-[13px] text-muted-foreground/75 sm:flex-row sm:items-center sm:gap-6">
         <p className="font-mono text-xs tabular-nums tracking-wide">
           © {year} {legalName ?? name}
         </p>
         {email && (
-          <a href={`mailto:${email}`} className={cn("hover:text-foreground transition-colors font-medium", tap)}>
+          <a href={`mailto:${email}`} className={cn("max-md:hidden hover:text-foreground transition-colors font-medium", tap)}>
             {email}
           </a>
         )}
         {phone && resolvedPhoneHref && (
-          <a href={resolvedPhoneHref} className={cn("hover:text-foreground transition-colors font-medium tabular-nums", tap)}>
+          <a href={resolvedPhoneHref} className={cn("max-md:hidden hover:text-foreground transition-colors font-medium tabular-nums", tap)}>
             {phone}
           </a>
         )}
@@ -216,16 +216,16 @@ export function WordmarkFooter({
                 credit.onClick(e)
               }
             }}
-            className={cn("hover:text-foreground sm:ml-auto transition-colors", tap)}
+            className={cn("max-md:hidden hover:text-foreground sm:ml-auto transition-colors", tap)}
           >
             {credit.label}
           </a>
         )}
       </div>
-      {/* the original huge wordmark, set large and fading into the background */}
+      {/* the original huge wordmark, scaled to fit 320px+ without horizontal clipping */}
       <p
         aria-hidden="true"
-        className="pointer-events-none -mb-[0.2em] text-center text-[clamp(96px,24vw,360px)] leading-[0.9] tracking-[-0.04em] text-transparent select-none [background-clip:text] [-webkit-background-clip:text] [background-image:linear-gradient(to_bottom,color-mix(in_oklab,var(--color-primary)_32%,transparent),transparent_85%)] max-md:text-[30vw]"
+        className="pointer-events-none -mb-[0.16em] text-center text-[clamp(3.15rem,18vw,22rem)] leading-[0.9] tracking-[-0.04em] text-transparent select-none [background-clip:text] [-webkit-background-clip:text] [background-image:linear-gradient(to_bottom,color-mix(in_oklab,var(--color-primary)_32%,transparent),transparent_85%)]"
         style={{ fontFamily: serif, fontWeight: 340 }}
       >
         {displayWordmark}

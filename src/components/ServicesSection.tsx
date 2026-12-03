@@ -7,6 +7,7 @@ import {
   computeStaggerDelayMs,
 } from '../data/studioData';
 import { PricingTierCard } from './ui/StudioPrimitives';
+import { MobilePricingCompare } from './ui/MobilePricingCompare';
 
 interface ServicesSectionProps {
   onOpenServiceModal: (service: ServiceCardItem) => void;
@@ -176,6 +177,19 @@ export function ServicesSection({}: ServicesSectionProps) {
 
     const measureAndSchedule = () => {
       if (!manifestoTrackRef.current) return;
+
+      // On compact mobile viewports (< 768px), skip the 155vh sticky scroll lock
+      // and show the manifesto cleanly illuminated at natural flow height.
+      if (typeof window !== 'undefined' && window.innerWidth < 768) {
+        targetProgress = 1;
+        targetEntryProgress = 1;
+        currentProgress = 1;
+        currentEntryProgress = 1;
+        isInitialized = true;
+        applyVisualFrame(1, 1);
+        return;
+      }
+
       const rect = manifestoTrackRef.current.getBoundingClientRect();
       const viewportH = window.innerHeight || 900;
 
@@ -234,16 +248,16 @@ export function ServicesSection({}: ServicesSectionProps) {
       aria-labelledby="manifesto-heading"
       className="relative bg-transparent transition-colors duration-500 ease-out"
     >
-      {/* Full-Window Scroll-Reveal Manifesto Track */}
+      {/* Full-Window Scroll-Reveal Manifesto Track (Desktop/Tablet) & Natural Flow (Mobile) */}
       <div
         ref={manifestoTrackRef}
         data-testid="manifesto-scroll-track"
         data-revealed-words={0}
         data-reveal-progress="0.000"
         data-total-words={TOTAL_WORDS}
-        className="relative h-[155vh] w-full border-t border-neutral-100"
+        className="relative max-md:min-h-[100svh] max-md:flex max-md:flex-col max-md:justify-center max-md:snap-start max-md:pt-20 max-md:pb-16 md:h-[155vh] w-full border-t border-neutral-100"
       >
-        <div className="sticky top-0 h-[86vh] w-full flex flex-col items-center justify-center px-6 md:px-12 lg:px-20 overflow-hidden">
+        <div className="relative md:sticky md:top-0 h-auto md:h-[86vh] w-full flex flex-col items-center justify-center px-5 sm:px-6 md:px-12 lg:px-20 overflow-hidden">
           {/* Featherlight Compositor Radial Aura (No GPU-heavy filter:blur) */}
           <div
             ref={ambientAuraRef}
@@ -258,10 +272,10 @@ export function ServicesSection({}: ServicesSectionProps) {
 
           <div
             ref={stageContainerRef}
-            className="relative z-10 max-w-[920px] mx-auto text-center will-change-transform"
+            className="relative z-10 max-w-[920px] mx-auto text-center will-change-transform px-1 sm:px-0"
           >
-            {/* Editorial Kicker with Self-Drawing Flanking Hairlines */}
-            <div className="inline-flex items-center gap-3.5 mb-5 sm:mb-7">
+            {/* Editorial Kicker with Self-Drawing Flanking Hairlines (Desktop/Tablet) */}
+            <div className="hidden md:inline-flex items-center gap-3.5 mb-7">
               <span
                 ref={kickerLineLeftRef}
                 aria-hidden="true"
@@ -281,7 +295,7 @@ export function ServicesSection({}: ServicesSectionProps) {
 
             <h2
               id="manifesto-heading"
-              className="text-[clamp(1.75rem,4.8vw,4.15rem)] font-bold tracking-[-0.035em] leading-[1.12] text-balance"
+              className="text-[clamp(1.45rem,6vw,2.2rem)] md:text-[clamp(1.75rem,4.8vw,4.15rem)] font-bold tracking-[-0.035em] leading-[1.16] md:leading-[1.12] text-balance"
             >
               {MANIFESTO_WORDS.map((word, idx) => {
                 const isAccentWord = ACCENT_WORD_INDICES.has(idx);
@@ -323,7 +337,7 @@ export function ServicesSection({}: ServicesSectionProps) {
               })}
             </h2>
 
-            <p className="mt-5 sm:mt-8 text-[clamp(1.05rem,2.1vw,1.6rem)] font-semibold tracking-[-0.02em] leading-[1.38] max-w-[560px] mx-auto">
+            <p className="mt-3.5 md:mt-8 text-[14.5px] md:text-[clamp(1.05rem,2.1vw,1.6rem)] font-medium md:font-semibold tracking-[-0.015em] leading-[1.45] md:leading-[1.38] max-w-[520px] mx-auto">
               {SUB_WORDS.map((word, idx) => (
                 <React.Fragment key={idx}>
                   <span
@@ -332,7 +346,7 @@ export function ServicesSection({}: ServicesSectionProps) {
                     }}
                     data-word-lit="false"
                     data-word-weight="0.00"
-                    className="inline-block text-neutral-700 will-change-[transform,opacity]"
+                    className="inline-block text-neutral-600 md:text-neutral-700 will-change-[transform,opacity]"
                     style={{
                       opacity: 0.14,
                       transform: 'translate3d(0, 8px, 0)',
@@ -354,64 +368,78 @@ export function PricingTablesSection({
   onOpenServiceModal,
 }: PricingTablesSectionProps) {
   return (
-    <section
-      id="pachete-preturi"
-      data-theme-section="true"
-      aria-labelledby="pricing-heading"
-      className="bg-transparent pt-8 pb-20 lg:pt-10 lg:pb-24 transition-colors duration-500 ease-out"
-    >
-      {/* Trust Strip — Authentic Boutique Capacity */}
-      <div className="max-w-[1240px] mx-auto px-6 md:px-12 lg:px-20 mb-10">
-        <p className="text-xs font-mono-code text-[#0D5FF9] text-center tracking-widest uppercase">
-          4 proiecte/lună · 100% proprietate client · Garanție 30 zile post-lansare
-        </p>
+    <>
+      {/* Phone (< 768px): Quick-compare tier tabs + horizontal rail */}
+      <div className="md:hidden">
+        <MobilePricingCompare
+          packages={SERVICE_CARDS}
+          onSelect={onOpenServiceModal}
+          sectionId="pachete-preturi"
+        />
       </div>
 
-      <div className="max-w-[1240px] mx-auto px-6 md:px-12 lg:px-20">
-        <div className="mb-12">
-          <p className="text-xs font-mono-code uppercase tracking-widest text-[#0D5FF9] mb-2">
-            Prețuri fixe · În scris
+      {/* Tablet (2-col balanced) & Desktop (3-col) */}
+      <section
+        id="pachete-preturi"
+        data-theme-section="true"
+        aria-labelledby="pricing-heading"
+        className="hidden md:block bg-transparent pt-10 pb-20 lg:pt-12 lg:pb-24 transition-colors duration-500 ease-out"
+      >
+        {/* Trust Strip — Authentic Boutique Capacity */}
+        <div className="max-w-[1240px] mx-auto px-6 md:px-10 lg:px-20 mb-10">
+          <p className="text-xs font-mono-code text-[#0D5FF9] text-center tracking-widest uppercase">
+            4 proiecte/lună · 100% proprietate client · Garanție 30 zile post-lansare
           </p>
-          <h2
-            id="pricing-heading"
-            className="text-[clamp(2rem,4vw,3.3rem)] font-extrabold tracking-[-0.035em] leading-[1.06] text-[#141517]"
-          >
-            Prețuri fixe. Fără costuri ascunse. Gata de lansat.
-          </h2>
         </div>
 
-        <div
-          id="pachete-preturi-cards"
-          className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7 items-stretch scroll-mt-24"
-        >
-          {SERVICE_CARDS.map((card, idx) => (
-            <div
-              key={card.id}
-              style={{
-                transitionDelay: `${computeStaggerDelayMs(idx, 90, 270)}ms`,
-              }}
-              className={`transition-all duration-700 ease-out opacity-100 translate-y-0`}
+        <div className="max-w-[1240px] mx-auto px-6 md:px-10 lg:px-20">
+          <div className="mb-10 lg:mb-12">
+            <p className="text-xs font-mono-code uppercase tracking-widest text-[#0D5FF9] mb-2">
+              Prețuri fixe · În scris
+            </p>
+            <h2
+              id="pricing-heading"
+              className="text-[clamp(2rem,4vw,3.3rem)] font-extrabold tracking-[-0.035em] leading-[1.06] text-[#141517]"
             >
-              <PricingTierCardCRO
-                card={card}
-                index={idx}
-                onSelect={onOpenServiceModal}
-              />
-            </div>
-          ))}
-        </div>
+              Prețuri fixe. Fără costuri ascunse. Gata de lansat.
+            </h2>
+          </div>
 
-        {/* Payment Terms Strip */}
-        <div className="mt-10 pt-6 border-t border-neutral-200/80 flex flex-wrap items-center justify-center gap-4 text-xs text-neutral-500">
-          <span className="font-semibold text-[#141517]">Termeni:</span>
-          <span className="tabular-nums font-mono-code text-[#0D5FF9]">30% avans</span>
-          <span aria-hidden="true">·</span>
-          <span className="tabular-nums font-mono-code text-[#0D5FF9]">70% la live</span>
-          <span aria-hidden="true">·</span>
-          <span className="font-mono-code text-[#0D5FF9]">2 revizii incluse</span>
+          <div
+            id="pachete-preturi-cards"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch scroll-mt-24"
+          >
+            {SERVICE_CARDS.map((card, idx) => (
+              <div
+                key={card.id}
+                style={{
+                  transitionDelay: `${computeStaggerDelayMs(idx, 90, 270)}ms`,
+                }}
+                className={`transition-all duration-700 ease-out opacity-100 translate-y-0 ${
+                  idx === 2 ? 'md:col-span-2 lg:col-span-1' : ''
+                }`}
+              >
+                <PricingTierCardCRO
+                  card={card}
+                  index={idx}
+                  onSelect={onOpenServiceModal}
+                />
+              </div>
+            ))}
+          </div>
+
+          {/* Payment Terms Strip */}
+          <div className="mt-10 pt-6 border-t border-neutral-200/80 flex flex-wrap items-center justify-center gap-4 text-xs text-neutral-500">
+            <span className="font-semibold text-[#141517]">Termeni:</span>
+            <span className="tabular-nums font-mono-code text-[#0D5FF9]">30% avans</span>
+            <span aria-hidden="true">·</span>
+            <span className="tabular-nums font-mono-code text-[#0D5FF9]">70% la live</span>
+            <span aria-hidden="true">·</span>
+            <span className="font-mono-code text-[#0D5FF9]">2 revizii incluse</span>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
 
@@ -505,7 +533,7 @@ function PricingTierCardCRO({
               e.stopPropagation();
               onSelect(card);
             }}
-            className="w-full px-5 py-3 rounded-full bg-white text-[#0D5FF9] hover:bg-neutral-100 text-[13px] font-bold tracking-tight transition-colors whitespace-nowrap shrink-0 cursor-pointer text-center shadow-sm"
+            className="w-full min-h-[44px] px-5 py-3 rounded-full bg-white text-[#0D5FF9] hover:bg-neutral-100 text-[13px] font-bold tracking-tight transition-colors whitespace-nowrap shrink-0 cursor-pointer text-center shadow-sm"
           >
             Selectează acest pachet
           </button>

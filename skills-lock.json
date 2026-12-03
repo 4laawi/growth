@@ -1,5 +1,12 @@
 {
   "skills": {
+    "antislop-layoutmobile": {
+      "commit": "6437589dbe16b664f2f4e09ec93d66ab3452b3b5",
+      "computedHash": "c3f54f8a065e9c371a9c5bb5076b41fc06bbeaeaca125f35459a4b8b17be34f2",
+      "skillPath": "skills/antislop-layoutmobile/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github"
+    },
     "cro": {
       "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
       "computedHash": "cc8040529654755144b4dedce5f075ead4667969978257596a05fa4282a5b42f",

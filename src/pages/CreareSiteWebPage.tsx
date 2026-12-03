@@ -10,6 +10,9 @@ import {
   computeStaggerDelayMs,
   computeWordSmoothReveal,
   filterPortfolioProjects,
+  resolveContactServicePresetForCard,
+  resolveContactServicePresetForProject,
+  scrollToVisibleElement,
   validateContactInquiry,
 } from '../data/studioData';
 import {
@@ -26,6 +29,8 @@ import { StaggerTestimonialsSection } from '../components/ui/stagger-testimonial
 import { FigmaFramerShowcaseSection } from '../components/ui/figma-framer-showcase';
 import { MobileHeroCanvas } from '../components/ui/MobileHeroCanvas';
 import { MobileCollageForm } from '../components/ui/MobileCollageForm';
+import { MobilePricingCompare } from '../components/ui/MobilePricingCompare';
+import { MobileShowcaseRail } from '../components/ui/MobileShowcaseRail';
 import {
   BrowserProjectCard,
   CoreWebVitalsCard,
@@ -58,6 +63,7 @@ import {
 interface CreareSiteWebPageProps {
   isDarkMode?: boolean;
   onDarkModeChange?: (isDark: boolean) => void;
+  onFormInView?: (inView: boolean) => void;
   onNavigateHome: () => void;
   onNavigateDesignSystem: () => void;
   onOpenContact: (presetService?: string) => void;
@@ -109,6 +115,7 @@ const CREARE_H1_CHARS = 'creare site web.'.split('');
 export function CreareSiteWebPage({
   isDarkMode = false,
   onDarkModeChange,
+  onFormInView,
   onNavigateHome,
   onNavigateDesignSystem,
   onOpenContact,
@@ -273,32 +280,45 @@ export function CreareSiteWebPage({
 
     const updateScrollChoreography = () => {
       const viewportH = window.innerHeight || 900;
+      const isCompactMobile = window.innerWidth < 768;
 
-      // 1. Update Manifesto smoothstep wave
+      // 1. Update Manifesto smoothstep wave (immediately readable on compact mobile)
       if (manifestoTrackRef.current) {
-        const rect = manifestoTrackRef.current.getBoundingClientRect();
-        const next = computeManifestoScrollState(
-          rect.top,
-          rect.height,
-          viewportH,
-          TOTAL_CREARE_WORDS
-        );
-        targetProgressRef.current = next.progress;
+        if (isCompactMobile) {
+          targetProgressRef.current = 1;
+          currentProgressRef.current = 1;
+          setSmoothProgress(1);
+          setScrollState({
+            progress: 1,
+            revealedWords: TOTAL_CREARE_WORDS,
+            isActive: true,
+            isComplete: true,
+          });
+        } else {
+          const rect = manifestoTrackRef.current.getBoundingClientRect();
+          const next = computeManifestoScrollState(
+            rect.top,
+            rect.height,
+            viewportH,
+            TOTAL_CREARE_WORDS
+          );
+          targetProgressRef.current = next.progress;
 
-        setScrollState((prev) =>
-          prev.revealedWords === next.revealedWords &&
-            Math.abs(prev.progress - next.progress) < 0.004 &&
-            prev.isActive === next.isActive &&
-            prev.isComplete === next.isComplete
-            ? prev
-            : next
-        );
+          setScrollState((prev) =>
+            prev.revealedWords === next.revealedWords &&
+              Math.abs(prev.progress - next.progress) < 0.004 &&
+              prev.isActive === next.isActive &&
+              prev.isComplete === next.isComplete
+              ? prev
+              : next
+          );
 
-        if (Math.abs(targetProgressRef.current - currentProgressRef.current) > 0.5) {
-          currentProgressRef.current = targetProgressRef.current;
-          setSmoothProgress(targetProgressRef.current);
-        } else if (rafIdRef.current === null) {
-          rafIdRef.current = window.requestAnimationFrame(tickSmooth);
+          if (Math.abs(targetProgressRef.current - currentProgressRef.current) > 0.5) {
+            currentProgressRef.current = targetProgressRef.current;
+            setSmoothProgress(targetProgressRef.current);
+          } else if (rafIdRef.current === null) {
+            rafIdRef.current = window.requestAnimationFrame(tickSmooth);
+          }
         }
       }
 
@@ -332,18 +352,16 @@ export function CreareSiteWebPage({
   }, [onDarkModeChange]);
 
   const handleSelectProjectById = (projectId: string) => {
-    const found = PORTFOLIO_PROJECTS.find((p) => p.id === projectId);
-    if (found) onSelectProject(found);
+    if (!scrollToVisibleElement(`portfolio-project-${projectId}`)) {
+      scrollToVisibleElement('referinte-portofoliu');
+    }
   };
 
   const handlePreselectAndScrollToForm = (
     presetOption = 'Site de prezentare simplu (€300 – €400)'
   ) => {
     setInlineService(presetOption);
-    const el = document.getElementById('creare-site-oferta');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    } else {
+    if (!scrollToVisibleElement('creare-site-oferta')) {
       onOpenContact(presetOption);
     }
   };
@@ -578,7 +596,7 @@ export function CreareSiteWebPage({
                 <button
                   type="button"
                   onClick={() => handleSelectProjectById('kasata-imobiliare')}
-                  aria-label="Vezi studiul de caz Kasata Imobiliare (kasata.ro)"
+                  aria-label="Vezi proiectul Kasata Imobiliare (kasata.ro) în portofoliu"
                   className="group block w-full rounded-[24px] bg-white p-2.5 shadow-[0_18px_45px_rgba(0,0,0,0.08)] border border-neutral-200/80 overflow-hidden text-left transition-transform duration-300 hover:scale-[1.02] cursor-pointer"
                 >
                   <div className="relative rounded-[18px] overflow-hidden aspect-[16/9] bg-neutral-100">
@@ -597,7 +615,7 @@ export function CreareSiteWebPage({
                 <button
                   type="button"
                   onClick={() => handleSelectProjectById('dental-crown-health')}
-                  aria-label="Vezi studiul de caz Dental Crown Health (dentalcrownhealth.ro)"
+                  aria-label="Vezi proiectul Dental Crown Health (dentalcrownhealth.ro) în portofoliu"
                   className="group block w-full text-left cursor-pointer transition-transform duration-300 hover:-translate-y-1"
                 >
                   <div className="rounded-t-2xl bg-[#141517] p-2.5 pb-0 shadow-2xl border border-neutral-700">
@@ -623,7 +641,7 @@ export function CreareSiteWebPage({
                 <button
                   type="button"
                   onClick={() => handleSelectProjectById('baristas-coffee')}
-                  aria-label="Vezi studiul de caz Baristas Coffee Shop (baristas.ro) pe mobil"
+                  aria-label="Vezi magazinul online Baristas Coffee Shop (baristas.ro) în portofoliu"
                   className="group block w-full rounded-[34px] bg-[#141517] p-2 shadow-[0_20px_50px_rgba(0,0,0,0.22)] border border-neutral-700/90 cursor-pointer transition-transform duration-300 hover:-translate-y-1"
                 >
                   <div className="relative w-full aspect-[9/15.6] rounded-[26px] overflow-hidden bg-[#141517]">
@@ -655,18 +673,18 @@ export function CreareSiteWebPage({
       {/* Clean Architectural 5-Metric Guarantee Strip (Below Hero, Zero Overlap) */}
       <div
         data-theme-section="true"
-        className="bg-transparent border-y border-neutral-200/80 dark:border-white/10 py-8 px-6 md:px-12 lg:px-20 transition-colors duration-500 ease-out"
+        className="bg-transparent border-y border-neutral-200/80 dark:border-white/10 py-6 md:py-8 px-4 sm:px-6 md:px-10 lg:px-20 transition-colors duration-500 ease-out"
       >
         <div className="max-w-[1240px] mx-auto">
           <dl
             aria-label="Garanții și metrici comerciale RoGrowth"
-            className="grid grid-cols-2 md:grid-cols-5 gap-5 sm:gap-6 md:divide-x divide-neutral-200/70 dark:divide-white/10"
+            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6 lg:divide-x divide-neutral-200/70 dark:divide-white/10"
           >
             {ROGROWTH_GUARANTEE_METRICS.map((metric, idx) => (
               <div
                 key={metric.id}
-                className={`${idx > 0 ? 'md:pl-6' : ''} ${
-                  idx >= 2 ? 'pt-4 border-t border-neutral-200/60 dark:border-white/10 md:pt-0 md:border-t-0' : ''
+                className={`${idx > 0 ? 'lg:pl-6' : ''} ${
+                  idx >= 2 ? 'pt-3.5 border-t border-neutral-200/60 dark:border-white/10 lg:pt-0 lg:border-t-0' : ''
                 } ${idx === 4 ? 'col-span-2 md:col-span-1' : ''} flex flex-col justify-between`}
               >
                 <dt className="text-[11px] font-mono-code uppercase tracking-wider text-[#0D5FF9] dark:text-[#7DD3FC] transition-colors duration-500">
@@ -700,9 +718,9 @@ export function CreareSiteWebPage({
           data-testid="creare-manifesto-track"
           data-revealed-words={scrollState.revealedWords}
           data-total-words={TOTAL_CREARE_WORDS}
-          className="relative h-[165vh] w-full"
+          className="relative h-auto py-12 md:py-0 md:h-[165vh] w-full"
         >
-          <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center px-6 md:px-12 lg:px-20 overflow-hidden">
+          <div className="relative md:sticky md:top-0 h-auto md:h-screen w-full flex flex-col items-center justify-center px-4 sm:px-6 md:px-12 lg:px-20 overflow-hidden">
             {/* Subtle Ambient Radial Spotlight synced to scroll progress */}
             <div
               aria-hidden="true"
@@ -743,7 +761,7 @@ export function CreareSiteWebPage({
 
               <h2
                 id="creare-manifesto-heading"
-                className="text-[clamp(2.25rem,4.6vw,4rem)] font-bold tracking-[-0.035em] leading-[1.1] text-balance"
+                className="text-[clamp(1.75rem,4.6vw,4rem)] font-bold tracking-[-0.035em] leading-[1.12] text-balance"
               >
                 {CREARE_MANIFESTO_WORDS.map((word, idx) => {
                   const weight = computeWordSmoothReveal(
@@ -824,7 +842,7 @@ export function CreareSiteWebPage({
               </p>
             </div>
 
-            <div className="absolute bottom-10 inset-x-0 flex flex-col items-center gap-3">
+            <div className="hidden md:flex absolute bottom-10 inset-x-0 flex-col items-center gap-3">
               <div
                 aria-hidden="true"
                 className="w-28 h-[2px] bg-neutral-100 dark:bg-white/10 rounded-full overflow-hidden"
@@ -848,11 +866,23 @@ export function CreareSiteWebPage({
           </div>
         </div>
 
-        {/* Part 2B: 3-Tier Transparent Pricing Cards — CRO Optimized */}
+        {/* Part 2B: 3-Tier Transparent Pricing Cards — Mobile Rail + Tablet/Desktop Grid */}
+        <div className="md:hidden">
+          <MobilePricingCompare
+            packages={CREARE_SITE_PACKAGES}
+            sectionId="grila-preturi-site"
+            onSelect={(selected) =>
+              handlePreselectAndScrollToForm(
+                resolveContactServicePresetForCard(selected.id)
+              )
+            }
+          />
+        </div>
+
         <div
           id="grila-preturi-site"
           ref={pricingRevealRef}
-          className={`max-w-[1240px] mx-auto px-6 md:px-12 lg:px-20 pt-8 pb-20 transition-all duration-700 ease-out ${isPricingVisible
+          className={`hidden md:block max-w-[1240px] mx-auto px-6 md:px-10 lg:px-20 pt-8 pb-20 transition-all duration-700 ease-out ${isPricingVisible
               ? 'opacity-100 translate-y-0'
               : 'opacity-0 translate-y-4'
             }`}
@@ -870,7 +900,7 @@ export function CreareSiteWebPage({
             className="mb-12"
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
             {CREARE_SITE_PACKAGES.map((card, idx) => (
               <div
                 key={card.id}
@@ -880,12 +910,16 @@ export function CreareSiteWebPage({
                 className={`transition-all duration-700 ease-out ${isPricingVisible
                     ? 'opacity-100 translate-y-0'
                     : 'opacity-0 translate-y-4'
-                  }`}
+                  } ${idx === 2 ? 'md:col-span-2 lg:col-span-1' : ''}`}
               >
                 <PricingTierCardCRO
                   card={card}
                   index={idx}
-                  onSelect={(selected) => onOpenServiceModal(selected)}
+                  onSelect={(selected) =>
+                    handlePreselectAndScrollToForm(
+                      resolveContactServicePresetForCard(selected.id)
+                    )
+                  }
                 />
               </div>
             ))}
@@ -913,12 +947,12 @@ export function CreareSiteWebPage({
         <div
           id="tipuri-site"
           ref={typesRevealRef}
-          className={`max-w-[1240px] mx-auto px-6 md:px-12 lg:px-20 pt-16 pb-28 border-t border-neutral-100 dark:border-white/10 transition-all duration-700 ease-out ${isTypesVisible
+          className={`max-w-[1240px] mx-auto px-4 sm:px-6 md:px-10 lg:px-20 pt-10 pb-14 md:pt-16 md:pb-24 border-t border-neutral-100 dark:border-white/10 transition-all duration-700 ease-out ${isTypesVisible
               ? 'opacity-100 translate-y-0'
               : 'opacity-0 translate-y-4'
             }`}
         >
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 pt-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 md:gap-6 mb-7 md:mb-10 pt-4 md:pt-8">
             <SectionHeader
               eyebrow="Cele 6 Tipuri de Site-uri Construite de RoGrowth"
               title="Ce tip de site ți se potrivește?"
@@ -930,11 +964,11 @@ export function CreareSiteWebPage({
             </span>
           </div>
 
-          {/* Clean Full-Width 6-Button Selector Bar (Zero Clipping) */}
+          {/* Clean Full-Width 6-Button Selector Bar (44px+ Tap Targets) */}
           <div
             role="tablist"
             aria-label="Tipuri de site-uri web oferite de RoGrowth"
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 bg-neutral-100 dark:bg-white/5 p-1.5 rounded-2xl mb-8 transition-colors duration-500"
+            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 bg-neutral-100 dark:bg-white/5 p-1.5 rounded-2xl mb-6 md:mb-8 transition-colors duration-500"
           >
             {WEBSITE_TYPES_CATALOG.map((typeItem, idx) => {
               const isSelected = activeWebsiteTypeIdx === idx;
@@ -945,7 +979,7 @@ export function CreareSiteWebPage({
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveWebsiteTypeIdx(idx)}
-                  className={`px-3 py-2.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer flex items-center justify-center gap-1.5 ${isSelected
+                  className={`min-h-[44px] px-3 py-2.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer active:scale-[0.98] flex items-center justify-center gap-1.5 ${isSelected
                       ? 'bg-[#141517] dark:bg-[#0D5FF9] text-white shadow-sm'
                       : 'text-neutral-600 dark:text-neutral-300 hover:text-[#141517] dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/10'
                     }`}
@@ -962,8 +996,8 @@ export function CreareSiteWebPage({
             })}
           </div>
 
-          {/* Single Focused Split View for Active Website Type (No Multi-Card Clutter) */}
-          <div className="rounded-[28px] bg-neutral-50/90 dark:bg-[#131417] border border-neutral-200/90 dark:border-white/10 p-7 md:p-11 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center transition-colors duration-500 ease-out">
+          {/* Single Focused Split View for Active Website Type */}
+          <div className="rounded-[24px] md:rounded-[28px] bg-neutral-50/90 dark:bg-[#131417] border border-neutral-200/90 dark:border-white/10 p-5 sm:p-7 md:p-11 grid grid-cols-1 lg:grid-cols-12 gap-7 md:gap-10 items-center transition-colors duration-500 ease-out">
             {/* Left 7 Cols: Specification, Target, Purpose & Action */}
             <div className="lg:col-span-7 space-y-6">
               <div className="flex flex-wrap items-center gap-2 text-xs font-mono-code text-[#0D5FF9] dark:text-[#7DD3FC]">
@@ -1020,7 +1054,7 @@ export function CreareSiteWebPage({
                       activeWebsiteType.presetServiceOption
                     )
                   }
-                  className="px-6 py-3 rounded-full bg-[#0D5FF9] hover:bg-[#004AD9] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(13,95,249,0.35)] text-white text-xs font-semibold tracking-tight transition-all duration-200 inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shadow-[0_8px_22px_rgba(13,95,249,0.22)] btn-magnetic"
+                  className="w-full sm:w-auto min-h-[44px] px-6 py-3 rounded-full bg-[#0D5FF9] hover:bg-[#004AD9] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(13,95,249,0.35)] text-white text-xs font-semibold tracking-tight transition-all duration-200 inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap shadow-[0_8px_22px_rgba(13,95,249,0.22)] btn-magnetic"
                 >
                   <span>Cere ofertă: {activeWebsiteType.shortTitle}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -1038,7 +1072,11 @@ export function CreareSiteWebPage({
               </div>
               <BrowserProjectCard
                 project={matchedCaseProject}
-                onSelect={onSelectProject}
+                onSelect={(selected) =>
+                  handlePreselectAndScrollToForm(
+                    resolveContactServicePresetForProject(selected.id)
+                  )
+                }
               />
             </div>
           </div>
@@ -1055,19 +1093,19 @@ export function CreareSiteWebPage({
         data-theme-section="true"
         data-dark-phase={anatomyPhase}
         aria-labelledby="anatomy-heading"
-        className={`py-24 md:py-32 px-6 md:px-12 lg:px-20 transition-colors duration-500 ease-out ${effectiveDark ? 'bg-transparent text-white' : 'bg-transparent text-[#141517]'
+        className={`py-12 md:py-24 px-4 sm:px-6 md:px-10 lg:px-20 transition-colors duration-500 ease-out ${effectiveDark ? 'bg-transparent text-white' : 'bg-transparent text-[#141517]'
           }`}
       >
-        <div className="max-w-[1240px] mx-auto space-y-16">
+        <div className="max-w-[1240px] mx-auto space-y-8 md:space-y-16">
           {/* Top Obsidian Container: 4-Pillar Selector + Live MacBook Frame */}
           <div
-            className={`rounded-[28px] p-8 md:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center overflow-hidden border transition-all duration-500 ease-out ${effectiveDark
+            className={`rounded-[24px] md:rounded-[28px] p-5 sm:p-8 md:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center overflow-hidden border transition-all duration-500 ease-out ${effectiveDark
                 ? 'bg-[#131417] border-white/10 shadow-[0_30px_80px_rgba(0,0,0,0.45)]'
                 : 'bg-[#131417] border-neutral-800/80 shadow-[0_24px_60px_rgba(20,21,23,0.16)]'
               }`}
           >
             {/* Left Column: 4 Technical & Commercial Standards */}
-            <div className="lg:col-span-6 space-y-6">
+            <div className="lg:col-span-6 space-y-5 md:space-y-6">
               <FigmaSelectionFrame
                 mode="dark"
                 showMidHandles={false}
@@ -1075,13 +1113,13 @@ export function CreareSiteWebPage({
               >
                 <h2
                   id="anatomy-heading"
-                  className="text-[clamp(1.85rem,3.4vw,2.9rem)] font-bold tracking-[-0.03em] leading-none text-white"
+                  className="text-[clamp(1.65rem,3.4vw,2.9rem)] font-bold tracking-[-0.03em] leading-none text-white"
                 >
                   SEO Tehnic & Standarde
                 </h2>
               </FigmaSelectionFrame>
 
-              <p className="text-[15.5px] md:text-[17px] font-semibold text-white/95 leading-[1.48] tracking-[-0.01em]">
+              <p className="text-[14.5px] sm:text-[15.5px] md:text-[17px] font-semibold text-white/95 leading-[1.5] tracking-[-0.01em]">
                 Nu lăsăm capitole tehnice neterminate. Fiecare site include gratuit fundația SEO on-page, viteză Core Web Vitals și reguli stricte de onestitate.
               </p>
 
@@ -1089,32 +1127,49 @@ export function CreareSiteWebPage({
                 {TECHNICAL_ANATOMY_PILLARS.map((pillar, idx) => {
                   const isActive = activeAnatomyIdx === idx;
                   return (
-                    <button
-                      key={pillar.step}
-                      type="button"
-                      onClick={() => setActiveAnatomyIdx(idx)}
-                      className={`w-full text-left p-3.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-4 ${isActive
-                          ? 'bg-[#0D5FF9]/15 border-[#0D5FF9] text-white'
-                          : 'bg-white/[0.03] border-white/10 text-neutral-300 hover:border-white/25'
-                        }`}
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <span
-                          className={`text-xs font-mono-code font-bold px-2 py-1 rounded ${isActive
-                              ? 'bg-[#0D5FF9] text-white'
-                              : 'bg-white/10 text-neutral-400'
-                            }`}
-                        >
-                          {pillar.step}
+                    <div key={pillar.step} className="space-y-2">
+                      <button
+                        type="button"
+                        onClick={() => setActiveAnatomyIdx(idx)}
+                        aria-expanded={isActive}
+                        className={`w-full min-h-[48px] text-left p-3.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-4 ${isActive
+                            ? 'bg-[#0D5FF9]/15 border-[#0D5FF9] text-white'
+                            : 'bg-white/[0.03] border-white/10 text-neutral-300 hover:border-white/25'
+                          }`}
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span
+                            className={`text-xs font-mono-code font-bold px-2 py-1 rounded shrink-0 ${isActive
+                                ? 'bg-[#0D5FF9] text-white'
+                                : 'bg-white/10 text-neutral-400'
+                              }`}
+                          >
+                            {pillar.step}
+                          </span>
+                          <span className="text-sm font-bold truncate">
+                            {pillar.title}
+                          </span>
+                        </div>
+                        <span className="hidden sm:inline-block text-[11px] font-mono-code text-neutral-400 shrink-0">
+                          {pillar.label}
                         </span>
-                        <span className="text-sm font-bold truncate">
-                          {pillar.title}
-                        </span>
-                      </div>
-                      <span className="hidden sm:inline-block text-[11px] font-mono-code text-neutral-400 shrink-0">
-                        {pillar.label}
-                      </span>
-                    </button>
+                      </button>
+
+                      {/* Phone (< 768px): Inline cobalt card right under selected pillar */}
+                      {isActive && (
+                        <div className="md:hidden rounded-2xl bg-gradient-to-br from-[#0D5FF9] via-[#1C64F2] to-[#2B6BF6] p-4 text-white space-y-1.5">
+                          <p className="text-[11px] font-mono-code uppercase tracking-wider text-sky-200">
+                            {pillar.deliverable}
+                          </p>
+                          <p className="text-[13px] text-white/95 leading-relaxed">
+                            {pillar.detail}
+                          </p>
+                          <p className="text-[11px] font-mono-code text-emerald-200 pt-0.5">
+                            ✓ {pillar.guardrailNote}
+                          </p>
+                        </div>
+                      )}
+                    </div>
                   );
                 })}
               </div>
@@ -1127,15 +1182,15 @@ export function CreareSiteWebPage({
                       'Site avansat orientat spre conversie (€700 – €1.200)'
                     )
                   }
-                  className="px-6 sm:px-7 py-3.5 rounded-full bg-[#0D5FF9] hover:bg-[#256EFF] text-white text-[13.5px] sm:text-[14px] font-semibold tracking-tight transition-all duration-200 shadow-[0_10px_30px_rgba(13,95,249,0.35)] max-w-full text-center sm:whitespace-nowrap shrink-0 cursor-pointer"
+                  className="w-full sm:w-auto min-h-[46px] px-6 sm:px-7 py-3 rounded-full bg-[#0D5FF9] hover:bg-[#256EFF] text-white text-[13.5px] sm:text-[14px] font-semibold tracking-tight transition-all duration-200 shadow-[0_10px_30px_rgba(13,95,249,0.35)] max-w-full text-center sm:whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Solicită diagnostic gratuit pentru site-ul tău
                 </button>
               </div>
             </div>
 
-            {/* Right Column: Interactive MacBook Pro Hardware Screen */}
-            <div className="lg:col-span-6 flex flex-col items-center lg:items-end">
+            {/* Right Column (Tablet & Desktop >= 768px): Interactive MacBook Pro Hardware Screen */}
+            <div className="hidden md:flex lg:col-span-6 flex-col items-center lg:items-end">
               <MacBookHardwareFrame className="max-w-[520px]">
                 <div className="pt-2 flex items-center justify-between text-xs font-mono-code text-white/80">
                   <span>ROGROWTH.RO · STANDARD TEHNIC</span>
@@ -1193,7 +1248,7 @@ export function CreareSiteWebPage({
                 </h3>
               </div>
 
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-2">
                 {TECH_PLATFORM_STANDARDS.map((tech, idx) => {
                   const isSelected = activeTechIdx === idx;
                   return (
@@ -1201,7 +1256,7 @@ export function CreareSiteWebPage({
                       key={tech.id}
                       type="button"
                       onClick={() => setActiveTechIdx(idx)}
-                      className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${isSelected
+                      className={`min-h-[44px] px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${isSelected
                           ? 'bg-[#0D5FF9] text-white'
                           : 'bg-white/[0.05] text-neutral-300 hover:bg-white/10'
                         }`}
@@ -1251,12 +1306,12 @@ export function CreareSiteWebPage({
         ref={portfolioRevealRef}
         data-theme-section="true"
         aria-labelledby="creare-portfolio-heading"
-        className={`bg-transparent py-24 px-6 md:px-12 lg:px-16 max-w-[1380px] mx-auto transition-all duration-700 ease-out ${isPortfolioVisible
+        className={`scroll-mt-24 bg-transparent py-12 md:py-24 px-4 sm:px-6 md:px-10 lg:px-16 max-w-[1380px] mx-auto transition-all duration-700 ease-out ${isPortfolioVisible
             ? 'opacity-100 translate-y-0'
             : 'opacity-0 translate-y-4'
           }`}
       >
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 md:mb-12">
           <SectionHeader
             id="creare-portfolio-heading"
             eyebrow="Referințe Reale din Portofoliul RoGrowth"
@@ -1264,45 +1319,66 @@ export function CreareSiteWebPage({
             description="Fiecare proiect este verificat uman, optimizat pentru mobil și predat cu 100% drepturi de proprietate."
           />
 
-          <div className="flex items-center gap-1 bg-neutral-100 dark:bg-white/10 p-1.5 rounded-full self-start lg:self-end shrink-0 overflow-x-auto max-w-full transition-colors duration-500">
-            {(
-              [
-                { id: 'todos', label: 'Toate proiectele (6)' },
-                { id: 'gobierno', label: 'Clinici & Prezentare' },
-                { id: 'experiencia', label: 'Imobiliare & Auto' },
-                { id: 'producto', label: 'Magazin Online' },
-              ] as const
-            ).map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setPortfolioFilter(tab.id)}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${portfolioFilter === tab.id
-                    ? 'bg-[#141517] dark:bg-[#0D5FF9] text-white shadow-sm'
-                    : 'text-neutral-600 dark:text-neutral-300 hover:text-[#141517] dark:hover:text-white'
-                  }`}
-              >
-                {tab.label}
-              </button>
-            ))}
+          <div className="hidden md:block overflow-x-auto scrollbar-hide max-w-full self-stretch lg:self-end shrink-0">
+            <div className="inline-flex items-center gap-1.5 bg-neutral-100 dark:bg-white/10 p-1.5 rounded-full transition-colors duration-500">
+              {(
+                [
+                  { id: 'todos', label: 'Toate proiectele (6)' },
+                  { id: 'gobierno', label: 'Clinici & Prezentare' },
+                  { id: 'experiencia', label: 'Imobiliare & Auto' },
+                  { id: 'producto', label: 'Magazin Online' },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setPortfolioFilter(tab.id)}
+                  className={`min-h-[36px] px-4 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer active:scale-[0.98] ${portfolioFilter === tab.id
+                      ? 'bg-[#141517] dark:bg-[#0D5FF9] text-white shadow-sm'
+                      : 'text-neutral-600 dark:text-neutral-300 hover:text-[#141517] dark:hover:text-white'
+                    }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        {/* Phone (< 768px): Compact Snap-Scroll Portfolio Rail */}
+        <div className="md:hidden pb-2">
+          <MobileShowcaseRail
+            variant="portfolio"
+            projects={filteredProjects}
+            onSelectProject={(selected) =>
+              handlePreselectAndScrollToForm(
+                resolveContactServicePresetForProject(selected.id)
+              )
+            }
+          />
+        </div>
+
+        {/* Tablet (2-col) & Desktop (3-col) Portfolio Grid */}
+        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
           {filteredProjects.map((project, idx) => (
             <div
               key={project.id}
+              id={`portfolio-project-${project.id}`}
               style={{
                 transitionDelay: `${computeStaggerDelayMs(idx, 75, 300)}ms`,
               }}
-              className={`transition-all duration-700 ease-out ${isPortfolioVisible
+              className={`scroll-mt-24 transition-all duration-700 ease-out ${isPortfolioVisible
                   ? 'opacity-100 translate-y-0'
                   : 'opacity-0 translate-y-4'
                 }`}
             >
               <BrowserProjectCard
                 project={project}
-                onSelect={onSelectProject}
+                onSelect={(selected) =>
+                  handlePreselectAndScrollToForm(
+                    resolveContactServicePresetForProject(selected.id)
+                  )
+                }
               />
             </div>
           ))}
@@ -1321,10 +1397,10 @@ export function CreareSiteWebPage({
         id="proprietate-si-faq"
         data-theme-section="true"
         aria-labelledby="ownership-faq-heading"
-        className="py-20 md:py-28 px-6 md:px-12 lg:px-20 bg-transparent text-[#141517] transition-colors duration-500 ease-out"
+        className="py-12 md:py-24 px-4 sm:px-6 md:px-10 lg:px-20 bg-transparent text-[#141517] transition-colors duration-500 ease-out"
       >
         <div className="max-w-[1240px] mx-auto">
-          <div className="rounded-[32px] bg-neutral-50/70 border border-neutral-200/80 p-8 md:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start shadow-[0_4px_24px_rgba(0,0,0,0.02)]">
+          <div className="rounded-[24px] md:rounded-[32px] bg-neutral-50/70 border border-neutral-200/80 p-5 sm:p-8 md:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start shadow-[0_4px_24px_rgba(0,0,0,0.02)]">
             {/* Left Column: Anti-Lock-In & Ownership Rules + Core Web Vitals Card */}
             <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
               <div className="space-y-4">
@@ -1384,6 +1460,8 @@ export function CreareSiteWebPage({
           onOpenLegalModal={onOpenLegalModal}
           onNavigateDesignSystem={onNavigateDesignSystem}
           isCreareSiteWeb={true}
+          onFormInView={onFormInView}
+          selectedServicePreset={inlineService}
         />
       </div>
 
@@ -1394,7 +1472,7 @@ export function CreareSiteWebPage({
           ref={quoteRevealRef}
           data-theme-section="true"
           aria-labelledby="creare-oferta-heading"
-          className={`py-24 px-6 md:px-12 lg:px-16 max-w-[1340px] mx-auto bg-transparent transition-all duration-700 ease-out ${isQuoteVisible
+          className={`scroll-mt-24 py-24 px-6 md:px-12 lg:px-16 max-w-[1340px] mx-auto bg-transparent transition-all duration-700 ease-out ${isQuoteVisible
               ? 'opacity-100 translate-y-0'
               : 'opacity-0 translate-y-4'
             }`}
@@ -1940,7 +2018,7 @@ function PricingTierCardCRO({
               e.stopPropagation();
               onSelect(card);
             }}
-            className="w-full px-5 py-3 rounded-full bg-white text-[#0D5FF9] hover:bg-neutral-100 text-[13px] font-bold tracking-tight transition-colors whitespace-nowrap shrink-0 cursor-pointer text-center shadow-sm"
+            className="w-full min-h-[44px] px-5 py-3 rounded-full bg-white text-[#0D5FF9] hover:bg-neutral-100 text-[13px] font-bold tracking-tight transition-colors whitespace-nowrap shrink-0 cursor-pointer text-center shadow-sm"
           >
             Selectează acest pachet
           </button>

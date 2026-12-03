@@ -7,8 +7,8 @@ import {
 } from '../../data/studioData';
 import { getPricingVariantClasses } from '../../design-system/tokens';
 import {
+  ArrowDown,
   ArrowUp,
-  ArrowUpRight,
   Check,
   CheckCircle2,
   Plus,
@@ -279,7 +279,7 @@ export function PricingTierCard({
               e.stopPropagation();
               onSelect(card);
             }}
-            className="w-full px-5 py-3 rounded-full bg-white text-[#0D5FF9] hover:bg-neutral-100 text-[13px] font-bold tracking-tight transition-colors whitespace-nowrap shrink-0 cursor-pointer text-center shadow-sm"
+            className="w-full min-h-[44px] px-5 py-3 rounded-full bg-white text-[#0D5FF9] hover:bg-neutral-100 text-[13px] font-bold tracking-tight transition-colors whitespace-nowrap shrink-0 cursor-pointer text-center shadow-sm"
           >
             {card.ctaLabel || 'Vezi livrabile & comandă →'}
           </button>
@@ -307,23 +307,23 @@ export function ElectricFaqAccordion({
 
   if (variant === 'minimal') {
     return (
-      <div className="rounded-[24px] bg-white border border-neutral-200/80 p-6 md:p-8 lg:p-9 flex flex-col justify-center shadow-[0_2px_16px_rgba(0,0,0,0.02)]">
+      <div className="rounded-[24px] bg-white border border-neutral-200/80 p-5 sm:p-6 md:p-8 lg:p-9 flex flex-col justify-center shadow-[0_2px_16px_rgba(0,0,0,0.02)]">
         <div className="divide-y divide-neutral-100">
           {items.map((item) => {
             const isOpen = openFaqId === item.id;
             return (
-              <div key={item.id} className="py-4.5 first:pt-0 last:pb-0">
+              <div key={item.id} className="py-3.5 sm:py-4.5 first:pt-0 last:pb-0">
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenFaqId(isOpen ? '' : item.id)}
-                  className="w-full flex items-center justify-between gap-4 text-left group cursor-pointer"
+                  className="w-full min-h-[44px] flex items-center justify-between gap-4 text-left group cursor-pointer"
                 >
                   <span className="text-[15.5px] md:text-[17px] font-semibold text-[#141517] group-hover:text-[#0D5FF9] transition-colors tracking-[-0.015em]">
                     {item.question}
                   </span>
                   <span
-                    className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 ${
+                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 ${
                       isOpen
                         ? 'bg-[#141517] text-white'
                         : 'bg-neutral-100 text-neutral-600 group-hover:bg-neutral-200/80'
@@ -339,7 +339,7 @@ export function ElectricFaqAccordion({
                 </button>
 
                 {isOpen && (
-                  <div className="mt-3 pr-6 space-y-2.5 animate-fadeIn">
+                  <div className="mt-3 pr-2 sm:pr-6 space-y-2.5 animate-fadeIn">
                     <p className="text-[13.5px] md:text-[14px] text-neutral-600 leading-[1.68]">
                       {item.answer}
                     </p>
@@ -358,17 +358,17 @@ export function ElectricFaqAccordion({
   }
 
   return (
-    <div className="rounded-[26px] bg-[#1D1CFF] p-7 md:p-10 lg:p-12 flex flex-col justify-center shadow-[0_24px_60px_rgba(29,28,255,0.3)]">
+    <div className="rounded-[26px] bg-[#1D1CFF] p-5 sm:p-7 md:p-10 lg:p-12 flex flex-col justify-center shadow-[0_24px_60px_rgba(29,28,255,0.3)]">
       <div className="divide-y divide-white/20">
         {items.map((item) => {
           const isOpen = openFaqId === item.id;
           return (
-            <div key={item.id} className="py-5 first:pt-0 last:pb-0">
+            <div key={item.id} className="py-4 sm:py-5 first:pt-0 last:pb-0">
               <button
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => setOpenFaqId(isOpen ? '' : item.id)}
-                className="w-full flex items-center justify-between gap-4 text-left group cursor-pointer"
+                className="w-full min-h-[44px] flex items-center justify-between gap-4 text-left group cursor-pointer"
               >
                 <span className="text-[17px] md:text-[19px] font-bold text-white tracking-[-0.015em]">
                   {item.question}
@@ -540,7 +540,7 @@ export function BrowserProjectCard({
           onSelect(project);
         }
       }}
-      aria-label={`Deschide studiul de caz: ${project.title}`}
+      aria-label={`Cere ofertă similară cu ${project.title}`}
       className="group rounded-[22px] bg-white dark:bg-[#131417] border border-neutral-200/80 dark:border-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:border-neutral-300 dark:hover:border-white/20 hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] transition-all duration-300 ease-out overflow-hidden flex flex-col justify-between cursor-pointer text-left"
     >
       <div>
@@ -587,9 +587,9 @@ export function BrowserProjectCard({
         <span className="text-neutral-400 font-mono-code text-[11px] truncate max-w-[65%]">
           {project.stack.slice(0, 2).join(' · ')}
         </span>
-        <span className="font-semibold text-[#0D5FF9] dark:text-[#7DD3FC] inline-flex items-center gap-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 whitespace-nowrap">
-          <span>Vezi detalii</span>
-          <ArrowUpRight className="w-3.5 h-3.5" />
+        <span className="font-semibold text-[#0D5FF9] dark:text-[#7DD3FC] inline-flex items-center gap-1 group-hover:translate-y-0.5 transition-transform duration-200 whitespace-nowrap">
+          <span>Cere ofertă similară</span>
+          <ArrowDown className="w-3.5 h-3.5" />
         </span>
       </div>
     </div>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ROGROWTH_CONTACT, validateContactInquiry } from '../data/studioData';
 import {
   ToolSquircle,
@@ -17,6 +17,7 @@ interface InsightsAndContactSectionProps {
   onOpenLegalModal: (type: 'terminos' | 'privacidad') => void;
   onNavigateDesignSystem?: () => void;
   onFormInView?: (inView: boolean) => void;
+  selectedServicePreset?: string;
 }
 
 export function InsightsAndContactSection({
@@ -24,6 +25,7 @@ export function InsightsAndContactSection({
   onOpenLegalModal,
   onNavigateDesignSystem,
   onFormInView,
+  selectedServicePreset,
 }: InsightsAndContactSectionProps) {
   const [inlineName, setInlineName] = useState('');
   const [inlineEmail, setInlineEmail] = useState('');
@@ -65,6 +67,7 @@ export function InsightsAndContactSection({
           onNavigateDesignSystem={onNavigateDesignSystem}
           isCreareSiteWeb={false}
           onFormInView={onFormInView}
+          selectedServicePreset={selectedServicePreset}
         />
         <RoGrowthWordmarkFooter
           onOpenLegalModal={onOpenLegalModal}
@@ -85,6 +88,7 @@ export function InsightsAndContactSection({
           onOpenLegalModal={onOpenLegalModal}
           onNavigateDesignSystem={onNavigateDesignSystem}
           onFormInView={onFormInView}
+          selectedServicePreset={selectedServicePreset}
         />
       </div>
     </div>
@@ -96,16 +100,23 @@ function InsightsAndContactSectionDesktop({
   onOpenLegalModal,
   onNavigateDesignSystem,
   onFormInView,
+  selectedServicePreset,
 }: InsightsAndContactSectionProps) {
   const [inlineName, setInlineName] = useState('');
   const [inlineEmail, setInlineEmail] = useState('');
   const [inlineOrg, setInlineOrg] = useState('');
   const [inlineService, setInlineService] = useState(
-    'Site de prezentare simplu (€300 – €400)'
+    selectedServicePreset || 'Site de prezentare simplu (€300 – €400)'
   );
   const [inlineMessage, setInlineMessage] = useState('');
   const [inlineErrors, setInlineErrors] = useState<Record<string, string>>({});
   const [inlineSubmitted, setInlineSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (selectedServicePreset) {
+      setInlineService(selectedServicePreset);
+    }
+  }, [selectedServicePreset]);
 
   const contactReveal = useSectionReveal<HTMLElement>();
 
@@ -134,7 +145,7 @@ function InsightsAndContactSectionDesktop({
         id="contacto"
         data-section-revealed={contactReveal.isRevealed ? 'true' : 'false'}
         aria-labelledby="hagamos-heading"
-        className="pt-20 md:pt-24 pb-24 px-6 md:px-12 lg:px-16 max-w-[1340px] mx-auto border-t border-neutral-100"
+        className="scroll-mt-24 pt-20 md:pt-24 pb-24 px-6 md:px-12 lg:px-16 max-w-[1340px] mx-auto border-t border-neutral-100"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Left Column: Interactive Studio Collage with Real Projects & Search Console Chart */}

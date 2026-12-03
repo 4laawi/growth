@@ -827,4 +827,71 @@ export function computeStaggerDelayMs(
   return Math.min(maxDelayMs, Math.round(index * stepMs));
 }
 
+const CONTACT_SERVICE_OPTIONS = {
+  prezentare: 'Site de prezentare simplu (€300 – €400)',
+  conversie: 'Site avansat orientat spre conversie (€700 – €1.200)',
+  ecommerce: 'Magazin online / Aplicație web (€1.000 – €2.300+)',
+  programari: 'Site cu programări online / Landing Page Ads',
+} as const;
+
+/**
+ * Maps a portfolio project ID to the matching contact form service preset.
+ */
+export function resolveContactServicePresetForProject(projectId: string): string {
+  switch (projectId) {
+    case 'baristas-coffee':
+      return CONTACT_SERVICE_OPTIONS.ecommerce;
+    case 'dental-crown-health':
+    case 'rentdacia-bucuresti':
+      return CONTACT_SERVICE_OPTIONS.programari;
+    case 'kasata-imobiliare':
+    case 'agrumea-farm':
+      return CONTACT_SERVICE_OPTIONS.conversie;
+    case 'dubai-rent-luxury':
+    default:
+      return CONTACT_SERVICE_OPTIONS.prezentare;
+  }
+}
+
+/**
+ * Maps a pricing/service card ID to the matching contact form service preset.
+ */
+export function resolveContactServicePresetForCard(cardId: string): string {
+  switch (cardId) {
+    case 'ecommerce-apps':
+    case 'ecommerce':
+    case 'pkg-ecommerce-custom':
+      return CONTACT_SERVICE_OPTIONS.ecommerce;
+    case 'site-conversie':
+    case 'conversie':
+    case 'pkg-leadgen':
+      return CONTACT_SERVICE_OPTIONS.conversie;
+    case 'site-prezentare':
+    case 'prezentare':
+    case 'pkg-prezentare':
+    default:
+      return CONTACT_SERVICE_OPTIONS.prezentare;
+  }
+}
+
+/**
+ * Smoothly scrolls to the first visible element matching an ID (handling responsive
+ * duplicate sections such as mobile vs. desktop containers).
+ */
+export function scrollToVisibleElement(id: string): boolean {
+  if (typeof document === 'undefined') return false;
+  const matches = document.querySelectorAll<HTMLElement>(`[id="${id}"]`);
+  for (const el of Array.from(matches)) {
+    if (el.offsetParent !== null || el.getClientRects().length > 0) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return true;
+    }
+  }
+  const fallback = document.getElementById(id);
+  if (fallback) {
+    fallback.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return true;
+  }
+  return false;
+}
 
