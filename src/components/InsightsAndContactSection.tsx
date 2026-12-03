@@ -7,7 +7,7 @@ import {
 } from './StudioIcons';
 import { useSectionReveal } from './ui/StudioPrimitives';
 import { RoGrowthWordmarkFooter } from './ui/wordmark-footer';
-import { Instagram, Linkedin, CheckCircle2, ArrowRight, Phone, MapPin } from 'lucide-react';
+import { Instagram, Linkedin, CheckCircle2, ArrowRight } from 'lucide-react';
 import { MobileCollageForm } from './ui/MobileCollageForm';
 
 const EASE_OUT_EXPO = 'cubic-bezier(0.22, 1, 0.36, 1)';
@@ -490,20 +490,6 @@ function InsightsAndContactSectionDesktop({
                 </div>
               </form>
             )}
-
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs text-neutral-500">
-              <a
-                href={ROGROWTH_CONTACT.phoneHref}
-                className="inline-flex items-center gap-1.5 font-semibold text-[#141517] hover:text-[#0D5FF9] transition-colors tabular-nums"
-              >
-                <Phone className="w-3.5 h-3.5 text-[#0D5FF9] shrink-0" aria-hidden="true" />
-                <span>{ROGROWTH_CONTACT.phoneDisplay}</span>
-              </a>
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-neutral-400 shrink-0" aria-hidden="true" />
-                <span>{ROGROWTH_CONTACT.addressFull}</span>
-              </span>
-            </div>
           </div>
         </div>
       </section>

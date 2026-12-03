@@ -1,11 +1,10 @@
 "use client"
 
 import * as React from "react"
-import { MapPin, Phone, Plus } from "lucide-react"
+import { Mail, MapPin, Phone } from "lucide-react"
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
-import { ROGROWTH_CONTACT } from "../../data/studioData"
-import { WhatsAppIcon } from "../StudioIcons"
+import { ROGROWTH_CONTACT, scrollToVisibleElement } from "../../data/studioData"
 
 function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -77,68 +76,74 @@ export function WordmarkFooter({
 
   return (
     <footer className={cn("relative overflow-hidden bg-background text-foreground transition-colors duration-500 ease-out", className)} {...props}>
-      <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-6 pt-16 pb-12 max-md:gap-6 max-md:px-4 max-md:pt-10 max-md:pb-6 md:grid-cols-12 md:px-10">
+      <div className="mx-auto grid w-full max-w-[1200px] gap-10 px-6 pt-14 pb-10 max-md:gap-8 max-md:px-4 max-md:pt-10 max-md:pb-6 md:grid-cols-12 md:px-10">
         <div className="md:col-span-5 flex flex-col justify-between">
           <div>
             {/* Top Logo matching exact navbar style: bold sans-serif with tight tracking */}
             <a
               href="/"
-              className="inline-block text-[20px] md:text-[22px] font-extrabold tracking-[-0.04em] leading-none text-[#141517] dark:text-white hover:opacity-80 transition-opacity"
+              className="inline-flex min-h-[44px] items-center text-[20px] md:text-[22px] font-extrabold tracking-[-0.04em] leading-none text-[#141517] dark:text-white hover:opacity-80 transition-opacity"
             >
               {name}
             </a>
             {description && (
-              <p className="mt-4 max-w-[280px] text-[13px] md:text-[14px] leading-relaxed text-muted-foreground font-normal">
+              <p className="mt-1.5 max-w-[300px] text-[13px] md:text-[14px] leading-relaxed text-muted-foreground font-normal">
                 {description}
               </p>
             )}
-            {address && (
-              <address className="mt-3 flex max-w-[300px] items-start gap-2 not-italic text-[13px] leading-relaxed text-muted-foreground">
-                <MapPin className="mt-0.5 size-3.5 shrink-0 text-muted-foreground/75" aria-hidden="true" />
-                <span>{address}</span>
-              </address>
-            )}
-            {(phone || whatsappHref) && (
-              <div className="mt-4 flex flex-wrap items-center gap-2.5">
-                {whatsappHref && (
-                  <a
-                    href={whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={phone ? `WhatsApp RoGrowth (${phone})` : "WhatsApp RoGrowth"}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-600 px-4 py-2.5 text-[12.5px] font-semibold text-white shadow-sm transition-colors hover:bg-emerald-700"
-                  >
-                    <WhatsAppIcon className="size-3.5 shrink-0" />
-                    <span>WhatsApp</span>
-                  </a>
-                )}
+
+            {/* Quiet, single-instance studio contact metadata */}
+            <div className="mt-4 flex flex-col gap-1 text-[13px] text-muted-foreground">
+              {address && (
+                <address className="flex max-w-[320px] items-start gap-2 not-italic leading-relaxed py-1">
+                  <MapPin className="mt-0.5 size-3.5 shrink-0 text-muted-foreground/75" aria-hidden="true" />
+                  <span>{address}</span>
+                </address>
+              )}
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 {phone && resolvedPhoneHref && (
                   <a
                     href={resolvedPhoneHref}
                     className={cn(
-                      "inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border/80 px-3.5 py-2.5 text-[12.5px] font-medium text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground",
+                      "inline-flex items-center gap-1.5 text-[13px] font-medium text-foreground/85 transition-colors hover:text-[#0D5FF9]",
                       tap
                     )}
                   >
-                    <Phone className="size-3.5 shrink-0" aria-hidden="true" />
+                    <Phone className="size-3.5 shrink-0 text-[#0D5FF9]" aria-hidden="true" />
                     <span className="tabular-nums">{phone}</span>
                   </a>
                 )}
+                {email && (
+                  <a
+                    href={`mailto:${email}`}
+                    className={cn(
+                      "inline-flex items-center gap-1.5 text-[13px] text-muted-foreground transition-colors hover:text-foreground",
+                      tap
+                    )}
+                  >
+                    <Mail className="size-3.5 shrink-0 text-muted-foreground/75" aria-hidden="true" />
+                    <span>{email}</span>
+                  </a>
+                )}
               </div>
-            )}
+            </div>
+
             {status && (
-              <p className="mt-5 inline-flex items-center gap-2 text-[12px] text-muted-foreground">
+              <p className="mt-4 inline-flex items-center gap-2 text-[12px] text-muted-foreground">
                 <span className="size-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400" aria-hidden="true" />
                 {status}
               </p>
             )}
           </div>
         </div>
-        <nav aria-label={navLabel} className="grid grid-cols-2 gap-8 max-md:hidden md:col-span-6 md:col-start-7 lg:grid-cols-3">
+
+        <nav aria-label={navLabel} className="grid grid-cols-2 gap-8 md:col-span-5 md:col-start-8">
           {columns.map((col) => (
             <div key={col.title}>
-              <p className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground/75 uppercase font-medium">{col.title}</p>
-              <ul className="mt-4 grid gap-2.5 pointer-coarse:mt-2 pointer-coarse:gap-0">
+              <p className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground/75 uppercase font-medium">
+                {col.title}
+              </p>
+              <ul className="mt-3 grid gap-1.5 md:mt-4 md:gap-2.5">
                 {col.links.map((l) => (
                   <li key={l.label}>
                     <a
@@ -147,11 +152,16 @@ export function WordmarkFooter({
                         if (l.onClick) {
                           e.preventDefault()
                           l.onClick(e)
+                        } else if (l.href?.startsWith("#")) {
+                          const targetId = l.href.slice(1)
+                          if (scrollToVisibleElement(targetId)) {
+                            e.preventDefault()
+                          }
                         }
                       }}
                       target={l.external ? "_blank" : undefined}
                       rel={l.external ? "noopener noreferrer" : undefined}
-                      className={cn("text-[13px] md:text-[14px] text-muted-foreground transition-colors hover:text-foreground cursor-pointer font-normal", tap)}
+                      className={cn("text-[13.5px] md:text-[14px] text-muted-foreground transition-colors hover:text-foreground cursor-pointer font-normal", tap)}
                     >
                       {l.label}
                     </a>
@@ -161,68 +171,20 @@ export function WordmarkFooter({
             </div>
           ))}
         </nav>
-        {/* phones: each column folds away; tap a heading to open it */}
-        <nav aria-label={navLabel} className="-mx-2 grid gap-0.5 md:hidden">
-          {columns.map((col) => (
-            <details key={col.title} className="group rounded-2xl open:bg-foreground/[0.03]">
-              <summary className="flex h-12 cursor-pointer list-none items-center justify-between px-3 [&::-webkit-details-marker]:hidden">
-                <span className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase font-medium">{col.title}</span>
-                <Plus className="size-4 text-muted-foreground/80 transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none" strokeWidth={1.75} aria-hidden="true" />
-              </summary>
-              <ul className="px-3 pb-2.5">
-                {col.links.map((l) => (
-                  <li key={l.label}>
-                    <a
-                      href={l.href || "#"}
-                      onClick={(e) => {
-                        if (l.onClick) {
-                          e.preventDefault()
-                          l.onClick(e)
-                        }
-                      }}
-                      target={l.external ? "_blank" : undefined}
-                      rel={l.external ? "noopener noreferrer" : undefined}
-                      className="block py-2.5 min-h-[44px] text-[14px] text-muted-foreground hover:text-foreground cursor-pointer"
-                    >
-                      {l.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          ))}
-        </nav>
       </div>
-      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-2 px-4 md:px-10 pb-6 md:pb-8 text-[12px] md:text-[13px] text-muted-foreground/75 sm:flex-row sm:items-center sm:gap-6">
+
+      <div className="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-4 px-4 md:px-10 pb-5 md:pb-8 text-[12px] md:text-[13px] text-muted-foreground/75">
         <p className="font-mono text-xs tabular-nums tracking-wide">
           © {year} {legalName ?? name}
         </p>
-        {email && (
-          <a href={`mailto:${email}`} className={cn("max-md:hidden hover:text-foreground transition-colors font-medium", tap)}>
-            {email}
-          </a>
-        )}
-        {phone && resolvedPhoneHref && (
-          <a href={resolvedPhoneHref} className={cn("max-md:hidden hover:text-foreground transition-colors font-medium tabular-nums", tap)}>
-            {phone}
-          </a>
-        )}
         {credit && (
-          <a
-            href={credit.href || "#"}
-            onClick={(e) => {
-              if (credit.onClick) {
-                e.preventDefault()
-                credit.onClick(e)
-              }
-            }}
-            className={cn("max-md:hidden hover:text-foreground sm:ml-auto transition-colors", tap)}
-          >
+          <span className="text-xs text-muted-foreground/75">
             {credit.label}
-          </a>
+          </span>
         )}
       </div>
-      {/* the original huge wordmark, scaled to fit 320px+ without horizontal clipping */}
+
+      {/* Signature large gradient wordmark */}
       <p
         aria-hidden="true"
         className="pointer-events-none -mb-[0.16em] text-center text-[clamp(3.15rem,18vw,22rem)] leading-[0.9] tracking-[-0.04em] text-transparent select-none [background-clip:text] [-webkit-background-clip:text] [background-image:linear-gradient(to_bottom,color-mix(in_oklab,var(--color-primary)_32%,transparent),transparent_85%)]"
@@ -253,7 +215,7 @@ export function RoGrowthWordmarkFooter({
   email = ROGROWTH_CONTACT.email,
   phone = ROGROWTH_CONTACT.phoneDisplay,
   phoneHref = ROGROWTH_CONTACT.phoneHref,
-  whatsappHref = ROGROWTH_CONTACT.whatsappHref,
+  whatsappHref,
   status, // Removed to avoid AI dashboard slop
   credit = { label: "București, România", href: "#" },
   onOpenLegalModal,
@@ -264,25 +226,31 @@ export function RoGrowthWordmarkFooter({
 }: RoGrowthWordmarkFooterProps) {
   const defaultColumns: FooterColumn[] = [
     {
-      title: "Servicii",
+      title: "Navigare",
       links: [
         {
           label: "Creare Site Web",
           href: "/creare-siteweb",
           onClick: onNavigate ? () => onNavigate("/creare-siteweb") : undefined,
         },
-        { label: "Site Prezentare", href: "#pachete-preturi" },
-        { label: "Magazin Online", href: "#pachete-preturi" },
-        { label: "Optimizare SEO", href: "#pachete-preturi" },
-        { label: "Marketing Digital", href: "#pachete-preturi" },
-      ],
-    },
-    {
-      title: "Companie",
-      links: [
-        { label: "Despre Noi", href: "#about" },
-        { label: "Portofoliu", href: "#portfolio" },
-        { label: "Cariere", href: "#careers" },
+        {
+          label: "Prețuri & Pachete",
+          href: "#pachete-preturi",
+          onClick: () => {
+            if (!scrollToVisibleElement("pachete-preturi")) {
+              scrollToVisibleElement("grila-preturi-site")
+            }
+          },
+        },
+        {
+          label: "Portofoliu",
+          href: "#portfolio",
+          onClick: () => {
+            if (!scrollToVisibleElement("portfolio")) {
+              scrollToVisibleElement("referinte-portofoliu")
+            }
+          },
+        },
         {
           label: "Sistem UI",
           href: "/design-system",
@@ -302,11 +270,6 @@ export function RoGrowthWordmarkFooter({
           label: "Confidențialitate",
           href: "#confidentialitate",
           onClick: onOpenLegalModal ? () => onOpenLegalModal("privacidad") : undefined,
-        },
-        {
-          label: "Proprietate Cod 100%",
-          href: "#proprietate",
-          onClick: onOpenLegalModal ? () => onOpenLegalModal("terminos") : undefined,
         },
         {
           label: "ANPC",

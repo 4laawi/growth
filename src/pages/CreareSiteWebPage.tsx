@@ -53,10 +53,8 @@ import {
   Check,
   CheckCircle2,
   Grid,
-  MapPin,
   MessageSquarePlus,
   MousePointer,
-  Phone,
   Sparkles,
 } from 'lucide-react';
 
@@ -1860,20 +1858,6 @@ export function CreareSiteWebPage({
                   </div>
                 </form>
               )}
-
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <a
-                  href={ROGROWTH_CONTACT.phoneHref}
-                  className="inline-flex items-center gap-1.5 font-semibold text-[#141517] dark:text-white hover:text-[#0D5FF9] transition-colors tabular-nums"
-                >
-                  <Phone className="w-3.5 h-3.5 text-[#0D5FF9] shrink-0" aria-hidden="true" />
-                  <span>{ROGROWTH_CONTACT.phoneDisplay}</span>
-                </a>
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-neutral-400 shrink-0" aria-hidden="true" />
-                  <span>{ROGROWTH_CONTACT.addressFull}</span>
-                </span>
-              </div>
             </div>
           </div>
         </section>
