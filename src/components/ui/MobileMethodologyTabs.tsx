@@ -115,7 +115,7 @@ export function MobileMethodologyTabs({
       <section
         id="metodologia"
         aria-labelledby="de-cero-a-uno-heading-mobile"
-        className="max-md:min-h-[100svh] max-md:flex max-md:flex-col max-md:justify-center max-md:snap-start max-md:scroll-mt-0 max-md:pt-20 max-md:pb-14 md:scroll-mt-20 md:py-16 px-4 sm:px-6 md:px-10"
+        className="scroll-mt-20 py-10 sm:py-12 md:py-16 px-4 sm:px-6 md:px-10"
       >
         <div className="max-w-[920px] w-full mx-auto rounded-[22px] md:rounded-[28px] border border-neutral-200/90 bg-[#F5F6F8] text-[#141517] p-5 sm:p-7 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center shadow-[0_4px_25px_rgba(0,0,0,0.03)]">
           {/* Phone (< 768px): Clean, scannable 4-step list with zero accordion button clutter */}

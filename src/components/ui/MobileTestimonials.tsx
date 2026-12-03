@@ -197,24 +197,33 @@ export function MobileTestimonials() {
     setActiveIndex(clamped);
     if (!container || !targetCard) return;
 
-    const offsetLeft =
-      targetCard.offsetLeft - (container.clientWidth - targetCard.offsetWidth) / 2;
-    container.scrollTo({ left: Math.max(0, offsetLeft), behavior: 'smooth' });
+    const padLeft = parseFloat(getComputedStyle(container).paddingLeft) || 16;
+    container.scrollTo({
+      left: Math.max(0, targetCard.offsetLeft - padLeft),
+      behavior: 'smooth',
+    });
   };
 
   const handleRailScroll = () => {
     const container = railRef.current;
-    if (!container) return;
+    if (!container || visibleTestimonials.length === 0) return;
 
-    const containerCenter = container.scrollLeft + container.clientWidth / 2;
+    if (container.scrollLeft + container.clientWidth >= container.scrollWidth - 8) {
+      if (activeIndex !== visibleTestimonials.length - 1) {
+        setActiveIndex(visibleTestimonials.length - 1);
+      }
+      return;
+    }
+
+    const padLeft = parseFloat(getComputedStyle(container).paddingLeft) || 16;
+    const anchorX = container.scrollLeft + padLeft;
     let closestIdx = 0;
     let closestDist = Infinity;
 
     visibleTestimonials.forEach((_, idx) => {
       const cardEl = cardRefs.current[idx];
       if (!cardEl) return;
-      const cardCenter = cardEl.offsetLeft + cardEl.offsetWidth / 2;
-      const dist = Math.abs(cardCenter - containerCenter);
+      const dist = Math.abs(cardEl.offsetLeft - anchorX);
       if (dist < closestDist) {
         closestDist = dist;
         closestIdx = idx;
@@ -252,6 +261,34 @@ export function MobileTestimonials() {
             />
           </div>
         ))}
+        <div className="shrink-0 w-1 sm:w-2" aria-hidden="true" />
+      </div>
+
+      <div className="mt-2.5 flex items-center justify-between">
+        <div className="flex items-center gap-1" role="tablist" aria-label="Indicator testimoniale">
+          {visibleTestimonials.map((t, idx) => (
+            <button
+              key={t.tempId}
+              type="button"
+              role="tab"
+              aria-selected={idx === activeIndex}
+              aria-label={`Impresia ${idx + 1}`}
+              onClick={() => scrollToIndex(idx)}
+              className="min-h-[44px] px-1.5 flex items-center justify-center cursor-pointer"
+            >
+              <span
+                className={`block h-1.5 rounded-full transition-all duration-300 ${
+                  idx === activeIndex
+                    ? 'w-5 bg-[#0D5FF9]'
+                    : 'w-1.5 bg-neutral-300 dark:bg-neutral-600'
+                }`}
+              />
+            </button>
+          ))}
+        </div>
+        <span className="text-[11px] font-mono-code text-neutral-400 tabular-nums">
+          {activeIndex + 1} / {visibleTestimonials.length}
+        </span>
       </div>
     </div>
   );
@@ -263,9 +300,9 @@ export function MobileTestimonialsSection() {
       id="impresii"
       data-theme-section="true"
       aria-labelledby="impresii-heading"
-      className="max-md:min-h-[100svh] max-md:flex max-md:flex-col max-md:justify-center max-md:snap-start max-md:pt-20 max-md:pb-14 bg-white dark:bg-transparent md:py-16 px-4 sm:px-6 md:px-10 overflow-x-clip transition-colors duration-500 ease-out"
+      className="scroll-mt-20 bg-white dark:bg-transparent py-12 md:py-16 px-4 sm:px-6 md:px-10 overflow-x-clip transition-colors duration-500 ease-out"
     >
-      <div className="max-w-[920px] w-full mx-auto mb-6">
+      <div className="max-w-[920px] w-full mx-auto mb-5">
         <h2
           id="impresii-heading"
           className="text-[clamp(1.75rem,7.2vw,2.3rem)] font-extrabold tracking-[-0.035em] leading-[1.08] text-[#141517] dark:text-white"
@@ -274,7 +311,9 @@ export function MobileTestimonialsSection() {
         </h2>
       </div>
 
-      <MobileTestimonials />
+      <div className="max-w-[920px] w-full mx-auto">
+        <MobileTestimonials />
+      </div>
     </section>
   );
 }

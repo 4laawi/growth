@@ -76,8 +76,8 @@ export function WordmarkFooter({
   const resolvedPhoneHref = phoneHref || (phone ? `tel:${phone.replace(/\s+/g, "")}` : undefined)
 
   return (
-    <footer className={cn("relative overflow-hidden bg-background text-foreground max-md:snap-start transition-colors duration-500 ease-out", className)} {...props}>
-      <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-6 pt-16 pb-12 max-md:gap-6 max-md:px-4 max-md:pt-8 max-md:pb-4 md:grid-cols-12 md:px-10">
+    <footer className={cn("relative overflow-hidden bg-background text-foreground transition-colors duration-500 ease-out", className)} {...props}>
+      <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-6 pt-16 pb-12 max-md:gap-6 max-md:px-4 max-md:pt-10 max-md:pb-6 md:grid-cols-12 md:px-10">
         <div className="md:col-span-5 flex flex-col justify-between">
           <div>
             {/* Top Logo matching exact navbar style: bold sans-serif with tight tracking */}

@@ -43,7 +43,7 @@ export function MobilePricingCompare({
       id={sectionId}
       data-theme-section="true"
       aria-labelledby={`${sectionId}-heading`}
-      className={`max-md:min-h-[100svh] max-md:flex max-md:flex-col max-md:justify-center max-md:snap-start max-md:scroll-mt-0 max-md:pt-20 max-md:pb-14 md:scroll-mt-24 bg-transparent md:py-10 px-4 sm:px-6 transition-colors duration-500 ease-out overflow-x-clip ${className}`}
+      className={`scroll-mt-20 md:scroll-mt-24 bg-transparent py-12 md:py-10 px-4 sm:px-6 transition-colors duration-500 ease-out overflow-x-clip ${className}`}
     >
       <div className="max-w-[540px] w-full mx-auto">
         <div className="text-center mb-5">

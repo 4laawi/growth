@@ -727,7 +727,7 @@ export function CreareSiteWebPage({
           data-testid="creare-manifesto-track"
           data-revealed-words={scrollState.revealedWords}
           data-total-words={TOTAL_CREARE_WORDS}
-          className="relative max-md:min-h-[100svh] max-md:flex max-md:flex-col max-md:justify-center max-md:snap-start max-md:pt-20 max-md:pb-16 md:h-[165vh] w-full"
+          className="relative max-md:py-14 md:h-[165vh] w-full"
         >
           <div className="relative md:sticky md:top-0 h-auto md:h-screen w-full flex flex-col items-center justify-center px-5 sm:px-6 md:px-12 lg:px-20 overflow-hidden">
             {/* Subtle Ambient Radial Spotlight synced to scroll progress */}
@@ -1102,7 +1102,7 @@ export function CreareSiteWebPage({
         data-theme-section="true"
         data-dark-phase={anatomyPhase}
         aria-labelledby="anatomy-heading"
-        className={`max-md:min-h-[100svh] max-md:flex max-md:flex-col max-md:justify-center max-md:snap-start max-md:pt-20 max-md:pb-14 md:py-24 px-4 sm:px-6 md:px-10 lg:px-20 transition-colors duration-500 ease-out ${effectiveDark ? 'bg-transparent text-white' : 'bg-transparent text-[#141517]'
+        className={`scroll-mt-20 py-10 md:py-24 px-4 sm:px-6 md:px-10 lg:px-20 transition-colors duration-500 ease-out ${effectiveDark ? 'bg-transparent text-white' : 'bg-transparent text-[#141517]'
           }`}
       >
         <div className="max-w-[1240px] w-full mx-auto space-y-8 md:space-y-16">
@@ -1343,7 +1343,7 @@ export function CreareSiteWebPage({
         ref={portfolioRevealRef}
         data-theme-section="true"
         aria-labelledby="creare-portfolio-heading"
-        className={`max-md:min-h-[100svh] max-md:flex max-md:flex-col max-md:justify-center max-md:snap-start max-md:scroll-mt-0 max-md:pt-20 max-md:pb-14 max-md:!opacity-100 max-md:!translate-y-0 md:scroll-mt-24 bg-transparent md:py-24 px-4 sm:px-6 md:px-10 lg:px-16 max-w-[1380px] mx-auto transition-all duration-700 ease-out ${isPortfolioVisible
+        className={`scroll-mt-20 md:scroll-mt-24 max-md:!opacity-100 max-md:!translate-y-0 bg-transparent py-12 md:py-24 px-4 sm:px-6 md:px-10 lg:px-16 max-w-[1380px] mx-auto transition-all duration-700 ease-out ${isPortfolioVisible
             ? 'opacity-100 translate-y-0'
             : 'opacity-0 translate-y-4'
           }`}
@@ -1444,7 +1444,7 @@ export function CreareSiteWebPage({
         id="proprietate-si-faq"
         data-theme-section="true"
         aria-labelledby="ownership-faq-heading"
-        className="max-md:min-h-[100svh] max-md:flex max-md:flex-col max-md:justify-center max-md:snap-start max-md:pt-20 max-md:pb-14 md:py-24 px-4 sm:px-6 md:px-10 lg:px-20 bg-transparent text-[#141517] transition-colors duration-500 ease-out"
+        className="scroll-mt-20 py-12 md:py-24 px-4 sm:px-6 md:px-10 lg:px-20 bg-transparent text-[#141517] transition-colors duration-500 ease-out"
       >
         <div className="max-w-[1240px] w-full mx-auto">
           <div className="rounded-[22px] md:rounded-[32px] bg-neutral-50/70 border border-neutral-200/80 p-5 sm:p-8 md:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 lg:gap-14 items-start shadow-[0_4px_24px_rgba(0,0,0,0.02)]">

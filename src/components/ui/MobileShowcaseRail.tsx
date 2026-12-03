@@ -42,7 +42,36 @@ export function MobileShowcaseRail({
 
   const handleScroll = () => {
     const container = railRef.current;
-    if (!container) return;
+    if (!container || itemsCount === 0) return;
+
+    if (variant === 'portfolio') {
+      if (container.scrollLeft + container.clientWidth >= container.scrollWidth - 8) {
+        if (centerIndex !== itemsCount - 1) {
+          setCenterIndex(itemsCount - 1);
+        }
+        return;
+      }
+
+      const padLeft = parseFloat(getComputedStyle(container).paddingLeft) || 16;
+      const anchorX = container.scrollLeft + padLeft;
+      let closestIndex = 0;
+      let closestDistance = Infinity;
+
+      for (let i = 0; i < itemsCount; i++) {
+        const itemEl = itemRefs.current[i];
+        if (!itemEl) continue;
+        const distance = Math.abs(itemEl.offsetLeft - anchorX);
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          closestIndex = i;
+        }
+      }
+
+      if (closestIndex !== centerIndex) {
+        setCenterIndex(closestIndex);
+      }
+      return;
+    }
 
     const containerCenter = container.scrollLeft + container.clientWidth / 2;
     let closestIndex = 0;
@@ -69,6 +98,16 @@ export function MobileShowcaseRail({
     const container = railRef.current;
     const itemEl = itemRefs.current[clamped];
     if (!container || !itemEl) return;
+
+    if (variant === 'portfolio') {
+      const padLeft = parseFloat(getComputedStyle(container).paddingLeft) || 16;
+      container.scrollTo({
+        left: Math.max(0, itemEl.offsetLeft - padLeft),
+        behavior: 'smooth',
+      });
+      setCenterIndex(clamped);
+      return;
+    }
 
     const offsetLeft =
       itemEl.offsetLeft - (container.clientWidth - itemEl.offsetWidth) / 2;
@@ -220,7 +259,7 @@ export function MobileShowcaseRail({
     );
   }
 
-  // Portfolio variant (used on Phone < 768px): clean image-first swipeable cards, no redundant arrow buttons
+  // Portfolio variant (used on Phone < 768px): clean image-first swipeable cards with progress dots
   const items = projects || [];
   return (
     <div className="w-full">
@@ -231,39 +270,76 @@ export function MobileShowcaseRail({
         role="region"
         aria-label="Portofoliu proiecte"
       >
-        {items.map((project) => (
-          <button
+        {items.map((project, idx) => (
+          <div
             key={project.id}
-            id={`portfolio-project-${project.id}`}
-            type="button"
-            onClick={() => onSelectProject?.(project)}
-            aria-label={`Cere ofertă similară cu ${project.title}`}
-            className="group snap-start shrink-0 w-[82vw] max-w-[310px] scroll-mt-24 text-left rounded-2xl bg-white dark:bg-[#131417] border border-neutral-200/80 dark:border-white/10 overflow-hidden shadow-[0_8px_24px_rgba(20,21,23,0.06)] active:scale-[0.99] transition-transform cursor-pointer"
+            ref={(el) => {
+              itemRefs.current[idx] = el;
+            }}
+            className="snap-start shrink-0 w-[82vw] max-w-[310px]"
           >
-            <div className="aspect-[16/10] bg-neutral-100 dark:bg-neutral-900 overflow-hidden">
-              <img
-                src={project.image}
-                alt={project.title}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-top"
-              />
-            </div>
-            <div className="p-4 flex items-center justify-between gap-3">
-              <div className="min-w-0">
-                <h3 className="text-[15px] font-bold text-[#141517] dark:text-white truncate leading-snug">
-                  {project.title.split('—')[0].trim()}
-                </h3>
-                <p className="mt-0.5 text-[12px] text-neutral-500 dark:text-neutral-400 truncate">
-                  {project.categoryLabel.split('·')[0].trim()}
-                </p>
+            <button
+              id={`portfolio-project-${project.id}`}
+              type="button"
+              onClick={() => onSelectProject?.(project)}
+              aria-label={`Cere ofertă similară cu ${project.title}`}
+              className="group w-full scroll-mt-24 text-left rounded-2xl bg-white dark:bg-[#131417] border border-neutral-200/80 dark:border-white/10 overflow-hidden shadow-[0_8px_24px_rgba(20,21,23,0.06)] active:scale-[0.99] transition-transform cursor-pointer"
+            >
+              <div className="aspect-[16/10] bg-neutral-100 dark:bg-neutral-900 overflow-hidden">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-top"
+                />
               </div>
-              <span className="w-9 h-9 rounded-full bg-neutral-100 dark:bg-white/10 text-[#0D5FF9] dark:text-[#7DD3FC] flex items-center justify-center shrink-0">
-                <ArrowUpRight className="w-4 h-4" />
-              </span>
-            </div>
-          </button>
+              <div className="p-4 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <h3 className="text-[15px] font-bold text-[#141517] dark:text-white truncate leading-snug">
+                    {project.title.split('—')[0].trim()}
+                  </h3>
+                  <p className="mt-0.5 text-[12px] text-neutral-500 dark:text-neutral-400 truncate">
+                    {project.categoryLabel.split('·')[0].trim()}
+                  </p>
+                </div>
+                <span className="w-9 h-9 rounded-full bg-neutral-100 dark:bg-white/10 text-[#0D5FF9] dark:text-[#7DD3FC] flex items-center justify-center shrink-0">
+                  <ArrowUpRight className="w-4 h-4" />
+                </span>
+              </div>
+            </button>
+          </div>
         ))}
+        <div className="shrink-0 w-1 sm:w-2" aria-hidden="true" />
       </div>
+
+      {items.length > 1 && (
+        <div className="mt-2.5 flex items-center justify-between">
+          <div className="flex items-center gap-1" role="tablist" aria-label="Indicator portofoliu">
+            {items.map((project, idx) => (
+              <button
+                key={project.id}
+                type="button"
+                role="tab"
+                aria-selected={idx === centerIndex}
+                aria-label={`Proiectul ${idx + 1}: ${project.title.split('—')[0].trim()}`}
+                onClick={() => scrollToIndex(idx)}
+                className="min-h-[44px] px-1.5 flex items-center justify-center cursor-pointer"
+              >
+                <span
+                  className={`block h-1.5 rounded-full transition-all duration-300 ${
+                    idx === centerIndex
+                      ? 'w-5 bg-[#0D5FF9]'
+                      : 'w-1.5 bg-neutral-300 dark:bg-neutral-600'
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
+          <span className="text-[11px] font-mono-code text-neutral-400 tabular-nums">
+            {centerIndex + 1} / {items.length}
+          </span>
+        </div>
+      )}
     </div>
   );
 }

@@ -33,7 +33,7 @@ export function DetailsAndPortfolioSection({
       id="portfolio"
       data-theme-section="true"
       aria-labelledby="portfolio-heading"
-      className="max-md:min-h-[100svh] max-md:flex max-md:flex-col max-md:justify-center max-md:snap-start max-md:scroll-mt-0 max-md:pt-20 max-md:pb-14 md:scroll-mt-24 bg-transparent md:py-20 lg:py-24 overflow-x-clip transition-colors duration-500 ease-out"
+      className="scroll-mt-20 md:scroll-mt-24 bg-transparent py-12 md:py-20 lg:py-24 overflow-x-clip transition-colors duration-500 ease-out"
     >
       {/* Real Portfolio Projects & Case Studies Showcase */}
       <div

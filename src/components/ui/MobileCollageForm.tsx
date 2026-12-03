@@ -117,7 +117,7 @@ export function MobileCollageForm({
       id={sectionId}
       data-section-revealed={isRevealed ? 'true' : 'false'}
       aria-labelledby={headingId}
-      className="max-md:min-h-[100svh] max-md:flex max-md:flex-col max-md:justify-center max-md:snap-start max-md:scroll-mt-0 max-md:pt-20 max-md:pb-12 md:scroll-mt-24 md:py-16 px-4 sm:px-6 md:px-10 max-w-[920px] mx-auto border-t border-neutral-100 dark:border-white/10 transition-colors duration-500 ease-out"
+      className="scroll-mt-20 md:scroll-mt-24 py-12 md:py-16 px-4 sm:px-6 md:px-10 max-w-[920px] mx-auto border-t border-neutral-100 dark:border-white/10 transition-colors duration-500 ease-out"
     >
       {/* Compact Tablet Collage Strip (omitted on phones so leads reach the form immediately) */}
       <div
@@ -382,12 +382,12 @@ export function MobileCollageForm({
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs text-neutral-500 dark:text-neutral-400">
           <a
             href={ROGROWTH_CONTACT.phoneHref}
-            className="inline-flex items-center gap-1.5 font-semibold text-[#141517] dark:text-white hover:text-[#0D5FF9] transition-colors tabular-nums"
+            className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-[#141517] dark:text-white hover:text-[#0D5FF9] transition-colors tabular-nums"
           >
             <Phone className="w-3.5 h-3.5 text-[#0D5FF9] shrink-0" aria-hidden="true" />
             <span>{ROGROWTH_CONTACT.phoneDisplay}</span>
           </a>
-          <span className="inline-flex items-center gap-1.5">
+          <span className="inline-flex items-center gap-1.5 min-h-[44px]">
             <MapPin className="w-3.5 h-3.5 text-neutral-400 shrink-0" aria-hidden="true" />
             <span>{ROGROWTH_CONTACT.addressFull}</span>
           </span>

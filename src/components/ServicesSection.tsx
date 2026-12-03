@@ -255,7 +255,7 @@ export function ServicesSection({}: ServicesSectionProps) {
         data-revealed-words={0}
         data-reveal-progress="0.000"
         data-total-words={TOTAL_WORDS}
-        className="relative max-md:min-h-[100svh] max-md:flex max-md:flex-col max-md:justify-center max-md:snap-start max-md:pt-20 max-md:pb-16 md:h-[155vh] w-full border-t border-neutral-100"
+        className="relative max-md:py-14 md:h-[155vh] w-full border-t border-neutral-100"
       >
         <div className="relative md:sticky md:top-0 h-auto md:h-[86vh] w-full flex flex-col items-center justify-center px-5 sm:px-6 md:px-12 lg:px-20 overflow-hidden">
           {/* Featherlight Compositor Radial Aura (No GPU-heavy filter:blur) */}
@@ -274,8 +274,8 @@ export function ServicesSection({}: ServicesSectionProps) {
             ref={stageContainerRef}
             className="relative z-10 max-w-[920px] mx-auto text-center will-change-transform px-1 sm:px-0"
           >
-            {/* Editorial Kicker with Self-Drawing Flanking Hairlines (Desktop/Tablet) */}
-            <div className="hidden md:inline-flex items-center gap-3.5 mb-7">
+            {/* Editorial Kicker with Self-Drawing Flanking Hairlines */}
+            <div className="inline-flex items-center gap-3.5 mb-4 md:mb-7">
               <span
                 ref={kickerLineLeftRef}
                 aria-hidden="true"
