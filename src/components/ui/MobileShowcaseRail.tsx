@@ -313,7 +313,7 @@ export function MobileShowcaseRail({
       </div>
 
       {items.length > 1 && (
-        <div className="mt-2.5 flex items-center justify-between">
+        <div className="mt-2.5 flex items-center justify-center">
           <div className="flex items-center gap-1" role="tablist" aria-label="Indicator portofoliu">
             {items.map((project, idx) => (
               <button
@@ -335,9 +335,6 @@ export function MobileShowcaseRail({
               </button>
             ))}
           </div>
-          <span className="text-[11px] font-mono-code text-neutral-400 tabular-nums">
-            {centerIndex + 1} / {items.length}
-          </span>
         </div>
       )}
     </div>

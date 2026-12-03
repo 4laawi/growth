@@ -567,7 +567,7 @@ export function BrowserProjectCard({
         </div>
 
         {/* Project Info */}
-        <div className="p-5 md:p-6 space-y-2">
+        <div className="p-5 md:p-6 space-y-1.5">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-[#0D5FF9] dark:text-[#7DD3FC] font-mono-code">
             {categoryName}
           </div>
@@ -575,20 +575,11 @@ export function BrowserProjectCard({
           <h4 className="text-[17px] font-bold text-[#141517] dark:text-white group-hover:text-[#0D5FF9] transition-colors duration-200 tracking-tight leading-snug">
             {project.title}
           </h4>
-
-          {project.summary && (
-            <p className="text-[13px] text-neutral-500 dark:text-neutral-400 leading-relaxed line-clamp-2">
-              {project.summary}
-            </p>
-          )}
         </div>
       </div>
 
       {/* Card Footer Action */}
-      <div className="px-5 md:px-6 pb-4 pt-3 border-t border-neutral-100 dark:border-white/10 flex items-center justify-between text-xs">
-        <span className="text-neutral-400 font-mono-code text-[11px] truncate max-w-[65%]">
-          {project.stack.slice(0, 2).join(' · ')}
-        </span>
+      <div className="px-5 md:px-6 pb-4 pt-3 border-t border-neutral-100 dark:border-white/10 flex items-center justify-end text-xs">
         <span className="font-semibold text-[#0D5FF9] dark:text-[#7DD3FC] inline-flex items-center gap-1 group-hover:translate-y-0.5 transition-transform duration-200 whitespace-nowrap">
           <span>Cere ofertă similară</span>
           <ArrowDown className="w-3.5 h-3.5" />

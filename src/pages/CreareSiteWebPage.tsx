@@ -1368,7 +1368,7 @@ export function CreareSiteWebPage({
             <div className="inline-flex items-center gap-1.5 bg-neutral-100 dark:bg-white/10 p-1.5 rounded-full transition-colors duration-500">
               {(
                 [
-                  { id: 'todos', label: `Toate proiectele (${PORTFOLIO_PROJECTS.length})` },
+                  { id: 'todos', label: 'Toate' },
                   { id: 'gobierno', label: 'Clinici & Prezentare' },
                   { id: 'experiencia', label: 'Imobiliare & Auto' },
                   { id: 'producto', label: 'Magazin Online' },
