@@ -570,8 +570,12 @@ export function ProjectCaseModal({
           <div className="space-y-4">
             <div className="flex items-center gap-2 text-xs text-neutral-500 font-mono-code">
               <span>{project.categoryLabel}</span>
-              <span>·</span>
-              <span>{project.year}</span>
+              {project.year && (
+                <>
+                  <span>·</span>
+                  <span>{project.year}</span>
+                </>
+              )}
             </div>
 
             <h2
@@ -585,27 +589,33 @@ export function ProjectCaseModal({
               Client: {project.client}
             </p>
 
-            <p className="text-sm text-neutral-600 leading-relaxed">
-              {project.summary}
-            </p>
+            {project.summary && (
+              <p className="text-sm text-neutral-600 leading-relaxed">
+                {project.summary}
+              </p>
+            )}
 
-            <div className="p-4 rounded-2xl bg-[#0D5FF9]/5 border border-[#0D5FF9]/15">
-              <p className="text-[11px] font-mono-code uppercase text-[#0D5FF9] mb-1">
-                Impact & Încadrare Comercială ({project.priceTier})
-              </p>
-              <p className="text-sm font-bold text-[#141517]">
-                {project.impactMetric}
-              </p>
-            </div>
+            {project.impactMetric && (
+              <div className="p-4 rounded-2xl bg-[#0D5FF9]/5 border border-[#0D5FF9]/15">
+                <p className="text-[11px] font-mono-code uppercase text-[#0D5FF9] mb-1">
+                  Impact & Rezultate
+                </p>
+                <p className="text-sm font-bold text-[#141517]">
+                  {project.impactMetric}
+                </p>
+              </div>
+            )}
 
-            <div>
-              <p className="text-xs font-mono-code uppercase text-neutral-400 mb-1.5">
-                Tehnologii & integrări implementate
-              </p>
-              <p className="text-xs text-neutral-600">
-                {project.stack.join(' · ')}
-              </p>
-            </div>
+            {project.stack.length > 0 && (
+              <div>
+                <p className="text-xs font-mono-code uppercase text-neutral-400 mb-1.5">
+                  Tehnologii & integrări implementate
+                </p>
+                <p className="text-xs text-neutral-600">
+                  {project.stack.join(' · ')}
+                </p>
+              </div>
+            )}
           </div>
 
           <div className="pt-4 border-t border-neutral-100 flex items-center justify-between gap-3">

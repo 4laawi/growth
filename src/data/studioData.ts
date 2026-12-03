@@ -49,7 +49,6 @@ export interface PortfolioProject {
   client: string;
   category: 'gobierno' | 'producto' | 'identidad' | 'experiencia';
   categoryLabel: string;
-  priceTier: string;
   year: string;
   image: string;
   mobileImage?: string;
@@ -338,8 +337,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Kasata Imobiliare — Portal & Filtrare',
     client: 'Kasata Imobiliare (București & Ilfov)',
     category: 'experiencia',
-    categoryLabel: 'Lead-Gen & Imobiliare · €700 – €1.200',
-    priceTier: '€700 – €1.200',
+    categoryLabel: 'Lead-Gen & Imobiliare',
     year: 'Livrare 3 – 5 săpt.',
     image: '/assets/aistudio/kasataaa_b747262d.webp',
     mobileImage: '/assets/aistudio/kasataaa_mobile__b747262d.webp',
@@ -356,8 +354,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Dental Crown Health — Clinică Stomatologică',
     client: 'Dental Crown Health (Servicii Stomatologice & CEREC)',
     category: 'gobierno',
-    categoryLabel: 'Clinică Medicală & Prezentare · €400 – €900',
-    priceTier: '€400 – €900',
+    categoryLabel: 'Clinică Medicală & Prezentare',
     year: 'Livrare 2 – 4 săpt.',
     image: '/assets/aistudio/dentalcrownhealth_1219211c.webp',
     mobileImage: '/assets/aistudio/dentalcrownhealth_mobile__75075119.webp',
@@ -374,8 +371,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Baristas Coffee Shop — Magazin Online',
     client: 'Baristas Coffee Shop (Comerț Online România)',
     category: 'producto',
-    categoryLabel: 'Magazin Online E-Commerce · €1.000 – €2.300+',
-    priceTier: '€1.000 – €2.300+',
+    categoryLabel: 'Magazin Online E-Commerce',
     year: 'Livrare 5 – 8 săpt.',
     image: '/assets/aistudio/BARSITAS_bc81f494.webp',
     mobileImage: '/assets/aistudio/BARSITAS_mobile__8aa0fb37.webp',
@@ -392,8 +388,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'RentDacia — Închirieri Auto Otopeni',
     client: 'RentDacia (Închirieri Auto RO / EN)',
     category: 'experiencia',
-    categoryLabel: 'Rezervări Auto & Multilingv · €700 – €1.200',
-    priceTier: '€700 – €1.200',
+    categoryLabel: 'Rezervări Auto & Multilingv',
     year: 'Livrare 3 – 5 săpt.',
     image: '/assets/aistudio/rentdacia_dfda43e0.webp',
     mobileImage: '/assets/aistudio/rentdacia_mobile__a38acbc2.webp',
@@ -410,8 +405,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Agrumèa Farm — Brand Artizanal',
     client: 'Agrumèa Farm (Catalog Gourmet IT / EN)',
     category: 'identidad',
-    categoryLabel: 'Design Editorial & Brand · €700 – €1.500',
-    priceTier: '€700 – €1.500',
+    categoryLabel: 'Design Editorial & Brand',
     year: 'Livrare 3 – 6 săpt.',
     image: '/assets/aistudio/web_project_1_1b2ab729.jpg',
     stepOffsetPx: 30,
@@ -427,8 +421,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Dubai Rent — Flotă Auto de Lux',
     client: 'Dubai Rent (Luxury Fleet Showcase)',
     category: 'gobierno',
-    categoryLabel: 'Landing Page & Flotă de Lux · €300 – €700',
-    priceTier: '€300 – €700',
+    categoryLabel: 'Landing Page & Flotă de Lux',
     year: 'Livrare 2 – 4 săpt.',
     image: '/assets/aistudio/prject_a99b37d9.webp',
     stepOffsetPx: 0,
@@ -438,6 +431,66 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     impactMetric: 'Landing page de mare viteză pregătit pentru campanii Google Ads & Meta Ads',
     stack: ['Landing Page', 'Next.js & Tailwind'],
     liveUrl: '#contacto',
+  },
+  {
+    id: 'smart-kinetic-point',
+    title: 'SmartKineticPoint',
+    client: 'SmartKineticPoint',
+    category: 'gobierno',
+    categoryLabel: 'Clinică Kinetoterapie & Recuperare',
+    year: '',
+    image: '/portfolio/httpssmartkineticpoint.ro.webp',
+    stepOffsetPx: 0,
+    cardHeightPx: 400,
+    summary: '',
+    impactMetric: '',
+    stack: [],
+    liveUrl: 'https://smartkineticpoint.ro',
+  },
+  {
+    id: 'venti-instal',
+    title: 'Venti Instal',
+    client: 'Venti Instal',
+    category: 'gobierno',
+    categoryLabel: 'Instalații Sanitare & Termice',
+    year: '',
+    image: '/portfolio/httpsventi-instal.ro.webp',
+    stepOffsetPx: 0,
+    cardHeightPx: 400,
+    summary: '',
+    impactMetric: '',
+    stack: [],
+    liveUrl: 'https://venti-instal.ro',
+  },
+  {
+    id: 'neoclinique',
+    title: 'Neoclinique',
+    client: 'Neoclinique',
+    category: 'gobierno',
+    categoryLabel: 'Clinică Stomatologică',
+    year: '',
+    image: '/portfolio/httpswww.neoclinique.ro.webp',
+    stepOffsetPx: 0,
+    cardHeightPx: 400,
+    summary: '',
+    impactMetric: '',
+    stack: [],
+    liveUrl: 'https://www.neoclinique.ro',
+  },
+  {
+    id: 'pet-max',
+    title: 'Pet Max',
+    client: 'Pet Max',
+    category: 'producto',
+    categoryLabel: 'Magazin Online & Farmacie Veterinară',
+    year: '',
+    image: '/portfolio/httpswww.petmax.ro.webp',
+    stepOffsetPx: 0,
+    cardHeightPx: 400,
+    summary: '',
+    impactMetric: '',
+    stack: [],
+    liveUrl: 'https://www.petmax.ro',
   },
 ];
 
@@ -840,14 +893,18 @@ const CONTACT_SERVICE_OPTIONS = {
 export function resolveContactServicePresetForProject(projectId: string): string {
   switch (projectId) {
     case 'baristas-coffee':
+    case 'pet-max':
       return CONTACT_SERVICE_OPTIONS.ecommerce;
     case 'dental-crown-health':
     case 'rentdacia-bucuresti':
+    case 'smart-kinetic-point':
+    case 'neoclinique':
       return CONTACT_SERVICE_OPTIONS.programari;
     case 'kasata-imobiliare':
     case 'agrumea-farm':
       return CONTACT_SERVICE_OPTIONS.conversie;
     case 'dubai-rent-luxury':
+    case 'venti-instal':
     default:
       return CONTACT_SERVICE_OPTIONS.prezentare;
   }

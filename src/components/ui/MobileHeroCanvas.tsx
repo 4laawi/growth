@@ -176,9 +176,6 @@ export function MobileHeroCanvas({
                 <p className="text-[13px] font-semibold text-[#141517] truncate">
                   {project.title.split('—')[0].trim()}
                 </p>
-                <span className="text-[11px] font-mono-code text-neutral-400 shrink-0 tabular-nums">
-                  {project.priceTier}
-                </span>
               </div>
             </button>
           ))}

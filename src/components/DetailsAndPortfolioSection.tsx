@@ -75,7 +75,7 @@ export function DetailsAndPortfolioSection({
             <div className="inline-flex items-center gap-1.5 bg-neutral-100 p-1.5 rounded-full">
               {(
                 [
-                  { id: 'todos', label: 'Toate proiectele (6)' },
+                  { id: 'todos', label: `Toate proiectele (${PORTFOLIO_PROJECTS.length})` },
                   { id: 'gobierno', label: 'Clinici & Prezentare' },
                   { id: 'experiencia', label: 'Imobiliare & Rezervări' },
                   { id: 'producto', label: 'Magazin Online' },
