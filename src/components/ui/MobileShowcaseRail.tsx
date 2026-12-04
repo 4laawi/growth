@@ -278,35 +278,68 @@ export function MobileShowcaseRail({
             }}
             className="snap-start shrink-0 w-[82vw] max-w-[310px]"
           >
-            <button
-              id={`portfolio-project-${project.id}`}
-              type="button"
-              onClick={() => onSelectProject?.(project)}
-              aria-label={`Cere ofertă similară cu ${project.title}`}
-              className="group w-full scroll-mt-24 text-left rounded-2xl bg-white dark:bg-[#131417] border border-neutral-200/80 dark:border-white/10 overflow-hidden shadow-[0_8px_24px_rgba(20,21,23,0.06)] active:scale-[0.99] transition-transform cursor-pointer"
-            >
-              <div className="aspect-[16/10] bg-neutral-100 dark:bg-neutral-900 overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-top"
-                />
-              </div>
-              <div className="p-4 flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <h3 className="text-[15px] font-bold text-[#141517] dark:text-white truncate leading-snug">
-                    {project.title.split('—')[0].trim()}
-                  </h3>
-                  <p className="mt-0.5 text-[12px] text-neutral-500 dark:text-neutral-400 truncate">
-                    {project.categoryLabel.split('·')[0].trim()}
-                  </p>
+            {project.liveUrl.startsWith('http') ? (
+              <a
+                id={`portfolio-project-${project.id}`}
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Vizitează site-ul ${project.title}`}
+                className="group block w-full scroll-mt-24 text-left rounded-2xl bg-white dark:bg-[#131417] border border-neutral-200/80 dark:border-white/10 overflow-hidden shadow-[0_8px_24px_rgba(20,21,23,0.06)] active:scale-[0.99] transition-transform cursor-pointer"
+              >
+                <div className="aspect-[16/10] bg-neutral-100 dark:bg-neutral-900 overflow-hidden">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover object-top"
+                  />
                 </div>
-                <span className="w-9 h-9 rounded-full bg-neutral-100 dark:bg-white/10 text-[#0D5FF9] dark:text-[#7DD3FC] flex items-center justify-center shrink-0">
-                  <ArrowUpRight className="w-4 h-4" />
-                </span>
-              </div>
-            </button>
+                <div className="p-4 flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <h3 className="text-[15px] font-bold text-[#141517] dark:text-white truncate leading-snug">
+                      {project.title.split('—')[0].trim()}
+                    </h3>
+                    <p className="mt-0.5 text-[12px] text-neutral-500 dark:text-neutral-400 truncate">
+                      {project.categoryLabel.split('·')[0].trim()}
+                    </p>
+                  </div>
+                  <span className="w-9 h-9 rounded-full bg-neutral-100 dark:bg-white/10 text-[#0D5FF9] dark:text-[#7DD3FC] flex items-center justify-center shrink-0">
+                    <ArrowUpRight className="w-4 h-4" />
+                  </span>
+                </div>
+              </a>
+            ) : (
+              <button
+                id={`portfolio-project-${project.id}`}
+                type="button"
+                onClick={() => onSelectProject?.(project)}
+                aria-label={`Cere ofertă similară cu ${project.title}`}
+                className="group w-full scroll-mt-24 text-left rounded-2xl bg-white dark:bg-[#131417] border border-neutral-200/80 dark:border-white/10 overflow-hidden shadow-[0_8px_24px_rgba(20,21,23,0.06)] active:scale-[0.99] transition-transform cursor-pointer"
+              >
+                <div className="aspect-[16/10] bg-neutral-100 dark:bg-neutral-900 overflow-hidden">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div className="p-4 flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <h3 className="text-[15px] font-bold text-[#141517] dark:text-white truncate leading-snug">
+                      {project.title.split('—')[0].trim()}
+                    </h3>
+                    <p className="mt-0.5 text-[12px] text-neutral-500 dark:text-neutral-400 truncate">
+                      {project.categoryLabel.split('·')[0].trim()}
+                    </p>
+                  </div>
+                  <span className="w-9 h-9 rounded-full bg-neutral-100 dark:bg-white/10 text-[#0D5FF9] dark:text-[#7DD3FC] flex items-center justify-center shrink-0">
+                    <ArrowUpRight className="w-4 h-4" />
+                  </span>
+                </div>
+              </button>
+            )}
           </div>
         ))}
         <div className="shrink-0 w-1 sm:w-2" aria-hidden="true" />

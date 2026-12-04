@@ -347,7 +347,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Platformă imobiliară cu filtrare rapidă după zonă și preț, comision 0% și captare directă de cereri pe WhatsApp.',
     impactMetric: 'Filtrare instantanee proprietăți + captare lead-uri WhatsApp & apel direct',
     stack: ['Next.js', 'Tailwind CSS', 'Filtrare Rapidă'],
-    liveUrl: '#contacto',
+    liveUrl: 'https://kasata.ro',
   },
   {
     id: 'dental-crown-health',
@@ -364,7 +364,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Website de autoritate medicală cu structură clară a tratamentelor, listă transparentă de tarife și programare rapidă.',
     impactMetric: 'Structură clară de tarife & programări online + indexare Google Business Profile',
     stack: ['Design Mobile-First', 'Programări Online'],
-    liveUrl: '#contacto',
+    liveUrl: 'https://dentalcrownhealth.ro',
   },
   {
     id: 'baristas-coffee',
@@ -381,7 +381,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Magazin online rapid cu catalog clar de cafea și espressoare, plăți securizate cu cardul și generare automată de AWB-uri.',
     impactMetric: 'Arhitectură E-Commerce completă · Plăți Netopia/Stripe & Curieri Automatizați',
     stack: ['E-Commerce', 'Plăți Card & AWB'],
-    liveUrl: '#contacto',
+    liveUrl: 'https://baristas.ro',
   },
   {
     id: 'rentdacia-bucuresti',
@@ -398,7 +398,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Platformă bilingvă (RO/EN) de închirieri auto optimizată pentru Aeroportul Otopeni, cu apel rapid și preluare pe WhatsApp.',
     impactMetric: 'Arhitectură bilingvă RO/EN + conversie directă pe mobil pentru Aeroportul Otopeni',
     stack: ['Bilingv RO / EN', 'Rezervări Rapide'],
-    liveUrl: '#contacto',
+    liveUrl: 'https://rentdacia.ro',
   },
   {
     id: 'agrumea-farm',
@@ -414,7 +414,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Experiență digitală editorială pentru un brand artizanal gourmet, cu catalog bilingv și navigare fluidă.',
     impactMetric: 'Direcție vizuală premium + prezentare interactivă de produs fără șabloane',
     stack: ['Design Editorial', 'Catalog Bilingv'],
-    liveUrl: '#contacto',
+    liveUrl: 'https://agrumea.ro',
   },
   {
     id: 'dubai-rent-luxury',
@@ -430,7 +430,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Landing page cu impact vizual puternic pentru închirieri auto sport și de lux, cu încărcare instantanee pe mobil.',
     impactMetric: 'Landing page de mare viteză pregătit pentru campanii Google Ads & Meta Ads',
     stack: ['Landing Page', 'Next.js & Tailwind'],
-    liveUrl: '#contacto',
+    liveUrl: 'https://dubairent.ro',
   },
   {
     id: 'smart-kinetic-point',

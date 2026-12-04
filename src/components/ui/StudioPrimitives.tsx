@@ -9,6 +9,7 @@ import { getPricingVariantClasses } from '../../design-system/tokens';
 import {
   ArrowDown,
   ArrowUp,
+  ArrowUpRight,
   Check,
   CheckCircle2,
   Plus,
@@ -528,21 +529,12 @@ export function BrowserProjectCard({
   onSelect: (project: PortfolioProject) => void;
 }) {
   const categoryName = project.categoryLabel.split('·')[0].trim();
+  const hasExternalUrl = project.liveUrl.startsWith('http');
+  const cardClassName =
+    'group w-full rounded-[22px] bg-white dark:bg-[#131417] border border-neutral-200/80 dark:border-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:border-neutral-300 dark:hover:border-white/20 hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] transition-all duration-300 ease-out overflow-hidden flex flex-col justify-between cursor-pointer text-left';
 
-  return (
-    <div
-      onClick={() => onSelect(project)}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onSelect(project);
-        }
-      }}
-      aria-label={`Cere ofertă similară cu ${project.title}`}
-      className="group rounded-[22px] bg-white dark:bg-[#131417] border border-neutral-200/80 dark:border-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:border-neutral-300 dark:hover:border-white/20 hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] transition-all duration-300 ease-out overflow-hidden flex flex-col justify-between cursor-pointer text-left"
-    >
+  const cardContent = (
+    <>
       <div>
         {/* Browser Frame Header */}
         <div className="px-4 py-2.5 bg-neutral-50 dark:bg-white/[0.03] border-b border-neutral-200/60 dark:border-white/10 transition-colors duration-300 ease-out flex items-center gap-2 text-[11px] font-mono-code text-neutral-500 dark:text-neutral-400">
@@ -580,11 +572,43 @@ export function BrowserProjectCard({
 
       {/* Card Footer Action */}
       <div className="px-5 md:px-6 pb-4 pt-3 border-t border-neutral-100 dark:border-white/10 flex items-center justify-end text-xs">
-        <span className="font-semibold text-[#0D5FF9] dark:text-[#7DD3FC] inline-flex items-center gap-1 group-hover:translate-y-0.5 transition-transform duration-200 whitespace-nowrap">
-          <span>Cere ofertă similară</span>
-          <ArrowDown className="w-3.5 h-3.5" />
+        <span className="font-semibold text-[#0D5FF9] dark:text-[#7DD3FC] inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform duration-200 whitespace-nowrap">
+          <span>Vezi site-ul</span>
+          <ArrowUpRight className="w-3.5 h-3.5" />
         </span>
       </div>
+    </>
+  );
+
+  if (hasExternalUrl) {
+    return (
+      <a
+        href={project.liveUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Vizitează site-ul ${project.title}`}
+        className={cardClassName}
+      >
+        {cardContent}
+      </a>
+    );
+  }
+
+  return (
+    <div
+      onClick={() => onSelect(project)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onSelect(project);
+        }
+      }}
+      aria-label={`Cere ofertă similară cu ${project.title}`}
+      className={cardClassName}
+    >
+      {cardContent}
     </div>
   );
 }
