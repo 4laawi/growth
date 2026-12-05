@@ -25,7 +25,8 @@ export function DetailsAndPortfolioSection({
 
   const filteredProjects = filterPortfolioProjects(
     PORTFOLIO_PROJECTS,
-    selectedCategory
+    selectedCategory,
+    selectedCategory === 'todos' ? 9 : undefined
   );
 
   return (
@@ -79,7 +80,6 @@ export function DetailsAndPortfolioSection({
                   { id: 'gobierno', label: 'Clinici & Prezentare' },
                   { id: 'experiencia', label: 'Imobiliare & Rezervări' },
                   { id: 'producto', label: 'Magazin Online' },
-                  { id: 'identidad', label: 'Brand & Catalog' },
                 ] as const
               ).map((tab) => (
                 <button

@@ -417,7 +417,8 @@ export function CreareSiteWebPage({
     TECH_PLATFORM_STANDARDS[activeTechIdx] || TECH_PLATFORM_STANDARDS[0];
   const filteredProjects = filterPortfolioProjects(
     PORTFOLIO_PROJECTS,
-    portfolioFilter
+    portfolioFilter,
+    portfolioFilter === 'todos' ? 9 : undefined
   );
 
   const jsonLdString = JSON.stringify(

@@ -59,13 +59,22 @@ test('validateContactInquiry accepts valid project inquiry', () => {
   assert.deepEqual(res.errors, {});
 });
 
-test('filterPortfolioProjects returns all or matching category items', () => {
+test('filterPortfolioProjects returns all, limited, or matching category items', () => {
   const all = filterPortfolioProjects(PORTFOLIO_PROJECTS, 'todos');
   assert.equal(all.length, PORTFOLIO_PROJECTS.length);
+
+  const limited = filterPortfolioProjects(PORTFOLIO_PROJECTS, 'todos', 9);
+  assert.equal(limited.length, 9);
 
   const exp = filterPortfolioProjects(PORTFOLIO_PROJECTS, 'experiencia');
   assert.ok(exp.length >= 2);
   assert.ok(exp.every((item) => item.category === 'experiencia'));
+
+  const gob = filterPortfolioProjects(PORTFOLIO_PROJECTS, 'gobierno');
+  assert.ok(gob.length >= 2);
+
+  const prod = filterPortfolioProjects(PORTFOLIO_PROJECTS, 'producto');
+  assert.ok(prod.length >= 2);
 });
 
 test('computeWordRevealProgress clamps and scales word count accurately', () => {

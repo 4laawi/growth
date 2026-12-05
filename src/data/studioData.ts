@@ -401,83 +401,6 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     liveUrl: 'https://rentdacia.ro',
   },
   {
-    id: 'agrumea-farm',
-    title: 'Agrumèa Farm — Brand Artizanal',
-    client: 'Agrumèa Farm (Catalog Gourmet IT / EN)',
-    category: 'identidad',
-    categoryLabel: 'Design Editorial & Brand',
-    year: 'Livrare 3 – 6 săpt.',
-    image: '/assets/aistudio/web_project_1_1b2ab729.jpg',
-    stepOffsetPx: 30,
-    cardHeightPx: 455,
-    summary:
-      'Experiență digitală editorială pentru un brand artizanal gourmet, cu catalog bilingv și navigare fluidă.',
-    impactMetric: 'Direcție vizuală premium + prezentare interactivă de produs fără șabloane',
-    stack: ['Design Editorial', 'Catalog Bilingv'],
-    liveUrl: 'https://agrumea.ro',
-  },
-  {
-    id: 'dubai-rent-luxury',
-    title: 'Dubai Rent — Flotă Auto de Lux',
-    client: 'Dubai Rent (Luxury Fleet Showcase)',
-    category: 'gobierno',
-    categoryLabel: 'Landing Page & Flotă de Lux',
-    year: 'Livrare 2 – 4 săpt.',
-    image: '/assets/aistudio/prject_a99b37d9.webp',
-    stepOffsetPx: 0,
-    cardHeightPx: 505,
-    summary:
-      'Landing page cu impact vizual puternic pentru închirieri auto sport și de lux, cu încărcare instantanee pe mobil.',
-    impactMetric: 'Landing page de mare viteză pregătit pentru campanii Google Ads & Meta Ads',
-    stack: ['Landing Page', 'Next.js & Tailwind'],
-    liveUrl: 'https://dubairent.ro',
-  },
-  {
-    id: 'smart-kinetic-point',
-    title: 'SmartKineticPoint',
-    client: 'SmartKineticPoint',
-    category: 'gobierno',
-    categoryLabel: 'Clinică Kinetoterapie & Recuperare',
-    year: '',
-    image: '/portfolio/httpssmartkineticpoint.ro.webp',
-    stepOffsetPx: 0,
-    cardHeightPx: 400,
-    summary: '',
-    impactMetric: '',
-    stack: [],
-    liveUrl: 'https://smartkineticpoint.ro',
-  },
-  {
-    id: 'neoclinique',
-    title: 'Neoclinique',
-    client: 'Neoclinique',
-    category: 'gobierno',
-    categoryLabel: 'Clinică Stomatologică',
-    year: '',
-    image: '/portfolio/httpswww.neoclinique.ro.webp',
-    stepOffsetPx: 0,
-    cardHeightPx: 400,
-    summary: '',
-    impactMetric: '',
-    stack: [],
-    liveUrl: 'https://www.neoclinique.ro',
-  },
-  {
-    id: 'pet-max',
-    title: 'Pet Max',
-    client: 'Pet Max',
-    category: 'producto',
-    categoryLabel: 'Magazin Online & Farmacie Veterinară',
-    year: '',
-    image: '/portfolio/httpswww.petmax.ro.webp',
-    stepOffsetPx: 0,
-    cardHeightPx: 400,
-    summary: '',
-    impactMetric: '',
-    stack: [],
-    liveUrl: 'https://www.petmax.ro',
-  },
-  {
     id: 'vivo-pets',
     title: 'Vivo Pets',
     client: 'Vivo Pets',
@@ -536,6 +459,83 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     impactMetric: '',
     stack: [],
     liveUrl: 'https://chiajnavet.ro',
+  },
+  {
+    id: 'neoclinique',
+    title: 'Neoclinique',
+    client: 'Neoclinique',
+    category: 'gobierno',
+    categoryLabel: 'Clinică Stomatologică',
+    year: '',
+    image: '/portfolio/httpswww.neoclinique.ro.webp',
+    stepOffsetPx: 0,
+    cardHeightPx: 400,
+    summary: '',
+    impactMetric: '',
+    stack: [],
+    liveUrl: 'https://www.neoclinique.ro',
+  },
+  {
+    id: 'smart-kinetic-point',
+    title: 'SmartKineticPoint',
+    client: 'SmartKineticPoint',
+    category: 'gobierno',
+    categoryLabel: 'Clinică Kinetoterapie & Recuperare',
+    year: '',
+    image: '/portfolio/httpssmartkineticpoint.ro.webp',
+    stepOffsetPx: 0,
+    cardHeightPx: 400,
+    summary: '',
+    impactMetric: '',
+    stack: [],
+    liveUrl: 'https://smartkineticpoint.ro',
+  },
+  {
+    id: 'pet-max',
+    title: 'Pet Max',
+    client: 'Pet Max',
+    category: 'producto',
+    categoryLabel: 'Magazin Online & Farmacie Veterinară',
+    year: '',
+    image: '/portfolio/httpswww.petmax.ro.webp',
+    stepOffsetPx: 0,
+    cardHeightPx: 400,
+    summary: '',
+    impactMetric: '',
+    stack: [],
+    liveUrl: 'https://www.petmax.ro',
+  },
+  {
+    id: 'agrumea-farm',
+    title: 'Agrumèa Farm — Brand Artizanal',
+    client: 'Agrumèa Farm (Catalog Gourmet IT / EN)',
+    category: 'gobierno',
+    categoryLabel: 'Design Editorial & Brand',
+    year: 'Livrare 3 – 6 săpt.',
+    image: '/assets/aistudio/web_project_1_1b2ab729.jpg',
+    stepOffsetPx: 30,
+    cardHeightPx: 455,
+    summary:
+      'Experiență digitală editorială pentru un brand artizanal gourmet, cu catalog bilingv și navigare fluidă.',
+    impactMetric: 'Direcție vizuală premium + prezentare interactivă de produs fără șabloane',
+    stack: ['Design Editorial', 'Catalog Bilingv'],
+    liveUrl: 'https://agrumea.ro',
+  },
+  {
+    id: 'dubai-rent-luxury',
+    title: 'Dubai Rent — Flotă Auto de Lux',
+    client: 'Dubai Rent (Luxury Fleet Showcase)',
+    category: 'gobierno',
+    categoryLabel: 'Landing Page & Flotă de Lux',
+    year: 'Livrare 2 – 4 săpt.',
+    image: '/assets/aistudio/prject_a99b37d9.webp',
+    stepOffsetPx: 0,
+    cardHeightPx: 505,
+    summary:
+      'Landing page cu impact vizual puternic pentru închirieri auto sport și de lux, cu încărcare instantanee pe mobil.',
+    impactMetric: 'Landing page de mare viteză pregătit pentru campanii Google Ads & Meta Ads',
+    stack: ['Landing Page', 'Next.js & Tailwind'],
+    liveUrl: 'https://dubairent.ro',
   },
 ];
 
@@ -634,12 +634,14 @@ export function validateContactInquiry(input: ContactInquiryInput): ValidationRe
 
 export function filterPortfolioProjects(
   projects: PortfolioProject[],
-  category: 'todos' | PortfolioProject['category']
+  category: 'todos' | PortfolioProject['category'],
+  limit?: number
 ): PortfolioProject[] {
-  if (category === 'todos') {
-    return projects;
-  }
-  return projects.filter((p) => p.category === category);
+  const matched =
+    category === 'todos'
+      ? projects
+      : projects.filter((p) => p.category === category);
+  return typeof limit === 'number' ? matched.slice(0, limit) : matched;
 }
 
 export function computeWordRevealProgress(

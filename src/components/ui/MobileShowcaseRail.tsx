@@ -25,8 +25,10 @@ export function MobileShowcaseRail({
   variant = 'showcase',
 }: MobileShowcaseRailProps) {
   const [centerIndex, setCenterIndex] = useState(0);
+  const [isAutoPaused, setIsAutoPaused] = useState(false);
   const railRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const centerIndexRef = useRef(0);
 
   const itemsCount =
     variant === 'showcase'
@@ -34,33 +36,56 @@ export function MobileShowcaseRail({
       : projects?.length || 0;
 
   useEffect(() => {
+    centerIndexRef.current = centerIndex;
+  }, [centerIndex]);
+
+  useEffect(() => {
     setCenterIndex(0);
+    centerIndexRef.current = 0;
     if (railRef.current) {
       railRef.current.scrollTo({ left: 0 });
     }
   }, [projects?.length]);
+
+  useEffect(() => {
+    if (variant !== 'portfolio' || itemsCount <= 1 || isAutoPaused) return;
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      const nextIndex = (centerIndexRef.current + 1) % itemsCount;
+      const container = railRef.current;
+      const itemEl = itemRefs.current[nextIndex];
+      if (!container || !itemEl) return;
+
+      container.scrollTo({
+        left: itemEl.offsetLeft,
+        behavior: 'smooth',
+      });
+      setCenterIndex(nextIndex);
+      centerIndexRef.current = nextIndex;
+    }, 3200);
+
+    return () => window.clearInterval(timer);
+  }, [variant, itemsCount, isAutoPaused]);
 
   const handleScroll = () => {
     const container = railRef.current;
     if (!container || itemsCount === 0) return;
 
     if (variant === 'portfolio') {
-      if (container.scrollLeft + container.clientWidth >= container.scrollWidth - 8) {
-        if (centerIndex !== itemsCount - 1) {
-          setCenterIndex(itemsCount - 1);
-        }
-        return;
-      }
-
-      const padLeft = parseFloat(getComputedStyle(container).paddingLeft) || 16;
-      const anchorX = container.scrollLeft + padLeft;
+      const containerLeft = container.scrollLeft;
       let closestIndex = 0;
       let closestDistance = Infinity;
 
       for (let i = 0; i < itemsCount; i++) {
         const itemEl = itemRefs.current[i];
         if (!itemEl) continue;
-        const distance = Math.abs(itemEl.offsetLeft - anchorX);
+        const distance = Math.abs(itemEl.offsetLeft - containerLeft);
         if (distance < closestDistance) {
           closestDistance = distance;
           closestIndex = i;
@@ -100,9 +125,8 @@ export function MobileShowcaseRail({
     if (!container || !itemEl) return;
 
     if (variant === 'portfolio') {
-      const padLeft = parseFloat(getComputedStyle(container).paddingLeft) || 16;
       container.scrollTo({
-        left: Math.max(0, itemEl.offsetLeft - padLeft),
+        left: itemEl.offsetLeft,
         behavior: 'smooth',
       });
       setCenterIndex(clamped);
@@ -259,13 +283,21 @@ export function MobileShowcaseRail({
     );
   }
 
-  // Portfolio variant (used on Phone < 768px): clean image-first swipeable cards with progress dots
+  // Portfolio variant (used on Phone < 768px): single-card auto-looping carousel with progress dots
   const items = projects || [];
   return (
-    <div className="w-full">
+    <div
+      className="w-full"
+      onTouchStart={() => setIsAutoPaused(true)}
+      onTouchEnd={() => setIsAutoPaused(false)}
+      onPointerDown={() => setIsAutoPaused(true)}
+      onPointerUp={() => setIsAutoPaused(false)}
+      onMouseEnter={() => setIsAutoPaused(true)}
+      onMouseLeave={() => setIsAutoPaused(false)}
+    >
       <div
         ref={railRef}
-        className="flex gap-3.5 overflow-x-auto snap-x snap-mandatory pb-1 -mx-4 px-4 sm:-mx-6 sm:px-6 scroll-pl-4 sm:scroll-pl-6 touch-pan-x scroll-smooth scrollbar-hide"
+        className="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-1 touch-pan-x scroll-smooth scrollbar-hide"
         onScroll={handleScroll}
         role="region"
         aria-label="Portofoliu proiecte"
@@ -276,7 +308,7 @@ export function MobileShowcaseRail({
             ref={(el) => {
               itemRefs.current[idx] = el;
             }}
-            className="snap-start shrink-0 w-[82vw] max-w-[310px]"
+            className="snap-center shrink-0 w-full"
           >
             {project.liveUrl.startsWith('http') ? (
               <a
@@ -342,7 +374,6 @@ export function MobileShowcaseRail({
             )}
           </div>
         ))}
-        <div className="shrink-0 w-1 sm:w-2" aria-hidden="true" />
       </div>
 
       {items.length > 1 && (
