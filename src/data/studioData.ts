@@ -477,6 +477,66 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     stack: [],
     liveUrl: 'https://www.petmax.ro',
   },
+  {
+    id: 'vivo-pets',
+    title: 'Vivo Pets',
+    client: 'Vivo Pets',
+    category: 'gobierno',
+    categoryLabel: 'Cabinet Veterinar & Îngrijire',
+    year: '',
+    image: '/portfolio/httpswww.vivopets.ro.webp',
+    stepOffsetPx: 0,
+    cardHeightPx: 400,
+    summary: '',
+    impactMetric: '',
+    stack: [],
+    liveUrl: 'https://www.vivopets.ro',
+  },
+  {
+    id: 'chira-cosmetics',
+    title: 'Chira Cosmetics',
+    client: 'Chira Cosmetics',
+    category: 'producto',
+    categoryLabel: 'Magazin Online Cosmetice & Frumusețe',
+    year: '',
+    image: '/portfolio/httpswww.chiracosmetics.ro.webp',
+    stepOffsetPx: 0,
+    cardHeightPx: 400,
+    summary: '',
+    impactMetric: '',
+    stack: [],
+    liveUrl: 'https://www.chiracosmetics.ro',
+  },
+  {
+    id: 'barber-tools',
+    title: 'Barber Tools',
+    client: 'Barber Tools',
+    category: 'producto',
+    categoryLabel: 'Magazin Online Echipamente & Cosmetice',
+    year: '',
+    image: '/portfolio/httpswww.barbertools.ro.webp',
+    stepOffsetPx: 0,
+    cardHeightPx: 400,
+    summary: '',
+    impactMetric: '',
+    stack: [],
+    liveUrl: 'https://www.barbertools.ro',
+  },
+  {
+    id: 'chiajna-vet',
+    title: 'Chiajna Vet',
+    client: 'Chiajna Vet',
+    category: 'gobierno',
+    categoryLabel: 'Cabinet & Farmacie Veterinară',
+    year: '',
+    image: '/portfolio/httpschiajnavet.ro.webp',
+    stepOffsetPx: 0,
+    cardHeightPx: 400,
+    summary: '',
+    impactMetric: '',
+    stack: [],
+    liveUrl: 'https://chiajnavet.ro',
+  },
 ];
 
 export const CLIENT_LOGOS = [
@@ -879,11 +939,15 @@ export function resolveContactServicePresetForProject(projectId: string): string
   switch (projectId) {
     case 'baristas-coffee':
     case 'pet-max':
+    case 'chira-cosmetics':
+    case 'barber-tools':
       return CONTACT_SERVICE_OPTIONS.ecommerce;
     case 'dental-crown-health':
     case 'rentdacia-bucuresti':
     case 'smart-kinetic-point':
     case 'neoclinique':
+    case 'vivo-pets':
+    case 'chiajna-vet':
       return CONTACT_SERVICE_OPTIONS.programari;
     case 'kasata-imobiliare':
     case 'agrumea-farm':
