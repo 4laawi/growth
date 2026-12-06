@@ -63,7 +63,7 @@ export function MobileHeroCanvas({
 
         {/* Phone (< 768px): Hero showcase illustration */}
         <div className="w-full my-2 md:hidden">
-          <div className="w-full max-w-[270px] mx-auto">
+          <div className="w-full max-w-[310px] mx-auto">
             <img
               src="/assets/hero-mobile-showcase.webp"
               width={1024}
