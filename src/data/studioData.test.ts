@@ -138,7 +138,7 @@ test('core RoGrowth datasets contain required transparent pricing, real projects
   assert.ok(SERVICE_CARDS[1].priceBadge.includes('€700 – €1.200'));
   assert.ok(SERVICE_CARDS[2].priceBadge.includes('€1.000 – €2.300+'));
 
-  assert.equal(PORTFOLIO_PROJECTS.length, 13);
+  assert.equal(PORTFOLIO_PROJECTS.length, 16);
   for (const project of PORTFOLIO_PROJECTS) {
     assert.ok(!project.client.includes('NEEDS OWNER INPUT'));
     assert.ok(!project.image.includes('/assets/extracted/'));

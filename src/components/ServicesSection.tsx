@@ -18,38 +18,45 @@ interface PricingTablesSectionProps {
 }
 
 const MANIFESTO_WORDS = [
-  'Creăm',
-  'site-uri',
-  'web',
-  'rapide',
-  'și',
-  'orientate',
-  'spre',
-  'conversie',
-  'pentru',
-  'afaceri',
-  'din',
-  'România.',
+  'Website-uri',
+  'care',
+  'transformă',
+  'vizitatorii',
+  'în',
+  'clienți.',
 ];
 
 const SUB_WORDS = [
-  'Fără',
-  'șabloane',
-  'rigide.',
-  'Diagnosticăm',
-  'nevoia',
-  'reală',
+  'Creăm',
+  'website-uri',
+  'moderne,',
+  'rapide',
   'și',
-  'livrăm',
-  'claritate',
-  'comercială.',
+  'profesionale',
+  'care',
+  'îți',
+  'pun',
+  'afacerea',
+  'în',
+  'valoare,',
+  'atrag',
+  'clienți',
+  'noi',
+  'și',
+  'te',
+  'ajută',
+  'să',
+  'te',
+  'diferențiezi',
+  'de',
+  'concurență.',
 ];
 
 const TOTAL_WORDS = MANIFESTO_WORDS.length + SUB_WORDS.length;
 
 // Indices in MANIFESTO_WORDS that receive cobalt editorial emphasis & self-drawing underline
-const ACCENT_WORD_INDICES = new Set([5, 6, 7]); // "orientate spre conversie"
-const UNDERLINE_WORD_INDICES = new Set([11]); // "România."
+const ACCENT_WORD_INDICES = new Set([2, 3, 4, 5]); // "transformă vizitatorii în clienți."
+const UNDERLINE_WORD_INDICES = new Set([5]); // "clienți."
 
 export function ServicesSection({}: ServicesSectionProps) {
   const manifestoTrackRef = useRef<HTMLDivElement>(null);
@@ -337,7 +344,7 @@ export function ServicesSection({}: ServicesSectionProps) {
               })}
             </h2>
 
-            <p className="mt-3.5 md:mt-8 text-[14.5px] md:text-[clamp(1.05rem,2.1vw,1.6rem)] font-medium md:font-semibold tracking-[-0.015em] leading-[1.45] md:leading-[1.38] max-w-[520px] mx-auto">
+            <p className="mt-3.5 md:mt-8 text-[14.5px] md:text-[clamp(1.05rem,2.1vw,1.6rem)] font-medium md:font-semibold tracking-[-0.015em] leading-[1.45] md:leading-[1.38] max-w-[640px] mx-auto">
               {SUB_WORDS.map((word, idx) => (
                 <React.Fragment key={idx}>
                   <span
@@ -356,6 +363,10 @@ export function ServicesSection({}: ServicesSectionProps) {
                   </span>{' '}
                 </React.Fragment>
               ))}
+            </p>
+
+            <p className="mt-5 md:mt-7 text-xs sm:text-sm font-mono-code uppercase tracking-widest text-[#0D5FF9]">
+              Hai să construim următorul nivel al afacerii tale →
             </p>
           </div>
         </div>
