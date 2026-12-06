@@ -61,6 +61,22 @@ export function MobileHeroCanvas({
           </p>
         )}
 
+        {/* Phone (< 768px): Hero showcase illustration */}
+        <div className="w-full my-3 md:hidden">
+          <div className="w-full max-w-[340px] mx-auto">
+            <img
+              src="/assets/hero-mobile-showcase.webp"
+              width={1024}
+              height={1024}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              alt="Prezentare website profesional pe laptop — RoGrowth.ro"
+              className="w-full h-auto object-contain select-none"
+            />
+          </div>
+        </div>
+
         <h1 className="text-[clamp(1.625rem,7.6vw,3.15rem)] font-extrabold tracking-[-0.04em] leading-[1.06] text-[#141517] max-w-[660px]">
           {isCreareSiteWeb ? (
             <>
@@ -102,22 +118,6 @@ export function MobileHeroCanvas({
           >
             Vezi prețurile
           </button>
-        </div>
-
-        {/* Phone (< 768px): Hero showcase illustration */}
-        <div className="w-full mt-5 md:hidden">
-          <div className="w-full max-w-[340px] mx-auto">
-            <img
-              src="/assets/hero-mobile-showcase.webp"
-              width={1024}
-              height={1024}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-              alt="Prezentare website profesional pe laptop — RoGrowth.ro"
-              className="w-full h-auto object-contain select-none"
-            />
-          </div>
         </div>
       </div>
 
