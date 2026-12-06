@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from 'react';
+import React from 'react';
 import {
   PORTFOLIO_PROJECTS,
   scrollToVisibleElement,
@@ -35,59 +35,12 @@ export function MobileHeroCanvas({
   const heroProjects = PORTFOLIO_PROJECTS.filter((p) =>
     HERO_PROJECT_IDS.includes(p.id)
   );
-  const [activeProjectIdx, setActiveProjectIdx] = useState(0);
-  const railRef = useRef<HTMLDivElement>(null);
-  const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const handleScrollToPricing = () => {
     const targetId = isCreareSiteWeb ? 'grila-preturi-site' : 'pachete-preturi';
     if (!scrollToVisibleElement(targetId)) {
       onOpenContact();
     }
-  };
-
-  const handleStripScroll = () => {
-    const container = railRef.current;
-    if (!container || heroProjects.length === 0) return;
-
-    if (container.scrollLeft + container.clientWidth >= container.scrollWidth - 8) {
-      if (activeProjectIdx !== heroProjects.length - 1) {
-        setActiveProjectIdx(heroProjects.length - 1);
-      }
-      return;
-    }
-
-    const padLeft = parseFloat(getComputedStyle(container).paddingLeft) || 16;
-    const anchorX = container.scrollLeft + padLeft;
-    let closestIdx = 0;
-    let closestDist = Infinity;
-
-    heroProjects.forEach((_, idx) => {
-      const el = cardRefs.current[idx];
-      if (!el) return;
-      const dist = Math.abs(el.offsetLeft - anchorX);
-      if (dist < closestDist) {
-        closestDist = dist;
-        closestIdx = idx;
-      }
-    });
-
-    if (closestIdx !== activeProjectIdx) {
-      setActiveProjectIdx(closestIdx);
-    }
-  };
-
-  const scrollToProjectIdx = (idx: number) => {
-    const clamped = Math.max(0, Math.min(heroProjects.length - 1, idx));
-    const container = railRef.current;
-    const el = cardRefs.current[clamped];
-    setActiveProjectIdx(clamped);
-    if (!container || !el) return;
-    const padLeft = parseFloat(getComputedStyle(container).paddingLeft) || 16;
-    container.scrollTo({
-      left: Math.max(0, el.offsetLeft - padLeft),
-      behavior: 'smooth',
-    });
   };
 
   return (
@@ -123,6 +76,22 @@ export function MobileHeroCanvas({
           )}
         </h1>
 
+        {/* Phone (< 768px): Hero showcase illustration */}
+        <div className="w-full mt-4 md:hidden">
+          <div className="w-full max-w-[320px] mx-auto">
+            <img
+              src="/assets/hero-mobile-showcase.png"
+              width={1024}
+              height={1024}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              alt="Prezentare website profesional pe laptop — RoGrowth.ro"
+              className="w-full h-auto object-contain select-none"
+            />
+          </div>
+        </div>
+
         <p className="mt-3 text-[14px] sm:text-[15.5px] leading-[1.45] text-neutral-500 max-w-[36ch] sm:max-w-[460px]">
           {isCreareSiteWeb
             ? 'Preț fix de la 300 €. Design curat și 100% codul tău.'
@@ -149,85 +118,6 @@ export function MobileHeroCanvas({
           >
             Vezi prețurile
           </button>
-        </div>
-      </div>
-
-      {/* Phone (< 768px): Anchored swipeable preview strip + progress dots */}
-      <div className="w-full mt-7 md:hidden">
-        <div
-          ref={railRef}
-          onScroll={handleStripScroll}
-          role="region"
-          aria-label="Proiecte recente RoGrowth"
-          className="flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-pl-4 sm:scroll-pl-6 px-4 sm:px-6 pb-1 touch-pan-x scroll-smooth scrollbar-hide"
-        >
-          {heroProjects.map((project, idx) => {
-            const dims = HERO_IMAGE_DIMENSIONS[project.id] ?? { width: 800, height: 500 };
-            const mobileSrc = project.mobileImage ?? project.image;
-            return (
-              <button
-                key={project.id}
-                ref={(el) => {
-                  cardRefs.current[idx] = el;
-                }}
-                type="button"
-                onClick={() => onSelectProject(project.id)}
-                aria-label={`Vezi ${project.title} în portofoliu`}
-                className="group snap-start shrink-0 w-[82vw] max-w-[320px] text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0D5FF9] rounded-2xl"
-              >
-                <div className="w-full aspect-[16/10] rounded-2xl overflow-hidden bg-neutral-100 ring-1 ring-black/[0.06] shadow-[0_12px_30px_-10px_rgba(20,21,23,0.12)]">
-                  <img
-                    src={mobileSrc}
-                    srcSet={
-                      project.mobileImage
-                        ? `${project.mobileImage} 800w, ${project.image} 1280w`
-                        : undefined
-                    }
-                    sizes="(max-width: 767px) 82vw, 420px"
-                    width={dims.width}
-                    height={dims.height}
-                    loading={idx === 0 ? 'eager' : 'lazy'}
-                    fetchPriority={idx === 0 ? 'high' : undefined}
-                    decoding="async"
-                    alt={project.title}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-top transition-transform duration-300 group-active:scale-[1.02]"
-                  />
-                </div>
-
-                <div className="mt-2 px-0.5 flex items-baseline justify-between gap-2">
-                  <p className="text-[13px] font-semibold text-[#141517] truncate">
-                    {project.title.split('—')[0].trim()}
-                  </p>
-                </div>
-              </button>
-            );
-          })}
-          <div className="shrink-0 w-1 sm:w-2" aria-hidden="true" />
-        </div>
-
-        <div className="mt-1 px-4 sm:px-6 flex items-center justify-center">
-          <div className="flex items-center gap-1.5" role="tablist" aria-label="Indicator proiecte">
-            {heroProjects.map((project, idx) => (
-              <button
-                key={project.id}
-                type="button"
-                role="tab"
-                aria-selected={idx === activeProjectIdx}
-                aria-label={`Arată ${project.title.split('—')[0].trim()}`}
-                onClick={() => scrollToProjectIdx(idx)}
-                className="min-h-[44px] min-w-[32px] px-1.5 flex items-center justify-center cursor-pointer"
-              >
-                <span
-                  className={`block h-2.5 rounded-full transition-all duration-300 ${
-                    idx === activeProjectIdx
-                      ? 'w-7 bg-[#0D5FF9] shadow-[0_2px_8px_rgba(13,95,249,0.35)]'
-                      : 'w-2.5 bg-neutral-400 hover:bg-neutral-500'
-                  }`}
-                />
-              </button>
-            ))}
-          </div>
         </div>
       </div>
 
