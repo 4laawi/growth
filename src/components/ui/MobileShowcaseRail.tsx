@@ -317,7 +317,7 @@ export function MobileShowcaseRail({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Vizitează site-ul ${project.title}`}
-                className="group block w-full scroll-mt-24 text-left rounded-2xl bg-white dark:bg-[#131417] border border-neutral-200/80 dark:border-white/10 overflow-hidden shadow-[0_8px_24px_rgba(20,21,23,0.06)] active:scale-[0.99] transition-transform cursor-pointer"
+                className="group block w-full scroll-mt-24 text-left rounded-2xl bg-white dark:bg-[#131417] border border-neutral-200/80 dark:border-white/10 overflow-hidden active:scale-[0.99] transition-transform cursor-pointer"
               >
                 <div className="aspect-[16/10] bg-neutral-100 dark:bg-neutral-900 overflow-hidden">
                   <img
@@ -347,7 +347,7 @@ export function MobileShowcaseRail({
                 type="button"
                 onClick={() => onSelectProject?.(project)}
                 aria-label={`Cere ofertă similară cu ${project.title}`}
-                className="group w-full scroll-mt-24 text-left rounded-2xl bg-white dark:bg-[#131417] border border-neutral-200/80 dark:border-white/10 overflow-hidden shadow-[0_8px_24px_rgba(20,21,23,0.06)] active:scale-[0.99] transition-transform cursor-pointer"
+                className="group w-full scroll-mt-24 text-left rounded-2xl bg-white dark:bg-[#131417] border border-neutral-200/80 dark:border-white/10 overflow-hidden active:scale-[0.99] transition-transform cursor-pointer"
               >
                 <div className="aspect-[16/10] bg-neutral-100 dark:bg-neutral-900 overflow-hidden">
                   <img
