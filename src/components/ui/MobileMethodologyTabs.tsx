@@ -120,7 +120,7 @@ export function MobileMethodologyTabs({
         <div className="max-w-[920px] w-full mx-auto rounded-[22px] md:rounded-[28px] border border-neutral-200/90 bg-[#F5F6F8] text-[#141517] p-5 sm:p-7 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center shadow-[0_4px_25px_rgba(0,0,0,0.03)]">
           {/* Phone (< 768px): Clean, scannable 4-step list with zero accordion button clutter */}
           <div className="md:hidden space-y-4">
-            <div>
+            <div className="text-center">
               <h2
                 id="de-cero-a-uno-heading-mobile"
                 className="text-[clamp(1.65rem,7vw,2.15rem)] font-bold tracking-[-0.03em] leading-[1.1]"

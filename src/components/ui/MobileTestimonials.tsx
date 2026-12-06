@@ -264,7 +264,7 @@ export function MobileTestimonials() {
         <div className="shrink-0 w-1 sm:w-2" aria-hidden="true" />
       </div>
 
-      <div className="mt-2.5 flex items-center justify-between">
+      <div className="mt-2.5 flex items-center justify-center">
         <div className="flex items-center gap-1" role="tablist" aria-label="Indicator testimoniale">
           {visibleTestimonials.map((t, idx) => (
             <button
@@ -286,9 +286,6 @@ export function MobileTestimonials() {
             </button>
           ))}
         </div>
-        <span className="text-[11px] font-mono-code text-neutral-400 tabular-nums">
-          {activeIndex + 1} / {visibleTestimonials.length}
-        </span>
       </div>
     </div>
   );
