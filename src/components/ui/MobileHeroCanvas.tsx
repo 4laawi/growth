@@ -51,19 +51,19 @@ export function MobileHeroCanvas({
           ? 'Creare website profesional RoGrowth.ro'
           : 'Creare website-uri în București — RoGrowth.ro'
       }
-      className="relative w-full overflow-x-clip bg-white pt-[84px] pb-4 md:pt-[96px] md:pb-10"
+      className="relative w-full overflow-x-clip bg-white pt-[66px] pb-4 md:pt-[96px] md:pb-10"
     >
       {/* Minimal, focused Hero — clean hierarchy, generous breathing room */}
-      <div className="w-full max-w-[920px] mx-auto px-4 sm:px-6 md:px-10 pt-3 pb-1">
+      <div className="w-full max-w-[920px] mx-auto px-4 sm:px-6 md:px-10 pt-1 md:pt-3 pb-1 text-center md:text-left">
         {!isCreareSiteWeb && (
-          <p className="mb-2 text-[11px] sm:text-xs font-medium uppercase tracking-[0.08em] text-neutral-500">
+          <p className="mb-1 md:mb-2 text-[11px] sm:text-xs font-medium uppercase tracking-[0.08em] text-neutral-500">
             Creare website-uri în București
           </p>
         )}
 
         {/* Phone (< 768px): Hero showcase illustration */}
-        <div className="w-full my-3 md:hidden">
-          <div className="w-full max-w-[340px] mx-auto">
+        <div className="w-full my-2 md:hidden">
+          <div className="w-full max-w-[270px] mx-auto">
             <img
               src="/assets/hero-mobile-showcase.webp"
               width={1024}
@@ -77,7 +77,7 @@ export function MobileHeroCanvas({
           </div>
         </div>
 
-        <h1 className="text-[clamp(1.625rem,7.6vw,3.15rem)] font-extrabold tracking-[-0.04em] leading-[1.06] text-[#141517] max-w-[660px]">
+        <h1 className="text-[clamp(1.625rem,7.6vw,3.15rem)] font-extrabold tracking-[-0.04em] leading-[1.06] text-[#141517] max-w-[660px] mx-auto md:mx-0">
           {isCreareSiteWeb ? (
             <>
               Website rapid, gândit să{' '}
@@ -92,14 +92,14 @@ export function MobileHeroCanvas({
           )}
         </h1>
 
-        <p className="mt-3 text-[14px] sm:text-[15.5px] leading-[1.45] text-neutral-500 max-w-[36ch] sm:max-w-[460px]">
+        <p className="mt-3 text-[14px] sm:text-[15.5px] leading-[1.45] text-neutral-500 max-w-[36ch] sm:max-w-[460px] mx-auto md:mx-0">
           {isCreareSiteWeb
             ? 'Preț fix de la 300 €. Design curat și 100% codul tău.'
             : 'Website-uri și magazine online de la 300 €. Preț fix, livrare în 2–4 săptămâni.'}
         </p>
 
         {/* Single primary CTA + clean high-contrast secondary link */}
-        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div className="mt-5 flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-2">
           <button
             type="button"
             onClick={() =>
