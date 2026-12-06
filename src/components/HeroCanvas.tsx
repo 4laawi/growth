@@ -48,7 +48,7 @@ export function HeroCanvas({
   const [showCommentInput, setShowCommentInput] = useState(false);
 
   // Per-character stagger reveal for "rogrowth." wordmark
-  const wordmarkRef = useRef<HTMLHeadingElement>(null);
+  const wordmarkRef = useRef<HTMLDivElement>(null);
   const charSpanRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const [revealProgress, setRevealProgress] = useState(0);
   const [isRevealed, setIsRevealed] = useState(false);
@@ -235,8 +235,9 @@ export function HeroCanvas({
                 </div>
               )}
 
-              <h1
+              <div
                 ref={wordmarkRef}
+                aria-hidden="true"
                 className="text-[clamp(2.85rem,13vw,12.6rem)] font-extrabold tracking-[-0.055em] leading-[0.86] text-[#141517] select-none text-center"
               >
                 {ROGROWTH_CHARS.map((char, idx) => (
@@ -255,11 +256,7 @@ export function HeroCanvas({
                     {char}
                   </span>
                 ))}
-                <span className="sr-only">
-                  {' '}
-                  — Agenție de Creare Site Web, Web Design, Magazine Online și Marketing Digital în București și toată România
-                </span>
-              </h1>
+              </div>
             </div>
           </div>
 

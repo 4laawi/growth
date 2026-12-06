@@ -5,13 +5,20 @@ import {
   PORTFOLIO_PROJECTS,
   scrollToVisibleElement,
 } from '../../data/studioData';
-import { ArrowDown, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 interface MobileHeroCanvasProps {
   onOpenContact: (presetService?: string) => void;
   onSelectProject: (projectId: string) => void;
   isCreareSiteWeb?: boolean;
 }
+
+const HERO_IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  'kasata-imobiliare': { width: 1303, height: 953 },
+  'dental-crown-health': { width: 795, height: 429 },
+  'baristas-coffee': { width: 849, height: 608 },
+  'rentdacia-bucuresti': { width: 620, height: 450 },
+};
 
 const HERO_PROJECT_IDS = [
   'kasata-imobiliare',
@@ -88,40 +95,42 @@ export function MobileHeroCanvas({
       id={isCreareSiteWeb ? 'creare-site-hero' : 'inicio'}
       aria-label={
         isCreareSiteWeb
-          ? 'Creare site web profesional RoGrowth.ro'
-          : 'Prezentare RoGrowth.ro'
+          ? 'Creare website profesional RoGrowth.ro'
+          : 'Creare website-uri în București — RoGrowth.ro'
       }
-      className="relative w-full overflow-x-clip bg-white pt-[84px] pb-6 md:pt-[96px] md:pb-10"
+      className="relative w-full overflow-x-clip bg-white pt-[84px] pb-4 md:pt-[96px] md:pb-10"
     >
-      {/* Minimal, focused Hero — 1 headline, 1 line, 1 primary CTA */}
-      <div className="w-full max-w-[920px] mx-auto px-4 sm:px-6 md:px-10 pt-2 pb-2">
-        <h1 className="text-[clamp(2rem,8.8vw,3.15rem)] font-extrabold tracking-[-0.04em] leading-[1.04] text-[#141517] text-balance max-w-[660px]">
+      {/* Minimal, focused Hero — clean hierarchy, generous breathing room */}
+      <div className="w-full max-w-[920px] mx-auto px-4 sm:px-6 md:px-10 pt-3 pb-1">
+        {!isCreareSiteWeb && (
+          <p className="mb-2 text-[11px] sm:text-xs font-medium uppercase tracking-[0.08em] text-neutral-500">
+            Creare website-uri în București
+          </p>
+        )}
+
+        <h1 className="text-[clamp(1.625rem,7.6vw,3.15rem)] font-extrabold tracking-[-0.04em] leading-[1.06] text-[#141517] max-w-[660px]">
           {isCreareSiteWeb ? (
             <>
-              Site web rapid, gândit să{' '}
+              Website rapid, gândit să{' '}
               <span className="text-[#0D5FF9]">convertească.</span>
             </>
           ) : (
             <>
-              Construim site-uri care{' '}
-              <span className="text-[#0D5FF9]">aduc clienți.</span>
+              <span className="block">Website-uri care</span>{' '}
+              <span className="block">transformă vizitatorii</span>{' '}
+              <span className="block text-[#0D5FF9]">în clienți</span>
             </>
           )}
-          <span className="sr-only">
-            {' '}
-            — RoGrowth.ro, Agenție de Creare Site Web, Web Design și Magazine
-            Online în București și toată România
-          </span>
         </h1>
 
-        <p className="mt-3.5 text-[15px] sm:text-[16px] leading-[1.5] text-neutral-600 max-w-[440px]">
+        <p className="mt-3 text-[14px] sm:text-[15.5px] leading-[1.45] text-neutral-500 max-w-[36ch] sm:max-w-[460px]">
           {isCreareSiteWeb
-            ? 'Preț fix de la €300. Design curat și 100% codul tău.'
-            : 'Site-uri și magazine online de la €300. Preț fix.'}
+            ? 'Preț fix de la 300 €. Design curat și 100% codul tău.'
+            : 'Website-uri și magazine online de la 300 €. Preț fix, livrare în 2–4 săptămâni.'}
         </p>
 
-        {/* Single primary CTA + quiet inline pricing link */}
-        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2.5">
+        {/* Single primary CTA + clean high-contrast secondary link */}
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
           <button
             type="button"
             onClick={() =>
@@ -136,7 +145,7 @@ export function MobileHeroCanvas({
           <button
             type="button"
             onClick={handleScrollToPricing}
-            className="min-h-[44px] px-1 inline-flex items-center text-[13.5px] font-semibold text-neutral-600 hover:text-[#141517] underline underline-offset-4 decoration-neutral-300 cursor-pointer transition-colors"
+            className="min-h-[44px] px-2.5 inline-flex items-center justify-center text-[14px] font-semibold text-[#141517] hover:text-[#0D5FF9] underline underline-offset-4 decoration-neutral-400 cursor-pointer transition-colors"
           >
             Vezi prețurile
           </button>
@@ -152,38 +161,53 @@ export function MobileHeroCanvas({
           aria-label="Proiecte recente RoGrowth"
           className="flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-pl-4 sm:scroll-pl-6 px-4 sm:px-6 pb-1 touch-pan-x scroll-smooth scrollbar-hide"
         >
-          {heroProjects.map((project, idx) => (
-            <button
-              key={project.id}
-              ref={(el) => {
-                cardRefs.current[idx] = el;
-              }}
-              type="button"
-              onClick={() => onSelectProject(project.id)}
-              aria-label={`Vezi ${project.title} în portofoliu`}
-              className="group snap-start shrink-0 w-[82vw] max-w-[320px] text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0D5FF9] rounded-2xl"
-            >
-              <div className="w-full aspect-[16/10] rounded-2xl overflow-hidden bg-neutral-100 ring-1 ring-black/[0.06] shadow-[0_12px_30px_-10px_rgba(20,21,23,0.12)]">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-top transition-transform duration-300 group-active:scale-[1.02]"
-                />
-              </div>
+          {heroProjects.map((project, idx) => {
+            const dims = HERO_IMAGE_DIMENSIONS[project.id] ?? { width: 800, height: 500 };
+            const mobileSrc = project.mobileImage ?? project.image;
+            return (
+              <button
+                key={project.id}
+                ref={(el) => {
+                  cardRefs.current[idx] = el;
+                }}
+                type="button"
+                onClick={() => onSelectProject(project.id)}
+                aria-label={`Vezi ${project.title} în portofoliu`}
+                className="group snap-start shrink-0 w-[82vw] max-w-[320px] text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0D5FF9] rounded-2xl"
+              >
+                <div className="w-full aspect-[16/10] rounded-2xl overflow-hidden bg-neutral-100 ring-1 ring-black/[0.06] shadow-[0_12px_30px_-10px_rgba(20,21,23,0.12)]">
+                  <img
+                    src={mobileSrc}
+                    srcSet={
+                      project.mobileImage
+                        ? `${project.mobileImage} 800w, ${project.image} 1280w`
+                        : undefined
+                    }
+                    sizes="(max-width: 767px) 82vw, 420px"
+                    width={dims.width}
+                    height={dims.height}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    fetchPriority={idx === 0 ? 'high' : undefined}
+                    decoding="async"
+                    alt={project.title}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover object-top transition-transform duration-300 group-active:scale-[1.02]"
+                  />
+                </div>
 
-              <div className="mt-2 px-0.5 flex items-baseline justify-between gap-2">
-                <p className="text-[13px] font-semibold text-[#141517] truncate">
-                  {project.title.split('—')[0].trim()}
-                </p>
-              </div>
-            </button>
-          ))}
+                <div className="mt-2 px-0.5 flex items-baseline justify-between gap-2">
+                  <p className="text-[13px] font-semibold text-[#141517] truncate">
+                    {project.title.split('—')[0].trim()}
+                  </p>
+                </div>
+              </button>
+            );
+          })}
           <div className="shrink-0 w-1 sm:w-2" aria-hidden="true" />
         </div>
 
-        <div className="mt-2.5 px-4 sm:px-6 flex items-center justify-between">
-          <div className="flex items-center gap-1" role="tablist" aria-label="Indicator proiecte">
+        <div className="mt-1 px-4 sm:px-6 flex items-center justify-center">
+          <div className="flex items-center gap-1.5" role="tablist" aria-label="Indicator proiecte">
             {heroProjects.map((project, idx) => (
               <button
                 key={project.id}
@@ -192,59 +216,56 @@ export function MobileHeroCanvas({
                 aria-selected={idx === activeProjectIdx}
                 aria-label={`Arată ${project.title.split('—')[0].trim()}`}
                 onClick={() => scrollToProjectIdx(idx)}
-                className="min-h-[44px] px-1.5 flex items-center justify-center cursor-pointer"
+                className="min-h-[44px] min-w-[32px] px-1.5 flex items-center justify-center cursor-pointer"
               >
                 <span
-                  className={`block h-1.5 rounded-full transition-all duration-300 ${
+                  className={`block h-2.5 rounded-full transition-all duration-300 ${
                     idx === activeProjectIdx
-                      ? 'w-5 bg-[#0D5FF9]'
-                      : 'w-1.5 bg-neutral-300'
+                      ? 'w-7 bg-[#0D5FF9] shadow-[0_2px_8px_rgba(13,95,249,0.35)]'
+                      : 'w-2.5 bg-neutral-400 hover:bg-neutral-500'
                   }`}
                 />
               </button>
             ))}
           </div>
-
-          <button
-            type="button"
-            onClick={() =>
-              scrollToVisibleElement(isCreareSiteWeb ? 'grila-preturi-site' : 'servicios')
-            }
-            aria-label="Derulează la secțiunea următoare"
-            className="min-h-[44px] px-2 inline-flex items-center gap-1.5 text-[11.5px] font-mono-code text-neutral-400 hover:text-[#141517] transition-colors cursor-pointer"
-          >
-            <span>Derulează</span>
-            <ArrowDown className="w-3.5 h-3.5" />
-          </button>
         </div>
       </div>
 
       {/* Tablet (768px - 1023px): Balanced 2-Column Showcase Grid */}
       <div className="hidden md:grid md:grid-cols-2 gap-5 max-w-[920px] mx-auto px-10 mt-8">
-        {heroProjects.map((project) => (
-          <button
-            key={project.id}
-            type="button"
-            onClick={() => onSelectProject(project.id)}
-            aria-label={`Vezi ${project.title} în portofoliu`}
-            className="group text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0D5FF9] rounded-2xl"
-          >
-            <div className="w-full aspect-[16/10] rounded-2xl overflow-hidden bg-neutral-100 ring-1 ring-black/[0.06] shadow-[0_12px_30px_-10px_rgba(20,21,23,0.12)]">
-              <img
-                src={project.image}
-                alt={project.title}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
-              />
-            </div>
+        {heroProjects.map((project, idx) => {
+          const dims = HERO_IMAGE_DIMENSIONS[project.id] ?? { width: 1280, height: 800 };
+          return (
+            <button
+              key={project.id}
+              type="button"
+              onClick={() => onSelectProject(project.id)}
+              aria-label={`Vezi ${project.title} în portofoliu`}
+              className="group text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0D5FF9] rounded-2xl"
+            >
+              <div className="w-full aspect-[16/10] rounded-2xl overflow-hidden bg-neutral-100 ring-1 ring-black/[0.06] shadow-[0_12px_30px_-10px_rgba(20,21,23,0.12)]">
+                <img
+                  src={project.image}
+                  sizes="(max-width: 1023px) 44vw, 420px"
+                  width={dims.width}
+                  height={dims.height}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  fetchPriority={idx === 0 ? 'high' : undefined}
+                  decoding="async"
+                  alt={project.title}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+              </div>
 
-            <div className="mt-2.5 px-0.5">
-              <p className="text-[14px] font-semibold text-[#141517] truncate">
-                {project.title.split('—')[0].trim()}
-              </p>
-            </div>
-          </button>
-        ))}
+              <div className="mt-2.5 px-0.5">
+                <p className="text-[14px] font-semibold text-[#141517] truncate">
+                  {project.title.split('—')[0].trim()}
+                </p>
+              </div>
+            </button>
+          );
+        })}
       </div>
     </section>
   );

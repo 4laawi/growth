@@ -18,12 +18,15 @@ interface PricingTablesSectionProps {
 }
 
 const MANIFESTO_WORDS = [
-  'Website-uri',
-  'care',
-  'transformă',
-  'vizitatorii',
-  'în',
-  'clienți.',
+  'Hai',
+  'să',
+  'construim',
+  'următorul',
+  'nivel',
+  'al',
+  'afacerii',
+  'tale',
+  '→',
 ];
 
 const SUB_WORDS = [
@@ -55,8 +58,8 @@ const SUB_WORDS = [
 const TOTAL_WORDS = MANIFESTO_WORDS.length + SUB_WORDS.length;
 
 // Indices in MANIFESTO_WORDS that receive cobalt editorial emphasis & self-drawing underline
-const ACCENT_WORD_INDICES = new Set([2, 3, 4, 5]); // "transformă vizitatorii în clienți."
-const UNDERLINE_WORD_INDICES = new Set([5]); // "clienți."
+const ACCENT_WORD_INDICES = new Set([3, 4, 5, 6, 7]); // "următorul nivel al afacerii tale"
+const UNDERLINE_WORD_INDICES = new Set([7]); // "tale"
 
 export function ServicesSection({}: ServicesSectionProps) {
   const manifestoTrackRef = useRef<HTMLDivElement>(null);
@@ -363,10 +366,6 @@ export function ServicesSection({}: ServicesSectionProps) {
                   </span>{' '}
                 </React.Fragment>
               ))}
-            </p>
-
-            <p className="mt-5 md:mt-7 text-xs sm:text-sm font-mono-code uppercase tracking-widest text-[#0D5FF9]">
-              Hai să construim următorul nivel al afacerii tale →
             </p>
           </div>
         </div>
